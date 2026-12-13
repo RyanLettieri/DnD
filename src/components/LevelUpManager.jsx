@@ -1,8 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import Card from './Card';
 import usePersistentState from '../hooks/usePersistentState';
-import {getClassConfig} from '../utils/characterRules';
-import {getProficiencyBonus} from '../utils/characterRules';
+import {getClassConfig,getProficiencyBonus} from '../utils/characterRules';
 import {CULINARIAN_SLOT_TABLE,CULINARIAN_RECIPES,CULINARIAN_PROGRESSION} from '../data/culinarianData';
 
 const ASI_LEVELS=[4,8,12,16];
@@ -20,6 +18,8 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const [featNotes,setFeatNotes]=useState('');
  const [grimoire,setGrimoire]=usePersistentState('character_'+characterId+'_culinarianGrimoire',{0:['Guidance','Resistance','Spare the Dying'],1:['Bless','Cure Wounds','Goodberry','Healing Word','Sanctuary','Purify Food and Drink']});
  const [features,setFeatures]=usePersistentState('character_'+characterId+'_customFeatures',[]);
+ const [culinaryChoices,setCulinaryChoices]=usePersistentState('character_'+characterId+'_culinarianChoices',{techniques:'',signatureRecipes:'',expertise:'',notes:''});
+ const [featureChoice,setFeatureChoice]=useState('');
  const currentLevel=Number(stats.level)||1;
  const nextLevel=Math.min(20,currentLevel+1);
  const config=getClassConfig(characterClass);
@@ -30,7 +30,9 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const asi=ASI_LEVELS.includes(nextLevel);
  const progressionFeature=isCulinarian?CULINARIAN_PROGRESSION.filter(x=>x[0]===nextLevel):[];
  const slotsForNext=isCulinarian?(CULINARIAN_SLOT_TABLE[nextLevel-1]||[]):[];
- const canConfirm=!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo);
+ const canConfirm=(!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo))&&(!asi||asiMode!=='feat'||featName.trim());
+ const choicePrompt=isCulinarian?({2:'Choose your first Culinary Technique',10:'Choose your second Culinary Technique',11:'Record your Signature Recipe',13:'Record your Expertise choices',17:'Record your Legendary Recipe choices',19:'Choose your Epic Boon'}[nextLevel]||''):'';
+ const techniqueOptions=['Quick Service','Potent Seasoning','Restorative Stock'];
  const openModal=()=>{setHpGain(Math.floor(hitDie/2)+1);setRecipeOne(choices[0]?.value||'');setRecipeTwo(choices[1]?.value||'');setOpen(true);};
  const apply=()=>{
   if(nextLevel<=currentLevel||!canConfirm)return;
@@ -61,6 +63,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
    <section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">Hit Points</h3><p className="text-sm mb-2">Choose your hit-die result. The default is the average rounded up; enter your actual roll if you rolled instead.</p><label className="text-sm">Hit die result (1–{hitDie})<input className="sheet-input w-full mt-1" type="number" min="1" max={hitDie} value={hpGain} onChange={e=>setHpGain(Math.max(1,Math.min(hitDie,Number(e.target.value)||1)))}/></label><p className="text-xs mt-2">Constitution modifier {conMod>=0?'+':''}{conMod}; maximum and current HP will both increase by at least 1.</p></section>
    {isCulinarian&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-1">Add two recipes to your grimoire</h3><p className="text-sm mb-2">The handbook grants two recipes each time you gain a Culinarian level. Only levels for which you have spell slots are available.</p><div className="grid md:grid-cols-2 gap-2"><label className="text-sm">Recipe 1<select className="sheet-input w-full mt-1" value={recipeOne} onChange={e=>setRecipeOne(e.target.value)}><option value="">Choose recipe</option>{choices.map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label><label className="text-sm">Recipe 2<select className="sheet-input w-full mt-1" value={recipeTwo} onChange={e=>setRecipeTwo(e.target.value)}><option value="">Choose a different recipe</option>{choices.filter(x=>x.value!==recipeOne).map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label></div></section>}
    {asi&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">Ability Score Improvement · Level {nextLevel}</h3><div className="flex flex-wrap gap-4 mb-2"><label className="text-sm flex items-center gap-2"><input type="radio" checked={asiMode==='ability'} onChange={()=>setAsiMode('ability')}/> Ability scores</label><label className="text-sm flex items-center gap-2"><input type="radio" checked={asiMode==='feat'} onChange={()=>setAsiMode('feat')}/> Feat</label></div>{asiMode==='ability'?<div className="grid md:grid-cols-2 gap-2"><label className="text-sm">First ability<select className="sheet-input w-full mt-1" value={abilityOne} onChange={e=>setAbilityOne(e.target.value)}>{ABILITIES.map(a=><option key={a} value={a}>{label(a)} ({stats[a]||10})</option>)}</select></label><label className="text-sm">Second ability (same = +2 to first)<select className="sheet-input w-full mt-1" value={abilityTwo} onChange={e=>setAbilityTwo(e.target.value)}>{ABILITIES.map(a=><option key={a} value={a}>{label(a)} ({stats[a]||10})</option>)}</select></label></div>:<div className="space-y-2"><input className="sheet-input w-full" placeholder="Feat name" value={featName} onChange={e=>setFeatName(e.target.value)}/><textarea className="sheet-input w-full" rows="2" placeholder="Feat notes / benefits" value={featNotes} onChange={e=>setFeatNotes(e.target.value)}/></div>}<p className="text-xs opacity-70 mt-2">Ability scores cannot exceed 20. Verify feat prerequisites and table-specific ASI rules with your DM.</p></section>}
+   {choicePrompt&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">{choicePrompt}</h3>{(nextLevel===2||nextLevel===10)?<select className="sheet-input w-full" value={featureChoice} onChange={e=>setFeatureChoice(e.target.value)}><option value="">Choose a technique</option>{techniqueOptions.map(x=><option key={x} value={x}>{x}</option>)}</select>:<textarea className="sheet-input w-full" rows="2" placeholder={nextLevel===13?'Enter skill or tool expertise':nextLevel===19?'Enter Epic Boon':'Enter recipe name and notes'} value={featureChoice} onChange={e=>setFeatureChoice(e.target.value)}/>}<p className="text-xs opacity-70 mt-2">This choice is saved to the character's Culinarian feature notes when you confirm the level-up.</p></section>}
    {progressionFeature.length>0&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-1">Culinarian features gained</h3>{progressionFeature.map(f=><div key={f[1]}><b>{f[1]}</b><p className="text-sm">{f[2]}</p></div>)}</section>}
    {isCulinarian&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-1">Spell slots after leveling</h3><p className="text-sm">{slotsForNext.map((n,i)=>n? n+' × Level '+(i+1):null).filter(Boolean).join(' · ')}</p><p className="text-xs opacity-70">Existing used slots stay used; newly gained slots start available.</p></section>}
    <div className="flex justify-end gap-2"><button className="action-button secondary" onClick={()=>setOpen(false)}>Cancel</button><button className="action-button" disabled={!canConfirm} onClick={apply}>Confirm Level Up</button></div>
