@@ -25,7 +25,14 @@ export default function ConfectionerBrigade({characterId,level=3,proficiencyBonu
  const update=(id,patch)=>setData(p=>({...p,golems:p.golems.map(g=>g.id===id?{...g,...patch}:g)}));
  const create=()=>{if(data.golems.length>=max)return;const g={id:Date.now()+Math.random(),name:draft.name.trim()||draft.recipe,recipe:draft.recipe,size:draft.size,position:draft.position,notes:draft.notes,conditions:"",withinRange:true,movementUsed:0,grapes:draft.recipe==="Grapevine"?5:0};setData(p=>({...p,golems:[...p.golems,g],sharedHP:p.sharedHP}));setDraft({name:"",recipe:"Guardian",size:"Small",position:"",notes:""});};
  const command=id=>{const limit=level>=10?2:1;const golem=data.golems.find(g=>g.id===id);if(!golem||golem.withinRange===false||/incapacitated/i.test(golem.conditions||""))return false;let accepted=false;setData(p=>{if((p.commands||[]).includes(id)||(p.commands||[]).length>=limit)return p;accepted=true;return {...p,commands:[...(p.commands||[]),id]};});return accepted;};
- const activateRecipe=g=>{if((data.commands||[]).includes(g.id)||(data.commands||[]).length>=(level>=10?2:1)||g.withinRange===false||/incapacitated/i.test(g.conditions||""))return;if(!command(g.id))return;if(g.recipe==="Grapevine"){if(!(g.grapes>0))return;update(g.id,{grapes:g.grapes-1});setLastAction(g.name+" delivered a grape. Roll 1d6 "+(intMod>=0?"+ ":"- ")+Math.abs(intMod)+" HP to the chosen ally.");}else{setLastAction(g.name+" used "+g.recipe+": "+RECIPES[g.recipe].active+" Resolve target, save, roll, and effect at the table.");}};
+ const activateRecipe=g=>{
+  const limit=level>=10?2:1;
+  if(!g||Number(data.sharedHP)<=0||g.withinRange===false||/incapacitated/i.test(g.conditions||"")||(data.commands||[]).includes(g.id)||(data.commands||[]).length>=limit)return;
+  if(g.recipe==="Grapevine"&&!(g.grapes>0))return;
+  setData(p=>({...p,commands:[...(p.commands||[]),g.id],golems:p.golems.map(x=>x.id===g.id&&x.recipe==="Grapevine"?{...x,grapes:Math.max(0,(Number(x.grapes)||0)-1)}:x)}));
+  if(g.recipe==="Grapevine")setLastAction(g.name+" delivered a grape. Roll 1d6 "+(intMod>=0?"+ ":"- ")+Math.abs(intMod)+" HP to the chosen ally.");
+  else setLastAction(g.name+" used "+g.recipe+": "+RECIPES[g.recipe].active+" Resolve target, save, roll, and effect at the table.");
+ };
  const spendSeasoning=()=>{const lvl=Number(slot),arr=[...(spellSlots[lvl]||[])],i=arr.findIndex(x=>!x);if(i<0||!seasoning)return;arr[i]=true;onUpdateSpellSlots({...spellSlots,[lvl]:arr});setData(p=>({...p,seasonings:[...(p.seasonings||[]),{id:Date.now(),type:seasoning,slotLevel:lvl,turn:p.turn||1}]}));setSeasoning("");};
  const longRest=()=>setData(p=>({...p,sharedHP:maxHP,maxHP,sharedTempHP:0,commands:[],seasonings:[],turn:1,grandBanquet:false,banquetUsed:false,bonusApplied:false,golems:p.golems.map(g=>({...g,grapes:g.recipe==="Grapevine"?5:0,conditions:"",movementUsed:0}))}));
  const activateBanquet=()=>setData(p=>p.banquetUsed?p:{...p,banquetUsed:true,grandBanquet:true,sharedTempHP:Math.max(Number(p.sharedTempHP)||0,level)});
