@@ -179,22 +179,7 @@ export default function App() {
   }, [setCharacters]);
   
   // Debug function to clear and re-migrate
-  const clearAndRemigrate = () => {
-    if (window.confirm('This will clear all character data and re-migrate from old format. Continue?')) {
-      // Clear all character-related localStorage
-      Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('character_') || key === 'characters' || key === 'activeCharacterId') {
-          localStorage.removeItem(key);
-        }
-      });
-      setCharacters({});
-      setActiveCharacterId(null);
-      setCurrentView('dashboard');
-      window.location.reload();
-    }
-  };
-
-  // Data migration from old single-character format
+    // Data migration from old single-character format
   useEffect(() => {
     const migrateOldData = () => {
       // Check if we have old data that needs migration
