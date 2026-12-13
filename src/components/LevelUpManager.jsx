@@ -52,7 +52,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
   if(isCulinarian&&featureChoice.trim()){
    const field=nextLevel===2||nextLevel===10?'techniques':nextLevel===13?'expertise':nextLevel===19?'notes':'signatureRecipes';
    const entry='Level '+nextLevel+': '+featureChoice.trim();
-   setCulinaryChoices(p=>({...p,[field]:[p[field],entry].filter(Boolean).join('\\n')}));
+   setCulinaryChoices(p=>({...p,[field]:[p[field],entry].filter(Boolean).join('\n')}));
   }
   if(asi){
    if(asiMode==='ability'){
