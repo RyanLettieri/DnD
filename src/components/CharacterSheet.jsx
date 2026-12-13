@@ -516,9 +516,50 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const confirmRest = () => {
     if (!restPreview) return;
-    const newStats = applyRest({ stats, type: restPreview.type });
+    const restType = restPreview.type;
+    const newStats = applyRest({ stats, type: restType });
     setStats(newStats);
     updateCharacterData({ stats: newStats });
+
+    // Reset Culinarian rest-limited resources from the same rest action.
+    if ((character?.class || stats.class) === 'Culinarian') {
+      const swapKey = `character_${characterId}_culinarianShortSwap`;
+      localStorage.setItem(swapKey, JSON.stringify(false));
+      window.dispatchEvent(new CustomEvent('persistent-state-update', { detail: { key: swapKey, value: false } }));
+    }
+    if (restType === 'long' && character?.subclass === 'Confectioner') {
+      const brigadeKey = `character_${characterId}_confectionerBrigade`;
+      try {
+        const saved = JSON.parse(localStorage.getItem(brigadeKey) || 'null');
+        if (saved) {
+          const level = Number(stats.level) || 1;
+          const maxHP = level >= 10 ? 6 * level : 5 + 5 * level;
+          const refreshed = {
+            ...saved,
+            sharedHP: maxHP,
+            maxHP,
+            sharedTempHP: 0,
+            commands: [],
+            seasonings: [],
+            turn: 1,
+            grandBanquet: false,
+            banquetUsed: false,
+            bonusApplied: false,
+            golems: (saved.golems || []).map(g => ({
+              ...g,
+              size: 'Small',
+              grapes: g.recipe === 'Grapevine' ? 5 : 0,
+              conditions: '',
+              movementUsed: 0
+            }))
+          };
+          localStorage.setItem(brigadeKey, JSON.stringify(refreshed));
+          window.dispatchEvent(new CustomEvent('persistent-state-update', { detail: { key: brigadeKey, value: refreshed } }));
+        }
+      } catch (error) {
+        console.error('Unable to refresh Confectioner brigade after Long Rest', error);
+      }
+    }
     setRestPreview(null);
   };
 
