@@ -41,6 +41,7 @@ import CulinarianClassFeatures from './CulinarianClassFeatures';
 import CulinarianSpellbook from './CulinarianSpellbook';
 import CharacterBackgroundEditor from './CharacterBackgroundEditor';
 import CharacterFeaturesEditor from './CharacterFeaturesEditor';
+import LevelUpManager from './LevelUpManager';
 import EnhancedActions from './EnhancedActions';
 import EnhancedNotes from './EnhancedNotes';
 import DeathSavingThrows from './DeathSavingThrows';
@@ -1873,34 +1874,16 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               </button>
               
               <div className="level-control flex items-center space-x-2 mr-3">
-                <span className="text-sm font-semibold text-[#654321] mr-1">Level</span>
-                <button
-                  onClick={() => {
-                    const newLevel = Math.max(1, stats.level - 1);
-                    const newProficiencyBonus = getProficiencyBonus(newLevel);
-                    const newStats = { ...stats, level: newLevel, proficiencyBonus: newProficiencyBonus };
+                <LevelUpManager
+                  characterId={characterId}
+                  characterClass={character?.class || stats.class || 'Artificer'}
+                  subclass={character?.subclass || ''}
+                  stats={stats}
+                  onApply={(newStats, newLevel) => {
                     setStats(newStats);
-                    updateCharacterData({
-                      stats: newStats,
-                      level: newLevel
-                    });
+                    updateCharacterData({ stats: newStats, level: newLevel });
                   }}
-                  className="level-stepper"
-                >−</button>
-                <span className="level-value">{stats.level}</span>
-                <button
-                  onClick={() => {
-                    const newLevel = Math.min(20, stats.level + 1);
-                    const newProficiencyBonus = getProficiencyBonus(newLevel);
-                    const newStats = { ...stats, level: newLevel, proficiencyBonus: newProficiencyBonus };
-                    setStats(newStats);
-                    updateCharacterData({
-                      stats: newStats,
-                      level: newLevel
-                    });
-                  }}
-                  className="level-stepper"
-                >+</button>
+                />
               </div>
               <button className="rest-button short-rest" onClick={() => openRestPreview('short')}>
                 Short Rest
