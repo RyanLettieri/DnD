@@ -1,7 +1,8 @@
 import React,{useEffect,useState} from 'react';
 import Card from './Card';
 import usePersistentState from '../hooks/usePersistentState';
-const GOLEM_ART={Guardian:"/images/golems/guardian.svg",Medic:"/images/golems/medic.svg",Saboteur:"/images/golems/saboteur.svg",Striker:"/images/golems/striker.svg",Grapevine:"/images/golems/grapevine.svg"};
+const assetPath=process.env.PUBLIC_URL||"";
+const GOLEM_ART={Guardian:assetPath+"/images/golems/guardian.svg",Medic:assetPath+"/images/golems/medic.svg",Saboteur:assetPath+"/images/golems/saboteur.svg",Striker:assetPath+"/images/golems/striker.svg",Grapevine:assetPath+"/images/golems/grapevine.svg"};
 const RECIPES={
 Guardian:{passive:"Watchful Crust: allies within 5 ft have advantage on checks and saves to resist shove/prone.",active:"Interpose: Bonus Action command; protect ally within 5 ft. Until your next turn, first attack that hits the ally can be reduced by 1d8 on the attack roll (must see attacker; can turn hit into miss)."},
 Medic:{passive:"Comfort Food: friendly creature within 5 ft adds PB to a Death Saving Throw; once per creature per Long Rest.",active:"Hearty Helping: Bonus Action command; ally within 5 ft gains 1d8 + PB Temporary HP for 1 minute. Can't benefit again until start of your next turn; temp HP don't stack."},
