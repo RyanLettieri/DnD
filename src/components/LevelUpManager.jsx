@@ -17,8 +17,8 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const [featName,setFeatName]=useState('');
  const [featNotes,setFeatNotes]=useState('');
  const [grimoire,setGrimoire]=usePersistentState('character_'+characterId+'_culinarianGrimoire',{0:['Guidance','Resistance','Spare the Dying'],1:['Bless','Cure Wounds','Goodberry','Healing Word','Sanctuary','Purify Food and Drink']});
- const [features,setFeatures]=usePersistentState('character_'+characterId+'_customFeatures',[]);
- const [culinaryChoices,setCulinaryChoices]=usePersistentState('character_'+characterId+'_culinarianChoices',{techniques:'',signatureRecipes:'',expertise:'',notes:''});
+ const [,setFeatures]=usePersistentState('character_'+characterId+'_customFeatures',[]);
+ const [,setCulinaryChoices]=usePersistentState('character_'+characterId+'_culinarianChoices',{techniques:'',signatureRecipes:'',expertise:'',notes:''});
  const [featureChoice,setFeatureChoice]=useState('');
  const currentLevel=Number(stats.level)||1;
  const nextLevel=Math.min(20,currentLevel+1);
@@ -43,6 +43,11 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
    slotsForNext.forEach((count,index)=>{if(count>0){const old=stats.spellSlots?.[index+1]||[];slots[index+1]=Array.from({length:count},(_,i)=>Boolean(old[i]));}});
    next.spellSlots=slots;
    [recipeOne,recipeTwo].forEach(value=>{const [lvl,...nameParts]=value.split('|');const name=nameParts.join('|');if(name)setGrimoire(p=>({...p,[lvl]:[...(p[lvl]||[]),name]}));});
+  }
+  if(isCulinarian&&featureChoice.trim()){
+   const field=nextLevel===2||nextLevel===10?'techniques':nextLevel===13?'expertise':nextLevel===19?'notes':'signatureRecipes';
+   const entry='Level '+nextLevel+': '+featureChoice.trim();
+   setCulinaryChoices(p=>({...p,[field]:[p[field],entry].filter(Boolean).join('\\n')}));
   }
   if(asi){
    if(asiMode==='ability'){
