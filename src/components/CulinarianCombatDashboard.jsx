@@ -10,15 +10,20 @@ const ROLES={
   Grapevine:{role:'Healing',action:'Healing Grape',description:'Bonus Action command; deliver one grape to an ally within 5 ft. It restores 1d6 + INT HP.'}
 };
 const PREPARED_QUICK=[
-  {name:'Bless',type:'Action',detail:'Concentration: bolster up to three allies with attack-roll and saving-throw support.'},
-  {name:'Web',type:'Action',detail:'Concentration: restrain or impede enemies and shape the battlefield.'},
-  {name:'Slow',type:'Action',detail:'Concentration: hinder several enemies at once.'},
-  {name:'Cure Wounds',type:'Action',detail:'Touch healing when an ally is close enough.'},
-  {name:'Healing Word',type:'Bonus Action',detail:'Ranged emergency healing for one ally.'},
-  {name:'Sanctuary',type:'Bonus Action',detail:'Protect a creature that can avoid attacking or harming enemies.'},
-  {name:'Mass Healing Word',type:'Bonus Action',detail:'Restore a little HP to several allies at range.'},
-  {name:'Counterspell',type:'Reaction',detail:'Interrupt an enemy spell when its casting is within range.'},
-  {name:'Dispel Magic',type:'Action',detail:'End a spell affecting a creature, object, or area.'}
+  {name:'Bless',level:1,type:'Action',detail:'Concentration: bolster up to three allies with attack-roll and saving-throw support.'},
+  {name:'Aid',level:2,type:'Action',detail:'Pre-combat durability boost; lasts 8 hours.'},
+  {name:'Web',level:2,type:'Action',detail:'Concentration: restrain or impede enemies and shape the battlefield.'},
+  {name:'Slow',level:3,type:'Action',detail:'Concentration: hinder several enemies at once.'},
+  {name:'Cure Wounds',level:1,type:'Action',detail:'Touch healing when an ally is close enough.'},
+  {name:'Healing Word',level:1,type:'Bonus Action',detail:'Ranged emergency healing for one ally.'},
+  {name:'Sanctuary',level:1,type:'Bonus Action',detail:'Protect a creature that can avoid attacking or harming enemies.'},
+  {name:'Mass Healing Word',level:3,type:'Bonus Action',detail:'Restore HP to several allies at range.'},
+  {name:'Counterspell',level:3,type:'Reaction',detail:'Interrupt an enemy spell when its casting is within range.'},
+  {name:'Dispel Magic',level:3,type:'Action',detail:'End a spell affecting a creature, object, or area.'},
+  {name:'Lesser Restoration',level:2,type:'Action',detail:'Remove one of its specified conditions from a creature.'},
+  {name:'Revivify',level:3,type:'Action',detail:'Restore a creature that died within the last minute; requires its costly material component.'},
+  {name:'Prayer of Healing',level:2,type:'10 minutes',detail:'Out-of-combat group healing; too slow for a normal combat turn.'},
+  {name:'Goodberry',level:1,type:'Out of combat',detail:'Make healing berries and supplies; not an efficient in-combat heal.'}
 ];
 
 function useBrigade(characterId,level){
@@ -99,7 +104,8 @@ export function CulinarianCombatDashboard({characterId,level=6,proficiencyBonus=
   setBrigade(p=>({...p,seasonings:[...(p.seasonings||[]),{type:seasoning,slotLevel:lvl,turn:p.turn||1}]}));
   setLastAction(seasoning+' seasoning spent using a level '+lvl+' spell slot. Apply its DM-approved effect.');
  };
- const actions=useMemo(()=>PREPARED_QUICK,[ ]);
+ const [prepared]=usePersistentState('character_'+characterId+'_culinarianPrepared',{});
+ const actions=useMemo(()=>PREPARED_QUICK.filter(a=>(prepared[a.level]||[]).includes(a.name)),[prepared]);
  return <div className="space-y-5">
   <Card><Card.Header>How Your Turn Works</Card.Header><Card.Content>
    <p className="text-sm mb-3">You are a support-focused battlefield commander. You have one Action, one Bonus Action, one Reaction, and movement. Your golems move independently after your turn; an uncommanded golem Dodges.</p>
@@ -112,7 +118,7 @@ export function CulinarianCombatDashboard({characterId,level=6,proficiencyBonus=
    <button className="action-button secondary mt-3" onClick={nextTurn}>Start next turn / reset command limit</button>
    {lastAction&&<p className="parchment-card p-3 rounded text-sm mt-3">{lastAction}</p>}
   </Card.Content></Card>
-  <Card><Card.Header>Prepared Combat Recipes</Card.Header><Card.Content><div className="grid md:grid-cols-2 gap-2">{actions.map(a=><div className="parchment-card rounded p-3" key={a.name}><div className="flex items-center justify-between gap-2"><strong>{a.name}</strong><span className="text-xs">{a.type}</span></div><p className="text-sm mt-1">{a.detail}</p><button className="sheet-ghost-button mt-2" onClick={()=>onNavigate('spells')}>Open grimoire / prepared recipes</button></div>)}</div></Card.Content></Card>
+  <Card><Card.Header>Prepared Combat & Support Recipes</Card.Header><Card.Content>{actions.length===0?<p className="text-sm">No leveled recipes are currently marked prepared. Open the grimoire to prepare them; unprepared recipes are intentionally not shown as available actions.</p>:<div className="grid md:grid-cols-2 gap-2">{actions.map(a=><div className="parchment-card rounded p-3" key={a.name}><div className="flex items-center justify-between gap-2"><strong>{a.name}</strong><span className="text-xs">{a.type}</span></div><p className="text-sm mt-1">{a.detail}</p><button className="sheet-ghost-button mt-2" onClick={()=>onNavigate('spells')}>Open recipe details</button></div>)}</div>}</Card.Content></Card>
   <Card><Card.Header>Magical Seasoning · Level 6</Card.Header><Card.Content><p className="text-sm mb-2">Choose a seasoning and spend an available spell slot. This tracker records the slot expenditure; apply the feature to a qualifying effect under your DM's exact trigger rules.</p><div className="flex flex-wrap gap-2"><select className="sheet-input" value={seasoning} onChange={e=>setSeasoning(e.target.value)}><option>Spicy</option><option>Savory</option><option>Bitter</option></select><select className="sheet-input" value={slot} onChange={e=>setSlot(e.target.value)}>{Object.keys(spellSlots).filter(k=>Number(k)>0).map(k=><option key={k}>{k}</option>)}</select><button className="action-button" disabled={!(spellSlots[Number(slot)]||[]).some(x=>!x)} onClick={spendSeasoning}>Spend slot</button></div><p className="text-xs mt-2">Spicy: +1d6 damage per slot level. Savory: +1d6 healing or temporary HP per slot level. Bitter: apply the failed-save debuff from your class feature.</p></Card.Content></Card>
   <Card><Card.Header>Combat Decision Guide</Card.Header><Card.Content><div className="space-y-2 text-sm">{[['Enemies advancing','Web or Slow to control the battlefield.'],['Party needs accuracy / saves','Bless (maintain Concentration).'],['One ally is in danger','Healing Word as a Bonus Action, or Cure Wounds with your Action.'],['Several allies are hurt','Mass Healing Word as a Bonus Action.'],['Enemy spellcaster acts','Counterspell with your Reaction.'],['No urgent spell / command','Dodge, Help when in range, or reposition.']].map(([s,d])=><div className="parchment-card rounded p-3" key={s}><strong>{s}</strong><p className="text-xs mt-1">{d}</p></div>)}</div></Card.Content></Card>
  </div>;
