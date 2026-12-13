@@ -271,6 +271,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         setPreparedSpells(character.preparedSpells || {});
       }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [character, characterDataPrefix]);
 
   // Ensure spellSlots are properly initialized
@@ -281,6 +282,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         spellSlots: DEFAULT_STATS.spellSlots
       }));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats.spellSlots]);
 
   // Fix proficiency bonus for existing characters
@@ -292,6 +294,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         proficiencyBonus: correctProficiencyBonus
       }));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats.level]);
 
   // Debug: Monitor stats changes
@@ -327,13 +330,11 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [restPreview, setRestPreview] = useState(null);
   
   // States for conditions autocomplete
-  const [inputValue, setInputValue] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   
   // States for customizable quick actions and attacks
   const [customQuickActions, setCustomQuickActions] = usePersistentState(`${characterDataPrefix}_customQuickActions`, []);
-  const [customAttacks, setCustomAttacks] = usePersistentState(`${characterDataPrefix}_customAttacks`, []);
   
   // States for quick actions autocomplete
   const [quickActionInput, setQuickActionInput] = useState('');
