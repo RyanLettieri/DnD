@@ -1695,3 +1695,116 @@ body {
     padding: 10px 16px;
   }
 }
+
+
+/* Culinarian spellbook: compact, readable recipe browsing */
+.culinarian-book .culinarian-stat {
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--sheet-line);
+  border-radius: 12px;
+  background: var(--sheet-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.culinarian-book .culinarian-stat span {
+  color: var(--sheet-brown);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.culinarian-book .culinarian-stat strong {
+  color: var(--sheet-ink);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+.culinarian-alert {
+  padding: 1rem;
+  border: 1px solid rgba(180, 120, 45, 0.42);
+  border-radius: 14px;
+  background: rgba(190, 139, 64, 0.1);
+}
+.culinarian-recipe-card,
+.culinarian-level-group {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--sheet-line);
+  border-radius: 13px;
+  background: var(--sheet-paper);
+  color: var(--sheet-ink);
+}
+.culinarian-recipe-card {
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.culinarian-recipe-card:hover {
+  border-color: var(--sheet-copper);
+  box-shadow: 0 5px 16px rgba(55, 35, 16, 0.08);
+  transform: translateY(-1px);
+}
+.culinarian-level-group h3 {
+  color: var(--sheet-brown);
+  font-weight: 700;
+}
+.culinarian-known-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--sheet-line);
+}
+.culinarian-custom {
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--sheet-copper);
+  border-radius: 12px;
+  background: var(--sheet-paper);
+}
+.culinarian-custom summary {
+  cursor: pointer;
+  color: var(--sheet-brown);
+  font-weight: 700;
+}
+.culinarian-book .sheet-row-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.culinarian-book .sheet-row-title {
+  color: var(--sheet-ink);
+}
+
+/* Confectioner artwork and construct cards */
+.golem-card {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,255,255,0.52), transparent 38%),
+    var(--sheet-paper);
+  border: 1px solid var(--sheet-line);
+  box-shadow: 0 5px 18px rgba(55, 35, 16, 0.07);
+}
+.golem-art-image {
+  flex: 0 0 auto;
+  padding: 0.35rem;
+  background: linear-gradient(145deg, rgba(255,255,255,0.72), rgba(205,177,135,0.24));
+  border: 1px solid var(--sheet-line);
+  box-shadow: 0 7px 18px rgba(55, 35, 16, 0.12);
+}
+.dark .golem-art-image {
+  background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(0,0,0,0.2));
+}
+.golem-card img {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .culinarian-book .culinarian-stat {
+    padding: 0.65rem;
+  }
+  .culinarian-known-row {
+    flex-direction: column;
+  }
+  .golem-art-image {
+    width: 112px;
+    height: 112px;
+  }
+}

@@ -56,6 +56,8 @@ const EnhancedNotes = ({ characterDataPrefix }) => {
       case 'location':
         setLocations(locations.filter(l => l.id !== id));
         break;
+      default:
+        break;
     }
   };
 
@@ -70,6 +72,8 @@ const EnhancedNotes = ({ characterDataPrefix }) => {
         break;
       case 'location':
         setLocations(locations.map(l => l.id === id ? { ...l, ...updatedData } : l));
+        break;
+      default:
         break;
     }
   };

@@ -4,8 +4,8 @@ import usePersistentState from '../hooks/usePersistentState';
 
 const ProficienciesLanguages = ({ characterDataPrefix }) => {
   // Character-specific proficiencies and languages
-  const [proficiencies, setProficiencies] = usePersistentState(`${characterDataPrefix}_toolProficiencies`, []);
-  const [languages, setLanguages] = usePersistentState(`${characterDataPrefix}_languages`, []);
+  const [proficiencies] = usePersistentState(`${characterDataPrefix}_toolProficiencies`, []);
+  const [languages] = usePersistentState(`${characterDataPrefix}_languages`, []);
 
   return (
     <Card>

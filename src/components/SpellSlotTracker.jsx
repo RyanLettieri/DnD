@@ -1,7 +1,8 @@
 import React from 'react';
 import Card from './Card';
+import { CULINARIAN_SLOT_TABLE } from '../data/culinarianData';
 
-const SpellSlotTracker = ({ spellSlots, onUpdateSpellSlots, level, intelligence, proficiencyBonus }) => {
+const SpellSlotTracker = ({ spellSlots, onUpdateSpellSlots, level, intelligence, proficiencyBonus, progression = 'artificer' }) => {
   const getSpellSlotsForLevel = (charLevel) => {
     // Artificer spell slot progression
     const slotsByLevel = {
@@ -29,7 +30,9 @@ const SpellSlotTracker = ({ spellSlots, onUpdateSpellSlots, level, intelligence,
     return slotsByLevel[charLevel] || { 1: 0 };
   };
 
-  const availableSlots = getSpellSlotsForLevel(level);
+  const availableSlots = progression === 'full'
+    ? Object.fromEntries((CULINARIAN_SLOT_TABLE[Number(level) - 1] || []).map((count, index) => count > 0 ? [String(index + 1), count] : null).filter(Boolean))
+    : getSpellSlotsForLevel(Number(level));
   const maxSpellLevel = Math.max(...Object.keys(availableSlots).map(Number));
 
   // Spellcasting math (Artificer uses Intelligence)
@@ -92,7 +95,7 @@ const SpellSlotTracker = ({ spellSlots, onUpdateSpellSlots, level, intelligence,
             {Object.keys(availableSlots).map(spellLevel => {
               const levelNum = parseInt(spellLevel);
               const maxSlots = availableSlots[levelNum];
-              const currentSlots = spellSlots[levelNum] || Array(maxSlots).fill(false);
+              const currentSlots = (spellSlots[levelNum] || Array(maxSlots).fill(false)).slice(0, maxSlots);
               const usedSlots = currentSlots.filter(slot => slot).length;
               
               return (
