@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 
 const SpellCard=({spell,details,level=0,characterLevel=1})=>{
- const [expanded,setExpanded]=useState(false);
+ const [expanded,setExpanded]=useState(true);
  const getScaledDamage=(damage,charLevel,spellLevel)=>{
   if(!damage||spellLevel!==0)return damage;
   const extra=Math.floor((Number(charLevel)-1)/4);
