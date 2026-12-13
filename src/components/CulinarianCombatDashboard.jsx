@@ -79,7 +79,11 @@ export function CulinarianQuickActions({characterId,level=6,onNavigate=()=>{}}){
   <div className="mt-4"><div className="flex items-center justify-between"><strong className="text-sm parchment-text">Golem commands</strong><span className="text-xs parchment-text-light">{commands.length}/{commandLimit} this turn</span></div>
    {golems.length===0?<p className="text-xs parchment-text-light mt-2">No active golems. Your quick spell actions are still available.</p>:<div className="space-y-2 mt-2">{golems.map(g=><div key={g.id} className="flex items-center justify-between gap-2 parchment-card rounded p-2"><div className="min-w-0"><strong className="text-sm">{g.name||g.recipe}</strong><div className="text-xs">{ROLES[g.recipe]?.action||'Custom command'}</div></div><button className="action-button text-xs" disabled={turnUse.bonusAction||commands.includes(g.id)||commands.length>=commandLimit||g.withinRange===false} onClick={()=>command(g)}>{commands.includes(g.id)?'Commanded':turnUse.bonusAction?'Bonus Action spent':'Command'}</button></div>)}</div>}
   </div>
-  <button className="sheet-ghost-button w-full mt-3" onClick={()=>onNavigate('combat')}>Open combat dashboard</button>
+  <div className="grid grid-cols-2 gap-2 mt-3">
+   <button className="parchment-card rounded p-2 text-left" onClick={()=>onNavigate('culinarian')}><strong className="block text-sm">Magical Seasoning</strong><span className="text-xs">Open class features</span></button>
+   <button className="parchment-card rounded p-2 text-left" onClick={()=>onNavigate('combat')}><strong className="block text-sm">Turn Tracker</strong><span className="text-xs">Action / Bonus / Reaction</span></button>
+  </div>
+  <button className="sheet-ghost-button w-full mt-3" onClick={()=>onNavigate('spells')}>Open full grimoire</button>
  </div>;
 }
 
