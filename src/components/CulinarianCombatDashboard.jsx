@@ -28,16 +28,16 @@ function useBrigade(characterId,level){
  return {brigade,setBrigade,max};
 }
 
-export function CulinarianConstructOverview({characterId,level=6}){
+export function CulinarianConstructOverview({characterId,level=6,proficiencyBonus=3,onNavigate=()=>{}}){
  const {brigade}=useBrigade(characterId,level);
  const golems=brigade.golems||[];
  return <div className="sheet-panel attacks-panel p-5">
   <div className="flex items-center justify-between gap-2 mb-3"><h3 className="sheet-title mb-0">Constructs</h3><span className="text-xs parchment-text-light">{golems.length}/{level>=14?5:level>=10?4:3} active</span></div>
   {golems.length===0?<div className="parchment-card rounded p-3 text-sm parchment-text-light">No constructs currently active. Create your brigade during a Long Rest.</div>:<>
-   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{golems.map(g=><div className="parchment-card rounded p-3" key={g.id}><div className="flex items-center justify-between gap-2"><strong>{g.name||g.recipe}</strong><span className="text-xs">{g.recipe}</span></div><div className="text-xs mt-1">AC {13+(Number(3)||3)} · {g.position||'Position not set'}</div><div className="text-xs mt-1">{ROLES[g.recipe]?.action||'Custom construct'}</div></div>)}</div>
+   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{golems.map(g=><div className="parchment-card rounded p-3" key={g.id}><div className="flex items-center justify-between gap-2"><strong>{g.name||g.recipe}</strong><span className="text-xs">{g.recipe}</span></div><div className="text-xs mt-1">AC {13+(Number(proficiencyBonus)||2)} · {g.position||'Position not set'}</div><div className="text-xs mt-1">{ROLES[g.recipe]?.action||'Custom construct'}</div></div>)}</div>
    <div className="text-xs mt-2 parchment-text-light">Shared construct HP: {brigade.sharedHP??0}/{brigade.maxHP??(level>=10?6*level:5+5*level)} · Shared temp HP: {brigade.sharedTempHP||0}</div>
   </>}
-  <button className="sheet-ghost-button w-full mt-3" onClick={()=>window.dispatchEvent(new CustomEvent('openCulinarianTab'))}>Manage brigade & positions</button>
+  <button className="sheet-ghost-button w-full mt-3" onClick={()=>onNavigate('culinarian')}>Manage brigade & positions</button>
  </div>;
 }
 
@@ -51,20 +51,25 @@ export function CulinarianQuickActions({characterId,level=6,onNavigate=()=>{}}){
   if(commands.includes(g.id)||commands.length>=commandLimit)return;
   setBrigade(p=>({...p,commands:[...(p.commands||[]),g.id]}));
  };
- const items=[
-  {name:'Healing Word',type:'Bonus Action',tab:'spells'},
-  {name:'Mass Healing Word',type:'Bonus Action',tab:'spells'},
-  {name:'Sanctuary',type:'Bonus Action',tab:'spells'},
-  {name:'Bless',type:'Action',tab:'spells'},
-  {name:'Web / Slow',type:'Action',tab:'spells'},
-  {name:'Counterspell',type:'Reaction',tab:'spells'},
-  {name:'Magical Seasoning',type:'Feature',tab:'culinarian'}
+ const [prepared]=usePersistentState('character_'+characterId+'_culinarianPrepared',{});
+ const recipeActions=[
+  {name:'Healing Word',type:'Bonus Action',level:1},
+  {name:'Mass Healing Word',type:'Bonus Action',level:3},
+  {name:'Sanctuary',type:'Bonus Action',level:1},
+  {name:'Bless',type:'Action',level:1},
+  {name:'Web',type:'Action',level:2},
+  {name:'Slow',type:'Action',level:3},
+  {name:'Cure Wounds',type:'Action',level:1},
+  {name:'Counterspell',type:'Reaction',level:3},
+  {name:'Dispel Magic',type:'Action',level:3}
  ];
+ const items=recipeActions.filter(item=>(prepared[item.level]||[]).includes(item.name));
  return <div className="sheet-panel p-5">
   <div className="flex items-center justify-between mb-3"><h3 className="sheet-title mb-0">Quick Actions</h3><span className="text-xs parchment-text-light">Culinarian</span></div>
   <div className="grid grid-cols-2 gap-2">
-   {items.map(item=><button key={item.name} className="parchment-card rounded p-2 text-left hover:shadow" onClick={()=>onNavigate(item.tab)}><strong className="block text-sm parchment-text">{item.name}</strong><span className="text-xs parchment-text-light">{item.type}</span></button>)}
+   {items.map(item=><button key={item.name} className="parchment-card rounded p-2 text-left hover:shadow" onClick={()=>onNavigate('spells')}><strong className="block text-sm parchment-text">{item.name}</strong><span className="text-xs parchment-text-light">{item.type}</span></button>)}
   </div>
+  {items.length===0&&<p className="text-xs parchment-text-light mb-3">No leveled recipes marked prepared. Open your grimoire to prepare combat options.</p>}
   <div className="mt-4"><div className="flex items-center justify-between"><strong className="text-sm parchment-text">Golem commands</strong><span className="text-xs parchment-text-light">{commands.length}/{commandLimit} this turn</span></div>
    {golems.length===0?<p className="text-xs parchment-text-light mt-2">No active golems. Your quick spell actions are still available.</p>:<div className="space-y-2 mt-2">{golems.map(g=><div key={g.id} className="flex items-center justify-between gap-2 parchment-card rounded p-2"><div className="min-w-0"><strong className="text-sm">{g.name||g.recipe}</strong><div className="text-xs">{ROLES[g.recipe]?.action||'Custom command'}</div></div><button className="action-button text-xs" disabled={commands.includes(g.id)||commands.length>=commandLimit||g.withinRange===false} onClick={()=>command(g)}>{commands.includes(g.id)?'Commanded':'Command'}</button></div>)}</div>}
   </div>
