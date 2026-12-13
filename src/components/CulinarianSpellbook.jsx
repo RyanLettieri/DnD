@@ -6,7 +6,7 @@ import {SPELL_DETAILS} from '../data/spells';
 import SpellCard from './SpellCard';
 
 const levelChoices=(level,grimoire)=>Object.entries(CULINARIAN_RECIPES)
-  .filter(([lvl])=>Number(lvl)<=Math.min(9,Math.ceil(level/2)))
+  .filter(([lvl])=>Number(lvl)>0&&Number(lvl)<=Math.min(9,Math.ceil(level/2)))
   .flatMap(([lvl,names])=>names.filter(name=>!(grimoire[lvl]||[]).includes(name)).map(name=>({value:lvl+'|'+name,label:(Number(lvl)===0?'Cantrip':'Level '+lvl)+' · '+name,level:Number(lvl),name})));
 
 export default function CulinarianSpellbook({characterId,level=1,intelligence=10}){
@@ -16,6 +16,8 @@ export default function CulinarianSpellbook({characterId,level=1,intelligence=10
  const [search,setSearch]=useState('');
  const [tab,setTab]=useState('browse');
  const [newRecipe,setNewRecipe]=useState({name:'',level:1});
+ const [catchOne,setCatchOne]=useState('');
+ const [catchTwo,setCatchTwo]=useState('');
  const intMod=Math.floor((Number(intelligence)-10)/2);
  const preparedLimit=Math.max(1,Number(level)+intMod);
  const cantripsKnown=level>=10?5:level>=4?4:3;
@@ -26,6 +28,8 @@ export default function CulinarianSpellbook({characterId,level=1,intelligence=10
  const expectedGrimoireRecipes=6+2*Math.max(0,Number(level)-1);
  const leveledKnown=known.filter(x=>x.level>0).length;
  const options=useMemo(()=>levelChoices(level,grimoire),[level,grimoire]);
+ const missingCount=Math.max(0,expectedGrimoireRecipes-leveledKnown);
+ const catchUp=()=>{const values=[catchOne,catchTwo].filter(Boolean);if(values.length===0||values.length>missingCount||new Set(values).size!==values.length)return;setGrimoire(p=>{const next={...p};values.forEach(value=>{const [lvl,...parts]=value.split('|');const name=parts.join('|');next[lvl]=[...(next[lvl]||[]),name];});return next;});setCatchOne('');setCatchTwo('');setTab('grimoire');};
  const add=(lvl,name)=>{const n=String(name||'').trim();if(!n)return false;if(known.some(x=>x.name.toLowerCase()===n.toLowerCase()))return false;if(Number(lvl)===0&&cantripCount>=cantripsKnown)return false;if(Number(lvl)>maxSpellLevel)return false;setGrimoire(p=>({...p,[lvl]:[...(p[lvl]||[]),n]}));return true;};
  const toggle=(lvl,name)=>{if(Number(lvl)===0)return;const list=prepared[lvl]||[];const exists=list.includes(name);if(!exists&&preparedCount>=preparedLimit)return;setPrepared(p=>({...p,[lvl]:exists?list.filter(x=>x!==name):[...(p[lvl]||[]),name]}));};
  const remove=(lvl,name)=>{setGrimoire(p=>({...p,[lvl]:(p[lvl]||[]).filter(x=>x!==name)}));setPrepared(p=>({...p,[lvl]:(p[lvl]||[]).filter(x=>x!==name)}));};
@@ -37,6 +41,7 @@ export default function CulinarianSpellbook({characterId,level=1,intelligence=10
   <Card><Card.Header>Culinary Grimoire</Card.Header><Card.Content>
    <p className="text-sm mb-3">Browse the handbook's proposed recipe pool, add approved recipes to your grimoire, then prepare leveled recipes. The pool is a playtest proposal; confirm choices with your DM.</p>
    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">{[['Prepared',preparedCount+' / '+preparedLimit],['Cantrips',cantripCount+' / '+cantripsKnown],['Leveled recipes',leveledKnown+' / '+expectedGrimoireRecipes],['Highest slot',maxSpellLevel]].map(([a,b])=><div className="parchment-card p-3 rounded" key={a}><small>{a}</small><div className="font-bold">{b}</div></div>)}</div>
+   {missingCount>0&&<div className="parchment-card p-3 rounded mb-4 border border-amber-700/30"><div className="font-semibold">Grimoire needs {missingCount} more {missingCount===1?'recipe':'recipes'}</div><p className="text-xs opacity-70 mt-1">The handbook expects {expectedGrimoireRecipes} leveled recipes at level {level}. This is especially useful when creating a character above level 1. Add the missing level-up choices here.</p><div className="grid md:grid-cols-2 gap-2 mt-2"><label className="text-xs">Recipe choice<select className="sheet-input w-full mt-1" value={catchOne} onChange={e=>setCatchOne(e.target.value)}><option value="">Choose a recipe</option>{options.map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label>{missingCount>1&&<label className="text-xs">Second recipe<select className="sheet-input w-full mt-1" value={catchTwo} onChange={e=>setCatchTwo(e.target.value)}><option value="">Choose a different recipe</option>{options.filter(x=>x.value!==catchOne).map(x=><option key={x.value} value={x.value}>{x.label}</option>)}</select></label>}</div><button className="action-button mt-2" disabled={!catchOne||(missingCount>1&&!catchTwo)||catchOne===catchTwo} onClick={catchUp}>Add {missingCount>1?'two':'recipe'} to grimoire</button></div>}
    <div className="flex flex-wrap gap-2 mb-4" role="tablist">{[['browse','Browse recipes'],['grimoire','My grimoire'],['prepared','Prepared']].map(([v,label])=><button key={v} className={tab===v?'action-button':'action-button secondary'} onClick={()=>setTab(v)}>{label}</button>)}</div>
    <div className="flex flex-wrap gap-2 mb-3"><input className="sheet-input flex-1 min-w-[180px]" placeholder="Search recipes and spells" value={search} onChange={e=>setSearch(e.target.value)}/><button className="action-button secondary" onClick={()=>setPrepared({})}>Clear preparation</button></div>
    {tab==='browse'&&<div className="space-y-2">{shown.map(x=>{const isKnown=(grimoire[x.level]||[]).some(n=>n.toLowerCase()===x.name.toLowerCase());return <div className="parchment-card p-3 rounded" key={x.level+'-'+x.name}><div className="flex flex-wrap justify-between gap-2 items-start"><div className="min-w-0 flex-1"><div className="flex gap-2 items-center"><b>{x.name}</b><span className="sheet-row-pill">{x.level===0?'Cantrip':'Level '+x.level}</span>{isKnown&&<span className="text-xs opacity-70">In grimoire</span>}</div><div className="text-sm mt-1">{SPELL_DETAILS[x.name]?.description||'Rules text is not in the app yet. Add the DM-approved description to your notes or custom recipe entry.'}</div>{SPELL_DETAILS[x.name]&&<div className="text-xs opacity-70 mt-1">{SPELL_DETAILS[x.name].castingTime||'Casting time not listed'} · {SPELL_DETAILS[x.name].range||'Range not listed'} · {SPELL_DETAILS[x.name].duration||'Duration not listed'}</div>}</div><button className="action-button secondary" disabled={isKnown||(x.level===0&&cantripCount>=cantripsKnown)} onClick={()=>addFromLevel(x.level,x.name)}>{isKnown?'Added':'Add to Grimoire'}</button></div></div>})}{shown.length===0&&<p className="text-sm opacity-70">No matching recipes at your current level.</p>}</div>}
