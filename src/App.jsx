@@ -4,6 +4,7 @@ import CharacterDashboard from './components/CharacterDashboard';
 import CharacterSheet from './components/CharacterSheet';
 import { ABILITY_KEYS } from './data/characterOptions';
 import { getAbilityModifier, getClassConfig, getProficiencyBonus } from './utils/characterRules';
+import { CULINARIAN_SLOT_TABLE } from './data/culinarianData';
 import './styles/enhancements.css';
 
 const DEFAULT_STATS = {
@@ -132,7 +133,10 @@ const buildStats = (characterData, previousStats = {}) => {
       : maxHP,
     tempHP: Math.max(0, Number(characterData.combatStats?.tempHP ?? previousStats.tempHP) || 0),
     speed: Math.max(0, Number(characterData.combatStats?.speed) || Number(previousStats.speed) || 30),
-    initiative: Number(characterData.combatStats?.initiative ?? previousStats.initiative) || 0
+    initiative: Number(characterData.combatStats?.initiative ?? previousStats.initiative) || 0,
+    ...(characterData.class === 'Culinarian' ? {
+      spellSlots: Object.fromEntries((CULINARIAN_SLOT_TABLE[level - 1] || []).map((count, index) => count > 0 ? [String(index + 1), Array.from({ length: count }, (_, slotIndex) => Boolean(previousStats.spellSlots?.[index + 1]?.[slotIndex]))] : null).filter(Boolean))
+    } : {})
   };
 };
 
