@@ -330,6 +330,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [restPreview, setRestPreview] = useState(null);
   
   // States for conditions autocomplete
+  const [, setInputValue] = useState('');
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   
