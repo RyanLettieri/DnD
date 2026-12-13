@@ -3,7 +3,6 @@ import usePersistentState from '../hooks/usePersistentState';
 import {getClassConfig,getProficiencyBonus} from '../utils/characterRules';
 import {CULINARIAN_SLOT_TABLE,CULINARIAN_RECIPES,CULINARIAN_PROGRESSION} from '../data/culinarianData';
 
-const ASI_LEVELS=[4,8,12,16];
 const ABILITIES=['strength','dexterity','constitution','intelligence','wisdom','charisma'];
 const label=s=>s.charAt(0).toUpperCase()+s.slice(1);
 export default function LevelUpManager({characterId,characterClass='Artificer',subclass='',stats,onApply}){
@@ -28,7 +27,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const conMod=Math.floor(((Number(stats.constitution)||10)-10)/2);
  const isCulinarian=characterClass==='Culinarian';
  const choices=useMemo(()=>Object.entries(CULINARIAN_RECIPES).filter(([lvl])=>Number(lvl)>0&&Number(lvl)<=Math.min(9,Math.ceil(nextLevel/2))).flatMap(([lvl,names])=>names.filter(n=>!(grimoire[lvl]||[]).includes(n)).map(n=>({value:lvl+'|'+n,label:'Level '+lvl+' · '+n}))),[grimoire,nextLevel]);
- const asi=ASI_LEVELS.includes(nextLevel);
+ const asi=(isCulinarian?[4,8,12,16]:[4,8,12,16,19]).includes(nextLevel);
  const cantripLimit=nextLevel>=10?5:nextLevel>=4?4:3;
  const cantripOptions=(CULINARIAN_RECIPES[0]||[]).filter(name=>!(grimoire[0]||[]).includes(name));
  const needsCantrip=isCulinarian&&(nextLevel===4||nextLevel===10)&&(grimoire[0]||[]).length<cantripLimit;
