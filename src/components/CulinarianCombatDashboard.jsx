@@ -50,11 +50,12 @@ export function CulinarianQuickActions({characterId,level=6,onNavigate=()=>{}}){
  const {brigade,setBrigade}=useBrigade(characterId,level);
  const golems=brigade.golems||[];
  const commands=brigade.commands||[];
- const [expanded,setExpanded]=useState(false);
+ const [turnUse,setTurnUse]=usePersistentState('character_'+characterId+'_culinarianTurnUse',{action:false,bonusAction:false,reaction:false});
  const commandLimit=level>=10?2:1;
  const command=(g)=>{
-  if(commands.includes(g.id)||commands.length>=commandLimit)return;
+  if(turnUse.bonusAction||commands.includes(g.id)||commands.length>=commandLimit)return;
   setBrigade(p=>({...p,commands:[...(p.commands||[]),g.id]}));
+  setTurnUse(p=>({...p,bonusAction:true}));
  };
  const [prepared]=usePersistentState('character_'+characterId+'_culinarianPrepared',{});
  const recipeActions=[
@@ -76,7 +77,7 @@ export function CulinarianQuickActions({characterId,level=6,onNavigate=()=>{}}){
   </div>
   {items.length===0&&<p className="text-xs parchment-text-light mb-3">No leveled recipes marked prepared. Open your grimoire to prepare combat options.</p>}
   <div className="mt-4"><div className="flex items-center justify-between"><strong className="text-sm parchment-text">Golem commands</strong><span className="text-xs parchment-text-light">{commands.length}/{commandLimit} this turn</span></div>
-   {golems.length===0?<p className="text-xs parchment-text-light mt-2">No active golems. Your quick spell actions are still available.</p>:<div className="space-y-2 mt-2">{golems.map(g=><div key={g.id} className="flex items-center justify-between gap-2 parchment-card rounded p-2"><div className="min-w-0"><strong className="text-sm">{g.name||g.recipe}</strong><div className="text-xs">{ROLES[g.recipe]?.action||'Custom command'}</div></div><button className="action-button text-xs" disabled={commands.includes(g.id)||commands.length>=commandLimit||g.withinRange===false} onClick={()=>command(g)}>{commands.includes(g.id)?'Commanded':'Command'}</button></div>)}</div>}
+   {golems.length===0?<p className="text-xs parchment-text-light mt-2">No active golems. Your quick spell actions are still available.</p>:<div className="space-y-2 mt-2">{golems.map(g=><div key={g.id} className="flex items-center justify-between gap-2 parchment-card rounded p-2"><div className="min-w-0"><strong className="text-sm">{g.name||g.recipe}</strong><div className="text-xs">{ROLES[g.recipe]?.action||'Custom command'}</div></div><button className="action-button text-xs" disabled={turnUse.bonusAction||commands.includes(g.id)||commands.length>=commandLimit||g.withinRange===false} onClick={()=>command(g)}>{commands.includes(g.id)?'Commanded':turnUse.bonusAction?'Bonus Action spent':'Command'}</button></div>)}</div>}
   </div>
   <button className="sheet-ghost-button w-full mt-3" onClick={()=>onNavigate('combat')}>Open combat dashboard</button>
  </div>;
