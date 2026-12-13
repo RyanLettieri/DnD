@@ -30,11 +30,11 @@ The prepared limit is Culinarian level + Intelligence modifier (minimum one). Ca
 
 ## Manage the Confectioner brigade
 1. Choose a recipe in the create panel; its original portrait and passive ability preview appear.
-2. Create up to three golems at level 3, four at level 10, and five at level 14. Each has its own name, position, conditions, movement counter and notes.
+2. Create up to three golems at level 3, four at level 10, and five at level 14. Each has its own illustrated portrait, name, position, conditions, movement counter, command-range toggle and notes.
 3. All golems share one HP pool and one temporary HP pool. Incoming damage removes temporary HP first. Area damage to multiple tokens should be applied once to the shared pool.
-4. Press Command to spend a Bonus Action command. You can command one golem per turn until level 10, then two different golems per turn. Use New Turn to reset command and movement counters.
+4. Press Command Ability to spend a Bonus Action and activate that golem's recipe. The tracker records the ability text for table resolution; it does not roll attacks or saves automatically. You can command one golem per turn until level 10, then two different golems per turn. Out-of-range or incapacitated golems cannot be commanded. Use New Turn to reset command and movement counters.
 5. Use the character sheet's Long Rest button (or the Brigade Manager's Long Rest control) to restore the shared pool, clear conditions, refresh Grapevine's five charges and reset Grand Banquet.
-6. At level 6+, Magical Seasoning spends a spell slot and records the seasoning expenditure. Apply the listed bonus manually to the commanded recipe.
+6. At level 6+, Magical Seasoning spends a spell slot and records the seasoning expenditure. Apply the listed bonus manually to the commanded recipe. The shared full-caster slot table is used by level-up and the spell-slot tracker.
 7. At level 14, activate Grand Banquet once per Long Rest. Track its one-minute duration manually; it grants shared temporary HP, extra movement, and a once-per-turn PB bonus.
 
 ## Important table rulings
