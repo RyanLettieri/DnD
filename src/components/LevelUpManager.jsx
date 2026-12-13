@@ -19,7 +19,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const [featNotes,setFeatNotes]=useState('');
  const [grimoire,setGrimoire]=usePersistentState('character_'+characterId+'_culinarianGrimoire',{0:['Guidance','Resistance','Spare the Dying'],1:['Bless','Cure Wounds','Goodberry','Healing Word','Sanctuary','Purify Food and Drink']});
  const [,setFeatures]=usePersistentState('character_'+characterId+'_customFeatures',[]);
- const [,setCulinaryChoices]=usePersistentState('character_'+characterId+'_culinarianChoices',{techniques:'',signatureRecipes:'',expertise:'',notes:''});
+ const [culinaryChoices,setCulinaryChoices]=usePersistentState('character_'+characterId+'_culinarianChoices',{techniques:'',signatureRecipes:'',expertise:'',notes:''});
  const [featureChoice,setFeatureChoice]=useState('');
  const currentLevel=Number(stats.level)||1;
  const nextLevel=Math.min(20,currentLevel+1);
@@ -34,8 +34,8 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const needsCantrip=isCulinarian&&(nextLevel===4||nextLevel===10)&&(grimoire[0]||[]).length<cantripLimit;
  const progressionFeature=isCulinarian?CULINARIAN_PROGRESSION.filter(x=>x[0]===nextLevel):[];
  const slotsForNext=isCulinarian?(CULINARIAN_SLOT_TABLE[nextLevel-1]||[]):[];
- const canConfirm=(!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo))&&(!needsCantrip||cantripChoice)&&(!asi||asiMode!=='feat'||featName.trim())&&(!choicePrompt||featureChoice.trim());
  const choicePrompt=isCulinarian?({2:'Choose your first Culinary Technique',10:'Choose your second Culinary Technique',11:'Record your Signature Recipe',13:'Record your Expertise choices',17:'Record your Legendary Recipe choices',19:'Choose your Epic Boon'}[nextLevel]||''):'';
+ const canConfirm=(!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo))&&(!needsCantrip||cantripChoice)&&(!asi||asiMode!=='feat'||featName.trim())&&(!choicePrompt||featureChoice.trim());
  const techniqueOptions=['Quick Service','Potent Seasoning','Restorative Stock'];
  const openModal=()=>{setHpGain(Math.floor(hitDie/2)+1);setRecipeOne(choices[0]?.value||'');setRecipeTwo(choices[1]?.value||'');setCantripChoice(cantripOptions[0]||'');setOpen(true);};
  const apply=()=>{
