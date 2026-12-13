@@ -11,6 +11,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const [hpGain,setHpGain]=useState(4);
  const [recipeOne,setRecipeOne]=useState('');
  const [recipeTwo,setRecipeTwo]=useState('');
+ const [cantripChoice,setCantripChoice]=useState('');
  const [asiMode,setAsiMode]=useState('ability');
  const [abilityOne,setAbilityOne]=useState('intelligence');
  const [abilityTwo,setAbilityTwo]=useState('constitution');
@@ -28,12 +29,15 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
  const isCulinarian=characterClass==='Culinarian';
  const choices=useMemo(()=>Object.entries(CULINARIAN_RECIPES).filter(([lvl])=>Number(lvl)>0&&Number(lvl)<=Math.min(9,Math.ceil(nextLevel/2))).flatMap(([lvl,names])=>names.filter(n=>!(grimoire[lvl]||[]).includes(n)).map(n=>({value:lvl+'|'+n,label:'Level '+lvl+' · '+n}))),[grimoire,nextLevel]);
  const asi=ASI_LEVELS.includes(nextLevel);
+ const cantripLimit=nextLevel>=10?5:nextLevel>=4?4:3;
+ const cantripOptions=(CULINARIAN_RECIPES[0]||[]).filter(name=>!(grimoire[0]||[]).includes(name));
+ const needsCantrip=isCulinarian&&(nextLevel===4||nextLevel===10)&&(grimoire[0]||[]).length<cantripLimit;
  const progressionFeature=isCulinarian?CULINARIAN_PROGRESSION.filter(x=>x[0]===nextLevel):[];
  const slotsForNext=isCulinarian?(CULINARIAN_SLOT_TABLE[nextLevel-1]||[]):[];
- const canConfirm=(!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo))&&(!asi||asiMode!=='feat'||featName.trim());
+ const canConfirm=(!isCulinarian||(recipeOne&&recipeTwo&&recipeOne!==recipeTwo))&&(!needsCantrip||cantripChoice)&&(!asi||asiMode!=='feat'||featName.trim());
  const choicePrompt=isCulinarian?({2:'Choose your first Culinary Technique',10:'Choose your second Culinary Technique',11:'Record your Signature Recipe',13:'Record your Expertise choices',17:'Record your Legendary Recipe choices',19:'Choose your Epic Boon'}[nextLevel]||''):'';
  const techniqueOptions=['Quick Service','Potent Seasoning','Restorative Stock'];
- const openModal=()=>{setHpGain(Math.floor(hitDie/2)+1);setRecipeOne(choices[0]?.value||'');setRecipeTwo(choices[1]?.value||'');setOpen(true);};
+ const openModal=()=>{setHpGain(Math.floor(hitDie/2)+1);setRecipeOne(choices[0]?.value||'');setRecipeTwo(choices[1]?.value||'');setCantripChoice(cantripOptions[0]||'');setOpen(true);};
  const apply=()=>{
   if(nextLevel<=currentLevel||!canConfirm)return;
   const hpIncrease=Math.max(1,(Number(hpGain)||1)+conMod);
@@ -43,6 +47,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
    slotsForNext.forEach((count,index)=>{if(count>0){const old=stats.spellSlots?.[index+1]||[];slots[index+1]=Array.from({length:count},(_,i)=>Boolean(old[i]));}});
    next.spellSlots=slots;
    [recipeOne,recipeTwo].forEach(value=>{const [lvl,...nameParts]=value.split('|');const name=nameParts.join('|');if(name)setGrimoire(p=>({...p,[lvl]:[...(p[lvl]||[]),name]}));});
+   if(needsCantrip&&cantripChoice)setGrimoire(p=>({...p,0:[...(p[0]||[]),cantripChoice]}));
   }
   if(isCulinarian&&featureChoice.trim()){
    const field=nextLevel===2||nextLevel===10?'techniques':nextLevel===13?'expertise':nextLevel===19?'notes':'signatureRecipes';
@@ -70,6 +75,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
    {asi&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">Ability Score Improvement · Level {nextLevel}</h3><div className="flex flex-wrap gap-4 mb-2"><label className="text-sm flex items-center gap-2"><input type="radio" checked={asiMode==='ability'} onChange={()=>setAsiMode('ability')}/> Ability scores</label><label className="text-sm flex items-center gap-2"><input type="radio" checked={asiMode==='feat'} onChange={()=>setAsiMode('feat')}/> Feat</label></div>{asiMode==='ability'?<div className="grid md:grid-cols-2 gap-2"><label className="text-sm">First ability<select className="sheet-input w-full mt-1" value={abilityOne} onChange={e=>setAbilityOne(e.target.value)}>{ABILITIES.map(a=><option key={a} value={a}>{label(a)} ({stats[a]||10})</option>)}</select></label><label className="text-sm">Second ability (same = +2 to first)<select className="sheet-input w-full mt-1" value={abilityTwo} onChange={e=>setAbilityTwo(e.target.value)}>{ABILITIES.map(a=><option key={a} value={a}>{label(a)} ({stats[a]||10})</option>)}</select></label></div>:<div className="space-y-2"><input className="sheet-input w-full" placeholder="Feat name" value={featName} onChange={e=>setFeatName(e.target.value)}/><textarea className="sheet-input w-full" rows="2" placeholder="Feat notes / benefits" value={featNotes} onChange={e=>setFeatNotes(e.target.value)}/></div>}<p className="text-xs opacity-70 mt-2">Ability scores cannot exceed 20. Verify feat prerequisites and table-specific ASI rules with your DM.</p></section>}
    {choicePrompt&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">{choicePrompt}</h3>{(nextLevel===2||nextLevel===10)?<select className="sheet-input w-full" value={featureChoice} onChange={e=>setFeatureChoice(e.target.value)}><option value="">Choose a technique</option>{techniqueOptions.map(x=><option key={x} value={x}>{x}</option>)}</select>:<textarea className="sheet-input w-full" rows="2" placeholder={nextLevel===13?'Enter skill or tool expertise':nextLevel===19?'Enter Epic Boon':'Enter recipe name and notes'} value={featureChoice} onChange={e=>setFeatureChoice(e.target.value)}/>}<p className="text-xs opacity-70 mt-2">This choice is saved to the character's Culinarian feature notes when you confirm the level-up.</p></section>}
    {progressionFeature.length>0&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-1">Culinarian features gained</h3>{progressionFeature.map(f=><div key={f[1]}><b>{f[1]}</b><p className="text-sm">{f[2]}</p></div>)}</section>}
+   {needsCantrip&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-2">New cantrip known</h3><p className="text-sm mb-2">Your cantrips-known limit increases to {cantripLimit}. Choose one additional cantrip.</p><select className="sheet-input w-full" value={cantripChoice} onChange={e=>setCantripChoice(e.target.value)}>{cantripOptions.map(name=><option key={name} value={name}>{name}</option>)}</select></section>}
    {isCulinarian&&<section className="parchment-card p-3 rounded mb-4"><h3 className="font-bold mb-1">Spell slots after leveling</h3><p className="text-sm">{slotsForNext.map((n,i)=>n? n+' × Level '+(i+1):null).filter(Boolean).join(' · ')}</p><p className="text-xs opacity-70">Existing used slots stay used; newly gained slots start available.</p></section>}
    <div className="flex justify-end gap-2"><button className="action-button secondary" onClick={()=>setOpen(false)}>Cancel</button><button className="action-button" disabled={!canConfirm} onClick={apply}>Confirm Level Up</button></div>
   </div></div>}
