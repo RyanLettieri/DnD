@@ -38,6 +38,7 @@ import FeaturesTracker from './FeaturesTracker';
 import SpellPreparation from './SpellPreparation';
 import InfusionsTracker from './InfusionsTracker';
 import CulinarianClassFeatures from './CulinarianClassFeatures';
+import { CulinarianConstructOverview, CulinarianQuickActions, CulinarianCombatDashboard } from './CulinarianCombatDashboard';
 import CulinarianSpellbook from './CulinarianSpellbook';
 import CharacterBackgroundEditor from './CharacterBackgroundEditor';
 import CharacterFeaturesEditor from './CharacterFeaturesEditor';
@@ -894,288 +895,47 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               </div>
             </div>
 
-            {/* Attacks/Spells Block */}
-            <div className="sheet-panel attacks-panel p-5">
-              <h3 className="sheet-title">
-                {characterClass === 'Artificer' ? 'Spells/Cantrips' : 'Attacks'}
-              </h3>
-              <div className="attack-table mb-4">
-                {(() => {
-                  if (characterClass === 'Artificer') {
-                    // Show prepared spells and cantrips for Artificer
-                    const allPreparedSpells = [];
-                    
-                    // Add cantrips (level 0)
-                    if (preparedSpells[0]) {
-                      preparedSpells[0].forEach(spell => {
-                        allPreparedSpells.push({
-                          name: spell,
-                          type: 'Cantrip',
-                          icon: 'cantrip',
-                          details: SPELL_DETAILS[spell] || {},
-                          level: 0
-                        });
-                      });
+            {/* Culinarian construct overview replaces generic attacks */}
+            {characterClass === 'Culinarian' ? (
+              <CulinarianConstructOverview characterId={characterId} level={stats.level} />
+            ) : (
+              <div className="sheet-panel attacks-panel p-5">
+                <h3 className="sheet-title">{characterClass === 'Artificer' ? 'Spells/Cantrips' : 'Attacks'}</h3>
+                <div className="attack-table mb-4">
+                  {(() => {
+                    if (characterClass === 'Artificer') {
+                      const allPreparedSpells = [];
+                      if (preparedSpells[0]) preparedSpells[0].forEach(spell => allPreparedSpells.push({ name: spell, type: 'Cantrip', icon: 'cantrip', details: SPELL_DETAILS[spell] || {}, level: 0 }));
+                      for (let level = 1; level <= 9; level++) if (preparedSpells[level]) preparedSpells[level].forEach(spell => allPreparedSpells.push({ name: spell, type: `Level ${level}`, icon: 'spell', details: SPELL_DETAILS[spell] || {}, level }));
+                      if (!allPreparedSpells.length) return <div className="text-sm text-[#8B4513] text-center py-4">No spells prepared</div>;
+                      return allPreparedSpells.map((spell,index)=><div key={index} className="attack-row"><div className="flex items-center space-x-2"><span className="sheet-icon attack-icon"><SheetIcon name={spell.icon}/></span><div className="flex-1"><div className="attack-name">{spell.name}</div><div className="attack-meta">{spell.type}</div></div></div><div className="attack-damage">{spell.details.damage ? getDamageForLevel(spell.details.damage,stats.level,spell.level) : '—'}</div></div>);
                     }
-
-                    // Add prepared spells (levels 1+)
-                    for (let level = 1; level <= 9; level++) {
-                      if (preparedSpells[level]) {
-                        preparedSpells[level].forEach(spell => {
-                          allPreparedSpells.push({
-                            name: spell,
-                            type: `Level ${level}`,
-                            icon: 'spell',
-                            details: SPELL_DETAILS[spell] || {},
-                            level: level
-                          });
-                        });
-                      }
-                    }
-                    
-                    if (allPreparedSpells.length === 0) {
-                      return (
-                        <div className="text-sm text-[#8B4513] text-center py-4">No spells prepared</div>
-                      );
-                    }
-                    
-                    return allPreparedSpells.map((spell, index) => (
-                      <div key={index} className="attack-row">
-                        <div className="flex items-center space-x-2">
-                          <span className="sheet-icon attack-icon"><SheetIcon name={spell.icon} /></span>
-                          <div className="flex-1">
-                            <div className="attack-name">{spell.name}</div>
-                            <div className="attack-meta">{spell.type}</div>
-                          </div>
-                        </div>
-                        <div className="attack-damage">
-                          {spell.details.damage ? getDamageForLevel(spell.details.damage, stats.level, spell.level) : '—'}
-                        </div>
-                      </div>
-                    ));
-                    
-                  } else if (characterClass === 'Barbarian') {
-                    // Show attacks for Barbarian
-                    return (
-                      <>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Greataxe</div>
-                            <div className="text-sm text-[#8B4513]">+{strMod} | 2d12 + 3</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">2d12 + 3</div>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Javelin</div>
-                            <div className="text-sm text-[#8B4513]">+{strMod} | 1d6 + 1</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">1d6 + 1</div>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Unarmed Strike</div>
-                            <div className="text-sm text-[#8B4513]">+{strMod} | 1 + {strMod}</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">1 + {strMod}</div>
-                        </div>
-                      </>
-                    );
-                  } else {
-                    // Default attacks for other classes
-                    return (
-                      <>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Longsword</div>
-                            <div className="text-sm text-[#8B4513]">+{strMod} | 1d8 + 1</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">1d8 + 1</div>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Shortsword</div>
-                            <div className="text-sm text-[#8B4513]">+{strMod} | 1d6</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">1d6</div>
-                        </div>
-                        <div className="flex items-center justify-between p-3 bg-[#f5e6d3] border border-[#d4c8a8] rounded">
-                          <div className="flex-1">
-                            <div className="font-semibold text-[#654321]">Dagger</div>
-                            <div className="text-sm text-[#8B4513]">+{dexMod} | 1d4</div>
-                          </div>
-                          <div className="text-sm font-bold text-[#654321]">1d4</div>
-                        </div>
-                      </>
-                    );
-                  }
-                })()}
+                    return <div className="text-sm text-[#8B4513] text-center py-4">See Actions for your attacks.</div>;
+                  })()}
+                </div>
+                <button onClick={() => setActiveTab(characterClass === 'Artificer' ? 'spells' : 'actions')} className="sheet-ghost-button w-full">View All {characterClass === 'Artificer' ? 'Spells' : 'Attacks'}</button>
               </div>
-              <button 
-                onClick={() => setActiveTab(characterClass === 'Artificer' ? 'spells' : 'actions')}
-                className="sheet-ghost-button w-full"
-              >
-                View All {characterClass === 'Artificer' ? 'Spells' : 'Attacks'}
-              </button>
-            </div>
+            )}
           </div>
 
           {/* Right Column - Narrow */}
           <div className="lg:col-span-3 space-y-4">
             
             {/* Quick Actions Block */}
-            <div className="sheet-panel p-5">
-              <h3 className="sheet-title with-gear">Quick Actions</h3>
-              <div className="space-y-2 mb-4">
-                {(() => {
-                  // Get all actions (default + custom)
-                  const getAllActions = () => {
-                    const defaultActions = [];
-                    
-                    if (characterClass === 'Barbarian') {
-                      defaultActions.push(
-                        { name: 'Rage', icon: 'rage' },
-                        { name: 'Unarmored Defense', icon: 'armor' },
-                        { name: 'Reckless Attack', icon: 'attack' },
-                        { name: 'Danger Sense', icon: 'wisdom' }
-                      );
-                    } else if (characterClass === 'Artificer') {
-                      defaultActions.push(
-                        { name: 'Infuse Item', icon: 'infuse' },
-                        { name: 'Shield', icon: 'shield' }
-                      );
-                    } else if (character?.name === 'Inituga' && character?.race === 'Tortle') {
-                      defaultActions.push(
-                        { name: 'Eldritch Cannon', icon: 'spell' },
-                        { name: 'Firebolt Cantrip', icon: 'cantrip' },
-                        { name: 'Shell Defense', icon: 'shield' }
-                      );
-                    }
-                    
-                    // Add custom actions with default icon
-                    const customActionsWithIcons = customQuickActions.map(action => ({
-                      name: action,
-                      icon: 'tool'
-                    }));
-                    
-                    return [...defaultActions, ...customActionsWithIcons];
-                  };
-
-                  const allActions = getAllActions();
-                  
-                  if (allActions.length === 0) {
-                    return (
-                      <div className="text-sm text-[#8B4513] text-center py-4">No quick actions available</div>
-                    );
-                  }
-
-                  return allActions.map((action, index) => (
-                    <div key={index} className="side-action-row">
-                      <span className="sheet-icon side-action-icon"><SheetIcon name={action.icon} /></span>
-                      <div className="flex-1">
-                        <div className="side-action-name">{action.name}</div>
-                      </div>
-                      {customQuickActions.includes(action.name) && (
-                        <button
-                          onClick={() => setCustomQuickActions(prev => prev.filter(a => a !== action.name))}
-                          className="remove-link"
-                        >
-                          Remove
-                        </button>
-                      )}
-                    </div>
-                  ));
-                })()}
-              </div>
-              
-              {/* Add Custom Action Input */}
-              <div className="mb-4">
-                <div className="relative">
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      placeholder="Add custom quick action..."
-                      className="sheet-input flex-1 min-w-0"
-                      value={quickActionInput}
-                      onChange={(e) => {
-                        const value = e.target.value.trim();
-                        setQuickActionInput(value);
-                        if (value.length > 0) {
-                          const filtered = ALL_AVAILABLE_ACTIONS.filter(action =>
-                            action.toLowerCase().includes(value.toLowerCase())
-                          );
-                          setQuickActionSuggestions(filtered);
-                          setShowQuickActionSuggestions(true);
-                        } else {
-                          setShowQuickActionSuggestions(false);
-                        }
-                      }}
-                      onKeyPress={(e) => {
-                        if (e.key === 'Enter') {
-                          const action = quickActionInput.trim();
-                          if (action && !customQuickActions.includes(action)) {
-                            setCustomQuickActions(prev => [...prev, action]);
-                            setQuickActionInput('');
-                            setShowQuickActionSuggestions(false);
-                          }
-                        }
-                      }}
-                      onFocus={() => {
-                        if (quickActionInput.length > 0) {
-                          const filtered = ALL_AVAILABLE_ACTIONS.filter(action =>
-                            action.toLowerCase().includes(quickActionInput.toLowerCase())
-                          );
-                          setQuickActionSuggestions(filtered);
-                          setShowQuickActionSuggestions(true);
-                        }
-                      }}
-                    />
-                    <button
-                      onClick={() => {
-                        const action = quickActionInput.trim();
-                        if (action && !customQuickActions.includes(action)) {
-                          setCustomQuickActions(prev => [...prev, action]);
-                          setQuickActionInput('');
-                          setShowQuickActionSuggestions(false);
-                        }
-                      }}
-                      className="sheet-add-button"
-                    >
-                      Add
-                    </button>
-                  </div>
-                  
-                  {/* Autocomplete Dropdown */}
-                  {showQuickActionSuggestions && quickActionSuggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#d4c8a8] rounded shadow-lg z-10 max-h-40 overflow-y-auto">
-                      {quickActionSuggestions.map((suggestion, index) => (
-                        <div
-                          key={index}
-                          className="px-3 py-2 hover:bg-[#f5e6d3] cursor-pointer text-sm text-[#654321]"
-                          onClick={() => {
-                            if (!customQuickActions.includes(suggestion)) {
-                              setCustomQuickActions(prev => [...prev, suggestion]);
-                            }
-                            setQuickActionInput('');
-                            setShowQuickActionSuggestions(false);
-                          }}
-                        >
-                          {suggestion}
-                        </div>
-                      ))}
-                    </div>
-                  )}
+            {characterClass === 'Culinarian' ? (
+              <CulinarianQuickActions characterId={characterId} level={stats.level} onNavigate={setActiveTab} />
+            ) : (
+              <div className="sheet-panel p-5">
+                <h3 className="sheet-title with-gear">Quick Actions</h3>
+                <div className="space-y-2 mb-4">
+                  {['Attack','Dodge','Help','Cast a Spell'].map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
+                  {customQuickActions.map(action=><div key={action} className="side-action-row"><span className="flex-1">{action}</span><button onClick={()=>setCustomQuickActions(prev=>prev.filter(x=>x!==action))} className="remove-link">Remove</button></div>)}
                 </div>
+                <div className="flex gap-2"><input type="text" placeholder="Add custom quick action..." className="sheet-input flex-1 min-w-0" value={quickActionInput} onChange={e=>setQuickActionInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&quickActionInput.trim()&&!customQuickActions.includes(quickActionInput.trim())){setCustomQuickActions(p=>[...p,quickActionInput.trim()]);setQuickActionInput('');}}}/><button className="sheet-add-button" onClick={()=>{const action=quickActionInput.trim();if(action&&!customQuickActions.includes(action))setCustomQuickActions(p=>[...p,action]);setQuickActionInput('');}}>Add</button></div>
+                <button onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full mt-3">Manage Actions</button>
               </div>
-              
-              <button 
-                onClick={() => setActiveTab('actions')}
-                className="sheet-ghost-button w-full"
-              >
-                Manage Actions
-              </button>
-            </div>
-
+            )}
+ 
             {/* Conditions Block */}
             <div className="sheet-panel p-5">
               <h3 className="sheet-title with-plus">Conditions</h3>
@@ -1380,161 +1140,27 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const renderCombatTab = () => {
     const characterClass = character?.class || stats.class || 'Artificer';
-    
+    if (characterClass === 'Culinarian') {
+      return (
+        <div className="space-y-5">
+          <Card>
+            <Card.Header>Combat Statistics</Card.Header>
+            <Card.Content>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {[['Armor Class',derivedStats.armorClass],['Initiative',(getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0))>=0?'+'+(getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0)):(getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0))],['Speed',(Number(stats.speed)||30)+' ft'],['Proficiency','+'+(Number(stats.proficiencyBonus)||2)]].map(([label,value])=><div className="parchment-card p-3 rounded text-center" key={label}><div className="text-xs parchment-text-light">{label}</div><div className="text-2xl font-bold parchment-text">{value}</div></div>)}
+              </div>
+            </Card.Content>
+          </Card>
+          <Card><Card.Header>Hit Dice & Short-Rest Recovery</Card.Header><Card.Content><HitDice level={stats.level} hitDiceSize={stats.hitDiceSize||8} hitDiceSpent={stats.hitDiceSpent||0} conMod={getModifier(Number(stats.constitution)||10)} onApplyHealing={amount=>setStats(prev=>({...prev,HP:Math.min(prev.MaxHP,(Number(prev.HP)||0)+Math.max(0,Number(amount)||0))}))} onChange={({hitDiceSize,hitDiceSpent})=>setStats(prev=>({...prev,hitDiceSize:hitDiceSize??prev.hitDiceSize,hitDiceSpent:hitDiceSpent??prev.hitDiceSpent}))}/></Card.Content></Card>
+          <CulinarianCombatDashboard characterId={characterId} level={stats.level} proficiencyBonus={stats.proficiencyBonus} intelligence={stats.intelligence} spellSlots={stats.spellSlots||{}} onUpdateSpellSlots={newSlots=>setStats(prev=>({...prev,spellSlots:newSlots}))} onNavigate={setActiveTab}/>
+        </div>
+      );
+    }
     return (
       <div className="space-y-6">
-        <Card>
-          <Card.Header>Combat Stats</Card.Header>
-          <Card.Content>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="parchment-card p-4 rounded-lg text-center">
-                <div className="parchment-text-light text-sm font-semibold">Armor Class</div>
-                <div className="parchment-text text-2xl font-bold">
-                  {(() => {
-                    const baseAC = Number(stats.armorClass) || 10;
-                    const characterClass = character?.class || stats.class || 'Artificer';
-                    
-                    if (characterClass === 'Barbarian') {
-                      // Unarmored Defense: 10 + DEX mod + CON mod
-                      const dexMod = getModifier(parseInt(stats.dexterity) || 10);
-                      const conMod = getModifier(parseInt(stats.constitution) || 10);
-                      const barbarianAC = 10 + dexMod + conMod;
-                      return barbarianAC;
-                    }
-                    
-                    return baseAC;
-                  })()}
-                </div>
-                <div className="text-xs parchment-text-light mt-1">
-                  {(() => {
-                    const characterClass = character?.class || stats.class || 'Artificer';
-                    if (characterClass === 'Barbarian') {
-                      const dexMod = getModifier(parseInt(stats.dexterity) || 10);
-                      const conMod = getModifier(parseInt(stats.constitution) || 10);
-                      return `10 + ${dexMod >= 0 ? '+' : ''}${dexMod} (DEX) + ${conMod >= 0 ? '+' : ''}${conMod} (CON)`;
-                    }
-                    return 'Base AC';
-                  })()}
-                </div>
-              </div>
-              <div className="parchment-card p-4 rounded-lg text-center">
-                <div className="parchment-text-light text-sm font-semibold">Initiative</div>
-                <div className="parchment-text text-2xl font-bold">
-                  {(getModifier(parseInt(stats.dexterity) || 10) + (Number(stats.initiative) || 0))}
-                </div>
-              </div>
-              <div className="parchment-card p-4 rounded-lg text-center">
-                <div className="parchment-text-light text-sm font-semibold">Speed</div>
-                <div className="parchment-text text-2xl font-bold">{Number(stats.speed) || 30}</div>
-              </div>
-              <div className="parchment-card p-4 rounded-lg text-center">
-                <div className="parchment-text-light text-sm font-semibold">Prof Bonus</div>
-                <div className="parchment-text text-2xl font-bold">+{Number(stats.proficiencyBonus) || 2}</div>
-              </div>
-            </div>
-          </Card.Content>
-        </Card>
-        <Card>
-          <Card.Header>Hit Dice</Card.Header>
-          <Card.Content>
-            <HitDice
-              level={stats.level}
-              hitDiceSize={stats.hitDiceSize || 8}
-              hitDiceSpent={stats.hitDiceSpent || 0}
-              conMod={getModifier(parseInt(stats.constitution) || 10)}
-              onApplyHealing={(amount) =>
-                setStats(prev => ({
-                  ...prev,
-                  HP: Math.min(prev.MaxHP, (Number(prev.HP) || 0) + Math.max(0, Number(amount) || 0))
-                }))}
-              onChange={({ hitDiceSize, hitDiceSpent }) =>
-                setStats(prev => ({
-                  ...prev,
-                  hitDiceSize: hitDiceSize ?? prev.hitDiceSize,
-                  hitDiceSpent: hitDiceSpent ?? prev.hitDiceSpent
-                }))}
-            />
-          </Card.Content>
-        </Card>
-        
-        {/* Class-specific Actions */}
-        {characterClass === 'Barbarian' ? (
-          <Card>
-            <Card.Header>Barbarian Actions</Card.Header>
-            <Card.Content>
-              <div className="space-y-4">
-                <ActionCard
-                  title="Attack"
-                  description="Make one melee or ranged attack"
-                  type="action"
-                />
-                <ActionCard
-                  title="Rage"
-                  description="On your turn, you can enter a rage as a bonus action. While raging, you gain resistance to bludgeoning, piercing, and slashing damage, and you have advantage on Strength checks and Strength saving throws."
-                  type="bonus_action"
-                />
-                <ActionCard
-                  title="Dodge"
-                  description="Impose disadvantage on attacks against you, advantage on DEX saves"
-                  type="action"
-                />
-              </div>
-            </Card.Content>
-          </Card>
-        ) : characterClass === 'Artificer' ? (
-          <>
-            <Card>
-              <Card.Header>Artificer Actions</Card.Header>
-              <Card.Content>
-                <div className="space-y-4">
-                  <ActionCard
-                    title="Attack"
-                    description="Make one melee or ranged attack"
-                    type="action"
-                  />
-                  <ActionCard
-                    title="Shell Defense"
-                    description="Withdraw into shell: +4 AC, advantage on STR and CON saves, disadvantage on DEX saves, speed 0"
-                    type="action"
-                  />
-                  <ActionCard
-                    title="Dodge"
-                    description="Impose disadvantage on attacks against you, advantage on DEX saves"
-                    type="action"
-                  />
-                </div>
-              </Card.Content>
-            </Card>
-            <Card>
-              <Card.Header>Eldritch Cannon</Card.Header>
-              <Card.Content>
-                <ElditchCannonCard 
-                  spellSlots={stats.spellSlots}
-                  onUpdateSpellSlots={(newSpellSlots) => setStats({ ...stats, spellSlots: newSpellSlots })}
-                  characterDataPrefix={characterDataPrefix}
-                />
-              </Card.Content>
-            </Card>
-          </>
-        ) : (
-          <Card>
-            <Card.Header>Actions</Card.Header>
-            <Card.Content>
-              <div className="space-y-4">
-                <ActionCard
-                  title="Attack"
-                  description="Make one melee or ranged attack"
-                  type="action"
-                />
-                <ActionCard
-                  title="Dodge"
-                  description="Impose disadvantage on attacks against you, advantage on DEX saves"
-                  type="action"
-                />
-              </div>
-            </Card.Content>
-          </Card>
-        )}
+        <Card><Card.Header>Combat Stats</Card.Header><Card.Content><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Armor Class</div><div className="parchment-text text-2xl font-bold">{characterClass==='Barbarian'?10+getModifier(Number(stats.dexterity)||10)+getModifier(Number(stats.constitution)||10):Number(stats.armorClass)||10}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Initiative</div><div className="parchment-text text-2xl font-bold">{getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0)}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Speed</div><div className="parchment-text text-2xl font-bold">{Number(stats.speed)||30}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Prof Bonus</div><div className="parchment-text text-2xl font-bold">+{Number(stats.proficiencyBonus)||2}</div></div></div></Card.Content></Card>
+        <Card><Card.Header>Hit Dice</Card.Header><Card.Content><HitDice level={stats.level} hitDiceSize={stats.hitDiceSize||8} hitDiceSpent={stats.hitDiceSpent||0} conMod={getModifier(Number(stats.constitution)||10)} onApplyHealing={amount=>setStats(prev=>({...prev,HP:Math.min(prev.MaxHP,(Number(prev.HP)||0)+Math.max(0,Number(amount)||0))}))} onChange={({hitDiceSize,hitDiceSpent})=>setStats(prev=>({...prev,hitDiceSize:hitDiceSize??prev.hitDiceSize,hitDiceSpent:hitDiceSpent??prev.hitDiceSpent}))}/></Card.Content></Card>
+        <Card><Card.Header>Combat Actions</Card.Header><Card.Content><div className="space-y-3"><ActionCard title="Attack" description="Make one melee or ranged attack." type="action"/><ActionCard title="Dodge" description="Until your next turn, attacks against you have disadvantage and you have advantage on Dexterity saving throws." type="action"/></div></Card.Content></Card>
       </div>
     );
   };
