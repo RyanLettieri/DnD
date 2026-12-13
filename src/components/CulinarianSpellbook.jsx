@@ -64,7 +64,6 @@ export default function CulinarianSpellbook({characterId,level=1,intelligence=10
   .filter(([lvl])=>Number(lvl)<=maxSpellLevel&&(filterLevel==='all'||Number(filterLevel)===Number(lvl)))
   .flatMap(([lvl,names])=>names.map(name=>({name,level:Number(lvl),known:(grimoire[lvl]||[]).some(x=>x.toLowerCase()===name.toLowerCase())})))
   .filter(x=>x.name.toLowerCase().includes(search.toLowerCase()));
- const myRecipes=known.filter(x=>(filterLevel==='all'||x.level===Number(filterLevel))&&x.name.toLowerCase().includes(search.toLowerCase()));
  const preparedItems=known.filter(x=>x.level===0||(prepared[x.level]||[]).includes(x.name)).filter(x=>x.name.toLowerCase().includes(search.toLowerCase()));
  return <div className="culinarian-book space-y-4">
   <Card><Card.Header><div className="flex items-center justify-between gap-2"><span>Culinary Grimoire</span><span className="text-xs opacity-70">Level {level} · INT {intMod>=0?'+':''}{intMod}</span></div></Card.Header><Card.Content>
