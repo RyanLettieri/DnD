@@ -3,7 +3,7 @@ import { CULINARIAN_PROGRESSION, CULINARIAN_RECIPES, CULINARIAN_SLOT_TABLE } fro
 describe('Culinarian handbook progression', () => {
   test('defines the handbook features at their correct character levels', () => {
     expect(CULINARIAN_PROGRESSION).toHaveLength(16);
-    expect(CULINARIAN_PROGRESSION.map(([level]) => level)).toEqual(
+    expect(CULINARIAN_PROGRESSION.map(feature => Array.isArray(feature) ? feature[0] : feature.level)).toEqual(
       [1, 1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 17, 18, 19, 20]
     );
   });
