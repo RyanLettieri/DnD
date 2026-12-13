@@ -33,7 +33,7 @@ The prepared limit is Culinarian level + Intelligence modifier (minimum one). Ca
 2. Create up to three golems at level 3, four at level 10, and five at level 14. Each has its own name, position, conditions, movement counter and notes.
 3. All golems share one HP pool and one temporary HP pool. Incoming damage removes temporary HP first. Area damage to multiple tokens should be applied once to the shared pool.
 4. Press Command to spend a Bonus Action command. You can command one golem per turn until level 10, then two different golems per turn. Use New Turn to reset command and movement counters.
-5. Use Long Rest to restore the shared pool, clear conditions, refresh Grapevine's five charges and reset Grand Banquet.
+5. Use the character sheet's Long Rest button (or the Brigade Manager's Long Rest control) to restore the shared pool, clear conditions, refresh Grapevine's five charges and reset Grand Banquet.
 6. At level 6+, Magical Seasoning spends a spell slot and records the seasoning expenditure. Apply the listed bonus manually to the commanded recipe.
 7. At level 14, activate Grand Banquet once per Long Rest. Track its one-minute duration manually; it grants shared temporary HP, extra movement, and a once-per-turn PB bonus.
 
