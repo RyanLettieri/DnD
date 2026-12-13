@@ -1,10 +1,10 @@
 import { CULINARIAN_PROGRESSION, CULINARIAN_RECIPES, CULINARIAN_SLOT_TABLE } from './culinarianData';
 
 describe('Culinarian handbook progression', () => {
-  test('defines all twenty character levels', () => {
-    expect(CULINARIAN_PROGRESSION).toHaveLength(20);
+  test('defines the handbook features at their correct character levels', () => {
+    expect(CULINARIAN_PROGRESSION).toHaveLength(16);
     expect(CULINARIAN_PROGRESSION.map(([level]) => level)).toEqual(
-      Array.from({ length: 20 }, (_, index) => index + 1)
+      [1, 1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 15, 17, 18, 19, 20]
     );
   });
 
