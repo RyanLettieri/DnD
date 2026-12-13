@@ -897,7 +897,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
             {/* Culinarian construct overview replaces generic attacks */}
             {characterClass === 'Culinarian' ? (
-              <CulinarianConstructOverview characterId={characterId} level={stats.level} />
+              <CulinarianConstructOverview characterId={characterId} level={stats.level} proficiencyBonus={stats.proficiencyBonus} onNavigate={setActiveTab} />
             ) : (
               <div className="sheet-panel attacks-panel p-5">
                 <h3 className="sheet-title">{characterClass === 'Artificer' ? 'Spells/Cantrips' : 'Attacks'}</h3>
