@@ -200,6 +200,8 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [equipment, setEquipment] = usePersistentState(`${characterDataPrefix}_equipment`, character?.equipment || DEFAULT_EQUIPMENT);
   const [preparedSpells, setPreparedSpells] = usePersistentState(`${characterDataPrefix}_preparedSpells`, character?.preparedSpells || {});
   const [hasInspiration, setHasInspiration] = usePersistentState(`${characterDataPrefix}_inspiration`, false);
+  const [ragesUsed, setRagesUsed] = usePersistentState(`${characterDataPrefix}_ragesUsed`, 0);
+  const [rageDamage, setRageDamage] = usePersistentState(`${characterDataPrefix}_rageDamage`, 2);
 
   // Function to update character data in the main characters object
   const updateCharacterData = (updates) => {
@@ -607,6 +609,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const renderMainTab = () => {
     const characterClass = character?.class || stats.class || 'Artificer';
+    const quickActions = ['Attack', 'Dodge', 'Help', ...(classConfig.spellcaster ? ['Cast a Spell'] : []), ...(characterClass === 'Barbarian' ? ['Rage'] : [])];
     const strMod = getModifier(parseInt(stats.strength) || 10);
     const dexMod = derivedStats.initiative;
     
@@ -842,37 +845,21 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
               {/* Rage Tracking (Barbarian Only) */}
               {characterClass === 'Barbarian' && (
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <div className="text-sm font-semibold text-[#654321] mb-2">Rage</div>
-                    <div className="flex items-center space-x-2">
-                      <div className="flex-1">
-                        <input 
-                          type="number" 
-                          placeholder="Current"
-                          className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                          defaultValue="0"
-                        />
-                      </div>
-                      <span className="text-[#8B4513]">/</span>
-                      <div className="flex-1">
-                        <input 
-                          type="number" 
-                          placeholder="Total"
-                          className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                          defaultValue={Math.floor(stats.level / 2) + 2}
-                        />
-                      </div>
+                <div className="modern-rage-tracker">
+                  <div className="modern-rage-heading">
+                    <div><span className="modern-rage-kicker">BARBARIAN RESOURCE</span><strong>Rage</strong></div>
+                    <span className="modern-rage-damage">+{Number(rageDamage) || 0} damage</span>
+                  </div>
+                  <div className="modern-rage-uses">
+                    <div><strong>{Math.max(0, (Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2) - (Number(ragesUsed) || 0))}</strong><span>remaining</span></div>
+                    <div className="modern-rage-pips">
+                      {Array.from({ length: Math.max(1, Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2) }, (_, index) => <span key={index} className={index < (Number(ragesUsed) || 0) ? 'is-spent' : ''} />)}
                     </div>
                   </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[#654321] mb-2">Rage Damage</div>
-                    <input 
-                      type="number" 
-                      placeholder="+2"
-                      className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                      defaultValue="2"
-                    />
+                  <div className="modern-rage-controls">
+                    <button type="button" onClick={() => setRagesUsed(value => Math.min(Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2, (Number(value) || 0) + 1))} disabled={(Number(ragesUsed) || 0) >= (Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2)}>Use Rage</button>
+                    <button type="button" onClick={() => setRagesUsed(0)}>Reset Uses</button>
+                    <label>Rage damage <input type="number" min="0" max="20" value={rageDamage} onChange={event => setRageDamage(Math.max(0, Number(event.target.value) || 0))} /></label>
                   </div>
                 </div>
               )}
@@ -938,7 +925,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               <div className="sheet-panel p-5">
                 <h3 className="sheet-title with-gear">Quick Actions</h3>
                 <div className="space-y-2 mb-4">
-                  {['Attack','Dodge','Help','Cast a Spell'].map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
+                  {quickActions.map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
                   {customQuickActions.map(action=><div key={action} className="side-action-row"><span className="flex-1">{action}</span><button onClick={()=>setCustomQuickActions(prev=>prev.filter(x=>x!==action))} className="remove-link">Remove</button></div>)}
                 </div>
                 <div className="flex gap-2"><input type="text" placeholder="Add custom quick action..." className="sheet-input flex-1 min-w-0" value={quickActionInput} onChange={e=>setQuickActionInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&quickActionInput.trim()&&!customQuickActions.includes(quickActionInput.trim())){setCustomQuickActions(p=>[...p,quickActionInput.trim()]);setQuickActionInput('');}}}/><button className="sheet-add-button" onClick={()=>{const action=quickActionInput.trim();if(action&&!customQuickActions.includes(action))setCustomQuickActions(p=>[...p,action]);setQuickActionInput('');}}>Add</button></div>
