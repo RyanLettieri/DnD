@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" fill="none">
+<defs>
+ <linearGradient id="sky" x1="800" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#34485B"/><stop offset=".58" stop-color="#172635"/><stop offset="1" stop-color="#0B1420"/></linearGradient>
+ <linearGradient id="mist" x1="0" y1="260" x2="1600" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#A8B7C0" stop-opacity=".13"/><stop offset=".5" stop-color="#8B9BA6" stop-opacity=".04"/><stop offset="1" stop-color="#D0B58A" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="ridge" x1="800" y1="150" x2="800" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#435363"/><stop offset="1" stop-color="#111D2A"/></linearGradient>
+ <linearGradient id="front" x1="800" y1="240" x2="800" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#263747"/><stop offset="1" stop-color="#0A121D"/></linearGradient>
+ <radialGradient id="moonGlow"><stop stop-color="#D8C6A2" stop-opacity=".2"/><stop offset="1" stop-color="#D8C6A2" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="420" fill="url(#sky)"/>
+<circle cx="1280" cy="95" r="190" fill="url(#moonGlow)"/>
+<circle cx="1280" cy="95" r="30" fill="#D6C6A5" fill-opacity=".78"/>
+<circle cx="1292" cy="84" r="30" fill="#263747"/>
+<g fill="#D6D0C1" fill-opacity=".52">
+ <circle cx="190" cy="72" r="1.5"/><circle cx="320" cy="122" r="1.2"/><circle cx="475" cy="55" r="1.4"/><circle cx="650" cy="103" r="1.2"/><circle cx="830" cy="42" r="1.4"/><circle cx="1040" cy="115" r="1.2"/><circle cx="1430" cy="54" r="1.5"/><circle cx="1510" cy="146" r="1.1"/><circle cx="930" cy="154" r="1.2"/>
+</g>
+<path d="M0 270 120 208 215 250 360 154 475 232 600 132 725 242 860 158 990 252 1110 139 1250 246 1375 170 1510 232 1600 190V420H0Z" fill="#536273" fill-opacity=".42"/>
+<path d="m0 312 180-100 112 53 176-147 140 145 135-105 130 114 165-153 147 145 124-84 191 103v137H0Z" fill="url(#ridge)"/>
+<path d="m360 165 108-47 140 145-62-28-37-4-39-43-34 9Z" fill="#AAB5B8" fill-opacity=".45"/>
+<path d="m1100 152 42-35 147 129-77-34-47 8-36-31Z" fill="#AAB5B8" fill-opacity=".34"/>
+<path d="M0 328 170 276l125 55 150-65 160 80 152-74 145 64 158-90 152 89 156-65 132 55v95H0Z" fill="url(#front)"/>
+<path d="M0 360c180-48 260-4 420-32s245-11 395 14 245-30 400-8 250 20 385-12v98H0Z" fill="#0A121C" fill-opacity=".8"/>
+<path d="M0 333c200-20 260 23 420 0s275-18 410 8 265-15 400-2 240 11 370-8" stroke="url(#mist)" stroke-width="22" stroke-linecap="round"/>
+<g stroke="#A5B0B8" stroke-opacity=".15" stroke-width="1">
+ <path d="M0 385h1600"/><path d="M80 402h1420"/>
+</g>
+</svg>
