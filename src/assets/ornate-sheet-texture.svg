@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <pattern id="micro-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 21.5H22M21.5 0V22" stroke="#d8aa58" stroke-opacity=".09" stroke-width=".55"/>
+      <circle cx="2" cy="2" r=".75" fill="#d8aa58" fill-opacity=".18"/>
+    </pattern>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(165 36) rotate(120) scale(155)">
+      <stop stop-color="#d8aa58" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d8aa58" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="220" height="220" fill="url(#micro-grid)"/>
+  <path d="M-10 174C32 151 57 163 88 143C119 123 127 83 157 72C183 62 202 78 230 53" stroke="#d8aa58" stroke-opacity=".1" stroke-width="1"/>
+  <path d="M-10 185C31 162 57 174 88 154C119 134 127 94 157 83C183 73 202 89 230 64" stroke="#d8aa58" stroke-opacity=".045" stroke-width="5"/>
+  <circle cx="165" cy="36" r="82" fill="url(#glow)"/>
+</svg>
