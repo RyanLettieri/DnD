@@ -12,6 +12,8 @@ import {
   Gauge,
   Heart,
   MessageCircle,
+  Menu,
+  X,
   MoveDiagonal,
   Moon,
   Plus,
@@ -337,6 +339,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     return `${baseDice + extraDice}d${dieSize} ${damageType}`.trim();
   };
   const [activeTab, setActiveTab] = useState('main');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [restPreview, setRestPreview] = useState(null);
   
   // States for conditions autocomplete
@@ -375,6 +378,17 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const toggleProficiency = (skill) =>
     setProficiencies({ ...proficiencies, [skill]: !proficiencies[skill] });
+
+  React.useEffect(() => {
+    setMobileNavOpen(false);
+  }, [activeTab]);
+
+  React.useEffect(() => {
+    if (!mobileNavOpen) return undefined;
+    const handleEscape = event => { if (event.key === 'Escape') setMobileNavOpen(false); };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [mobileNavOpen]);
 
   const openHpModal = (action) => {
     setHpAction(action);
@@ -1397,12 +1411,15 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   return (
     <div className="modern-sheet character-sheet-shell" data-character-class={(character?.class || stats.class || "adventurer").toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
-      <aside className="modern-sidebar">
+      <button type="button" className="modern-mobile-nav-toggle" onClick={() => setMobileNavOpen(value => !value)} aria-expanded={mobileNavOpen} aria-controls="character-section-navigation"><Menu size={18}/><span>Sections</span></button>
+      {mobileNavOpen && <button type="button" className="modern-mobile-nav-backdrop" aria-label="Close section navigation" onClick={() => setMobileNavOpen(false)} />}
+      <aside className={`modern-sidebar ${mobileNavOpen ? 'is-mobile-open' : ''}`} id="character-section-navigation">
         <div className="modern-brand">
           <div className="modern-brand-mark"><img src="/modern-d20-mark.svg" alt="" /></div>
           <div><strong>D&amp;D</strong><span>COMPANION</span></div>
         </div>
 
+        <div className="modern-mobile-nav-heading"><span>Character sections</span><button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation"><X size={18}/></button></div>
         <nav className="modern-nav" aria-label="Character sections">
           {tabs.map((tab) => {
             const tabIcons = {
@@ -1414,7 +1431,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => { setActiveTab(tab.id); setMobileNavOpen(false); }}
                 className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
                 aria-current={activeTab === tab.id ? 'page' : undefined}
               >

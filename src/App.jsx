@@ -379,7 +379,10 @@ export default function App() {
         lastModified: new Date().toISOString(),
         stats,
         proficiencies: characterData.class === existingCharacter.class
-          ? existingCharacter.proficiencies
+          ? {
+              ...(existingCharacter.proficiencies || {}),
+              ...Object.fromEntries((classConfig.skillChoices || []).map(skill => [skill, (characterData.classSkills || []).includes(skill)]))
+            }
           : buildProficiencies(characterData.class, characterData.classSkills || []),
         savingThrows: characterData.class === existingCharacter.class
           ? existingCharacter.savingThrows

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Theater, Search, Plus, Users, Sun, Moon } from 'lucide-react';
+import { Theater, Search, Plus, Users, Sun, Moon, SlidersHorizontal, X } from 'lucide-react';
 import CharacterCard from './CharacterCard';
 import CreateCharacterModal from './CreateCharacterModal';
 import Card from './Card';
@@ -10,7 +10,8 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
   const [searchQuery, setSearchQuery] = useState('');
   const [classFilter, setClassFilter] = useState('all');
   const availableClasses = [...new Set(characters.map(character => character.class).filter(Boolean))].sort();
-  const filteredCharacters = characters.filter(character => {
+  const sortedCharacters = [...characters].sort((a, b) => new Date(b.lastModified || b.createdAt || 0) - new Date(a.lastModified || a.createdAt || 0));
+  const filteredCharacters = sortedCharacters.filter(character => {
     const query = searchQuery.trim().toLowerCase();
     const matchesQuery = !query || [character.name, character.class, character.subclass, character.race].some(value => String(value || '').toLowerCase().includes(query));
     return matchesQuery && (classFilter === 'all' || character.class === classFilter);
@@ -25,15 +26,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
     setEditingCharacter(null);
   };
 
-  const handleDeleteCharacter = (character) => {
-    // Basic safeguard - will enhance this later
-    const confirmDelete = window.confirm(
-      `Are you sure you want to delete "${character.name}"? This action cannot be undone.`
-    );
-    if (confirmDelete) {
-      onDeleteCharacter(character.id);
-    }
-  };
+  const handleDeleteCharacter = (character) => onDeleteCharacter(character.id);
 
   return (
     <div className={`modern-character-select min-h-screen p-6 md:p-10 ${darkMode ? "theme-dark" : "theme-light"}`}>
@@ -66,13 +59,14 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
       </div>
 
       <div className="modern-library-toolbar">
-        <div className="modern-library-count"><Users size={17}/><strong>{characters.length}</strong><span>{characters.length === 1 ? 'character' : 'characters'} in your collection</span></div>
+        <div className="modern-library-count"><Users size={17}/><strong>{characters.length}</strong><span>{characters.length === 1 ? 'character' : 'characters'} in your collection</span>{searchQuery || classFilter !== 'all' ? <small> · {filteredCharacters.length} shown</small> : null}</div>
         <div className="modern-library-controls">
           <label className="modern-character-search"><Search size={16}/><input value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search characters..." aria-label="Search characters" /></label>
-          <select className="modern-class-filter" value={classFilter} onChange={event => setClassFilter(event.target.value)} aria-label="Filter by class">
+          <label className="modern-class-filter-wrap"><SlidersHorizontal size={15}/><select className="modern-class-filter" value={classFilter} onChange={event => setClassFilter(event.target.value)} aria-label="Filter by class">
             <option value="all">All classes</option>
             {availableClasses.map(className => <option key={className} value={className}>{className}</option>)}
-          </select>
+          </select></label>
+          {(searchQuery || classFilter !== 'all') && <button className="modern-clear-filters" onClick={() => { setSearchQuery(''); setClassFilter('all'); }}><X size={14}/> Clear</button>}
           <button onClick={() => setShowCreateModal(true)} className="modern-create-button"><Plus size={16}/> Create Character</button>
         </div>
       </div>
