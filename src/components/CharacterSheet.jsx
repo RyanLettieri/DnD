@@ -1470,125 +1470,101 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   return (
-    <div className="character-sheet-shell min-h-screen" style={{
-      backgroundImage: 'url(/framed-background.png)',
-      backgroundSize: '100% 100%',
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'center'
-    }}>
-      {/* Ornate border container */}
-      <div className="character-sheet-frame min-h-screen relative">
+    <div className="modern-sheet character-sheet-shell">
+      <aside className="modern-sidebar">
+        <div className="modern-brand">
+          <div className="modern-brand-mark">✧</div>
+          <div><strong>D&amp;D</strong><span>COMPANION</span></div>
+        </div>
 
-      {/* Full-width page layout */}
-      <div className="w-full min-h-screen bg-transparent">
-        
-        {/* Compact Header Bar */}
-        <div className="sheet-header w-full px-8 py-5">
-          <div className="flex items-center justify-between w-full gap-6">
-            
-            {/* Left: Back Button */}
+        <nav className="modern-nav" aria-label="Character sections">
+          {tabs.map((tab) => (
             <button
-              onClick={onBackToDashboard}
-              className="sheet-back-link"
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
             >
-              ← Back to Dashboard
+              <span className="modern-nav-glyph" aria-hidden="true">{tab.label.slice(0, 1)}</span>
+              <span>{tab.label}</span>
             </button>
+          ))}
+        </nav>
 
-            {/* Center: Character Info */}
-            <div className="sheet-identity flex items-center space-x-6 flex-1 justify-center">
-              {/* Character Portrait */}
-              <div className="sheet-portrait w-32 h-32 rounded-full overflow-hidden">
-                <img 
-                  src={character?.portrait || '/default-character-portrait.png'} 
-                  alt={character?.name || 'Character'} 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              
-              {/* Character Name and Details */}
-              <div className="sheet-nameplate">
-                <input 
-                  type="text" 
-                  value={stats.characterName}
-                  onChange={(e) => {
-                    const newStats = { ...stats, characterName: e.target.value };
-                    setStats(newStats);
-                    updateCharacterData({ stats: newStats });
-                  }}
-                  className="sheet-name-input"
-                  placeholder="Character Name"
-                  style={{ fontFamily: 'Cinzel, serif' }}
-                />
-                <div className="sheet-subtitle mt-1">
-                  {character?.class}{character?.subclass ? ` (${character.subclass})` : ''} • Level {stats.level} • {character?.race || 'Race not specified'}
-                </div>
-                <div className="sheet-epithet">
-                  {getLevelTitle(stats.level, character?.class)}
-                </div>
-              </div>
+        <div className="modern-sidebar-footer">
+          <button onClick={onBackToDashboard} className="modern-switch-character">
+            <span aria-hidden="true">⇄</span> Switch Character
+          </button>
+          <div className="modern-mini-character">
+            <img src={character?.portrait || '/default-character-portrait.png'} alt="" />
+            <div><strong>{character?.name || stats.characterName || 'Unnamed Character'}</strong><span>Level {stats.level} {character?.class || stats.class}</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main className="modern-main">
+        <header className="modern-top">
+          <div className="modern-hero">
+            <div className="modern-portrait-wrap">
+              <img src={character?.portrait || '/default-character-portrait.png'} alt={character?.name || 'Character portrait'} />
             </div>
-
-            {/* Right: Rest Buttons */}
-            <div className="sheet-header-actions flex items-center space-x-3">
-              {/* Dark Mode Toggle */}
+            <div className="modern-identity">
+              <input
+                type="text"
+                value={stats.characterName}
+                onChange={(e) => {
+                  const newStats = { ...stats, characterName: e.target.value };
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats });
+                }}
+                className="modern-name-input"
+                placeholder="Character Name"
+                aria-label="Character name"
+              />
+              <div className="modern-character-meta">
+                Level {stats.level} {character?.class || stats.class}
+                {character?.subclass ? ` · ${character.subclass}` : ''}
+                {character?.race ? ` · ${character.race}` : ''}
+              </div>
+              <div className="modern-epithet">{getLevelTitle(stats.level, character?.class || stats.class)}</div>
+            </div>
+            <div className="modern-header-actions">
               <button
                 onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-md hover:scale-110 transition-transform"
-                style={{
-                  border: darkMode ? '2px solid rgba(196, 168, 130, 0.3)' : '2px solid rgba(139, 69, 19, 0.2)',
-                }}
+                className="modern-icon-button"
                 title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              >
-                {darkMode ? '☀️' : '🌙'}
-              </button>
-              
-              <div className="level-control flex items-center space-x-2 mr-3">
-                <LevelUpManager
-                  characterId={characterId}
-                  characterClass={character?.class || stats.class || 'Artificer'}
-                  subclass={character?.subclass || ''}
-                  stats={stats}
-                  onApply={(newStats, newLevel) => {
-                    setStats(newStats);
-                    updateCharacterData({ stats: newStats, level: newLevel });
-                  }}
-                />
-              </div>
-              <button className="rest-button short-rest" onClick={() => openRestPreview('short')}>
-                Short Rest
-              </button>
-              <button className="rest-button long-rest" onClick={() => openRestPreview('long')}>
-                Long Rest
-              </button>
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              >{darkMode ? '☼' : '☾'}</button>
+              <LevelUpManager
+                characterId={characterId}
+                characterClass={character?.class || stats.class || 'Artificer'}
+                subclass={character?.subclass || ''}
+                stats={stats}
+                onApply={(newStats, newLevel) => {
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats, level: newLevel });
+                }}
+              />
+              <button className="modern-rest-button short-rest" onClick={() => openRestPreview('short')}>Short Rest</button>
+              <button className="modern-rest-button long-rest" onClick={() => openRestPreview('long')}>Long Rest</button>
             </div>
           </div>
-        </div>
 
-        {/* Full-width Tab Bar */}
-        <div className="sheet-tabs w-full px-10">
-          <div className="flex space-x-10 overflow-x-auto">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`sheet-tab px-3 py-4 text-sm font-medium transition-all whitespace-nowrap border-b-2 ${
-                  activeTab === tab.id
-                    ? 'text-[#654321] border-[#8B4513]'
-                    : 'text-[#8B4513] border-transparent hover:text-[#654321]'
-                }`}
-                style={{ fontFamily: 'Cinzel, serif', textTransform: 'small-caps' }}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="modern-vitals" aria-label="Character combat statistics">
+            <div className="modern-vital hp-vital">
+              <span className="modern-vital-icon">♥</span>
+              <div><small>HIT POINTS</small><strong>{Number(stats.HP) || 0} / {Number(stats.MaxHP) || 0} HP</strong>{(Number(stats.tempHP) || 0) > 0 && <em>+{stats.tempHP} temporary HP</em>}<div className="modern-hp-track"><span style={{ width: `${Math.max(0, Math.min(100, (Number(stats.HP) || 0) / Math.max(1, Number(stats.MaxHP) || 1) * 100))}%` }} /></div></div>
+            </div>
+            <div className="modern-vital"><span className="modern-vital-icon">⬡</span><div><small>ARMOR CLASS</small><strong>{derivedStats.armorClass} AC</strong><em>Defense</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon">◇</span><div><small>INITIATIVE</small><strong>{derivedStats.initiative >= 0 ? '+' : ''}{derivedStats.initiative}</strong><em>Initiative bonus</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon">➤</span><div><small>SPEED</small><strong>{stats.speed || 30} FT.</strong><em>Movement</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon">✦</span><div><small>INSPIRATION</small><strong>—</strong><em>Not marked</em></div></div>
           </div>
-        </div>
-        
-        {/* Three-column content area */}
-      <div className="sheet-content p-6">
+        </header>
+
+        <div className="modern-content">
           {renderTabContent()}
         </div>
-      </div>
+      </main>
 
       {/* Rest Preview Modal */}
       {restPreview && (
