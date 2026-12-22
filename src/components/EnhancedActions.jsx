@@ -197,7 +197,7 @@ const EnhancedActions = ({ character, stats }) => {
                       <div className="flex items-center space-x-2 mb-1">
                         <h3 className="parchment-text font-semibold">{actionName}</h3>
                         <span className={`text-xs px-2 py-1 rounded ${getActionColor(action.type)} bg-artificerBronze/10`}>
-                          {getActionIcon(action.type)} {action.type.replace('_', ' ')}
+                          <Icon aria-hidden="true" size={12} className="mr-1 inline" /> {action.type.replace('_', ' ')}
                         </span>
                         {action.classSpecific && (
                           <span className="text-xs px-2 py-1 rounded bg-artificerBlue/20 text-white">
