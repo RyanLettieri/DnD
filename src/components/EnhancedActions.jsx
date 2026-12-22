@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Card from './Card';
-import { Swords, Sparkles, Footprints, Shield, Handshake, Eye, Clock, Search, Package, Flame, Zap, RotateCw } from 'lucide-react';
+import { Swords, Sparkles, Shield, Zap, RotateCw } from 'lucide-react';
 
 const ACTIONS = {
   "Standard Actions": {
@@ -65,6 +65,12 @@ const ACTIONS = {
       description: "Cast a spell with a casting time of 1 bonus action.",
       type: "bonus_action",
       icon: "✨"
+    },
+    "Command Construct": {
+      description: "Use your bonus action to command one construct in your brigade, following its command options.",
+      type: "bonus_action",
+      icon: "⚙️",
+      classSpecific: "Culinarian"
     },
     "Rage": {
       description: "On your turn, you can enter a rage as a bonus action. While raging, you gain resistance to bludgeoning, piercing, and slashing damage, and you have advantage on Strength checks and Strength saving throws.",
