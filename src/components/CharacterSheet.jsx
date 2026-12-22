@@ -1509,7 +1509,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => { setActiveTab(tab.id); setMobileNavOpen(false); }}
                 className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
                 aria-current={activeTab === tab.id ? 'page' : undefined}
               >
