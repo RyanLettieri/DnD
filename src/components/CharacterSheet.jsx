@@ -199,6 +199,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [activeConditions, setActiveConditions] = usePersistentState(`${characterDataPrefix}_conditions`, character?.conditions || []);
   const [equipment, setEquipment] = usePersistentState(`${characterDataPrefix}_equipment`, character?.equipment || DEFAULT_EQUIPMENT);
   const [preparedSpells, setPreparedSpells] = usePersistentState(`${characterDataPrefix}_preparedSpells`, character?.preparedSpells || {});
+  const [hasInspiration, setHasInspiration] = usePersistentState(`${characterDataPrefix}_inspiration`, false);
 
   // Function to update character data in the main characters object
   const updateCharacterData = (updates) => {
@@ -1586,7 +1587,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             <div className="modern-vital"><span className="modern-vital-icon">⬡</span><div><small>ARMOR CLASS</small><strong>{derivedStats.armorClass} AC</strong><em>Defense</em></div></div>
             <div className="modern-vital"><span className="modern-vital-icon">◇</span><div><small>INITIATIVE</small><strong>{derivedStats.initiative >= 0 ? '+' : ''}{derivedStats.initiative}</strong><em>Initiative bonus</em></div></div>
             <div className="modern-vital"><span className="modern-vital-icon">➤</span><div><small>SPEED</small><strong>{stats.speed || 30} FT.</strong><em>Movement</em></div></div>
-            <div className="modern-vital"><span className="modern-vital-icon">✦</span><div><small>INSPIRATION</small><strong>—</strong><em>Not marked</em></div></div>
+            <button type="button" className={`modern-vital inspiration-vital ${hasInspiration ? "is-available" : ""}`} onClick={() => setHasInspiration(value => !value)} aria-pressed={hasInspiration} title="Toggle inspiration"><span className="modern-vital-icon">✦</span><div><small>INSPIRATION</small><strong>{hasInspiration ? "Available" : "Not marked"}</strong><em>{hasInspiration ? "Click to mark used" : "Click when awarded"}</em></div></button>
           </div>
         </header>
 
