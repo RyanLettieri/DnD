@@ -86,12 +86,6 @@ const INFUSIONS = {
     level: 6,
     maxUses: 1
   },
-  "Resistant Armor": {
-    description: "A creature has resistance to one of the following damage types while wearing this armor: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant, or thunder.",
-    type: "Armor",
-    level: 6,
-    maxUses: 1
-  },
   "Returning Weapon": {
     description: "This magic weapon grants a +1 bonus to attack and damage rolls made with it, and it returns to the wielder's hand immediately after it is used to make a ranged attack.",
     type: "Weapon",
