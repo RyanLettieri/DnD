@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Card from './Card';
+import { Swords, Sparkles, Footprints, Shield, Handshake, Eye, Clock, Search, Package, Flame, Zap, RotateCw } from 'lucide-react';
 
 const ACTIONS = {
   "Standard Actions": {
@@ -120,16 +121,11 @@ const EnhancedActions = ({ character, stats }) => {
 
   const getActionIcon = (type) => {
     switch (type) {
-      case 'action':
-        return '⚔️';
-      case 'bonus_action':
-        return '⚡';
-      case 'reaction':
-        return '🔄';
-      case 'passive':
-        return '🛡️';
-      default:
-        return '📋';
+      case 'action': return Swords;
+      case 'bonus_action': return Zap;
+      case 'reaction': return RotateCw;
+      case 'passive': return Shield;
+      default: return Sparkles;
     }
   };
 
@@ -186,15 +182,17 @@ const EnhancedActions = ({ character, stats }) => {
                 // Otherwise, show the action
                 return true;
               })
-              .map(([actionName, action]) => (
+              .map(([actionName, action]) => {
+              const Icon = getActionIcon(action.type);
+              return (
               <div
                 key={actionName}
-                className="parchment-card p-4 rounded-lg border border-artificerBronze/20 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                className="modern-action-row parchment-card p-4 rounded-lg border border-artificerBronze/20 hover:shadow-lg transition-all duration-200 cursor-pointer"
                 onClick={() => setShowDetails(showDetails === actionName ? null : actionName)}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-start space-x-3 flex-1">
-                    <span className="text-2xl">{action.icon}</span>
+                    <span className="modern-action-glyph"><Icon aria-hidden="true" size={19} strokeWidth={1.9} /></span>
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-1">
                         <h3 className="parchment-text font-semibold">{actionName}</h3>
@@ -266,7 +264,8 @@ const EnhancedActions = ({ character, stats }) => {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Action Economy Summary */}
