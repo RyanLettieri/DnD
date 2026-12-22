@@ -856,9 +856,11 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                 </div>
               )}
 
-              <div className="modern-death-save-panel">
-                <DeathSavingThrows characterDataPrefix={characterDataPrefix} />
-              </div>
+              {(Number(stats.HP) || 0) === 0 && (
+                <div className="modern-death-save-panel">
+                  <DeathSavingThrows characterDataPrefix={characterDataPrefix} />
+                </div>
+              )}
 
             </div>
 

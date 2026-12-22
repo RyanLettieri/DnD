@@ -1057,7 +1057,11 @@
 .modern-header-actions .modern-level-up { color:#171b22!important; background:linear-gradient(135deg,#f0cf86,#c99545)!important; border-color:#d7aa59!important; text-shadow:none; }
 .modern-header-actions .modern-level-up:disabled { opacity:.56; }
 .modern-icon-button { display:grid; place-items:center; flex:none; line-height:0; }
-.modern-dashboard .ability-score-row { grid-template-columns:30px minmax(0,1fr) 42px 44px; column-gap:8px; }
+.modern-dashboard .ability-score-row { grid-template-columns:30px minmax(0,1fr) minmax(38px,42px) 44px; grid-template-rows:1fr; column-gap:8px; min-width:0; }
+.modern-dashboard .ability-score-icon { grid-column:1; grid-row:1; }
+.modern-dashboard .ability-score-name { grid-column:2; grid-row:1; align-self:start; padding-top:2px; }
+.modern-dashboard .ability-score-value { grid-column:3; grid-row:1; width:100%; }
+.modern-dashboard .ability-score-mod { grid-column:4; grid-row:1; }
 .modern-dashboard .sheet-panel,.modern-dashboard .ability-score-list { min-width:0; }
 .modern-dashboard .sheet-panel { overflow:hidden; }
 .modern-nav-item { min-width:0; }
@@ -1083,7 +1087,7 @@
 .modern-hit-dice .text-xl { font-size:14px; }
 .modern-hit-dice button { min-height:30px; padding:5px 8px!important; color:#171b22!important; background:linear-gradient(135deg,#f0cf86,#c99545)!important; border:1px solid #d7aa59!important; font-size:10px; }
 .modern-death-save-panel { margin-top:14px; }
-.modern-death-save-panel > .card { color:var(--modern-text); background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:10px; box-shadow:none; }
+.modern-death-save-panel > .card,.modern-death-save-panel > .tab-sheet-panel { color:var(--modern-text); background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:10px; box-shadow:none; }
 .modern-death-save-panel .tab-sheet-header { padding:11px 13px; color:var(--modern-text); border-bottom:1px solid var(--modern-border); }
 .modern-death-save-panel .tab-sheet-content { padding:12px; }
 .modern-death-save-panel .parchment-text,.modern-death-save-panel .parchment-text-light { color:var(--modern-text); }
@@ -1098,7 +1102,10 @@
 .modern-movement-callout strong { color:var(--modern-text); font-variant-numeric:tabular-nums; }
 .modern-dashboard .ability-score-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .modern-dashboard .ability-score-value { min-width:0; font-size:20px; line-height:1; text-align:center; font-variant-numeric:tabular-nums; }
-.modern-dashboard .ability-score-mod { grid-column:auto; width:44px; min-width:44px; box-sizing:border-box; justify-self:end; display:grid; place-items:center; padding:5px 2px; line-height:1; font-variant-numeric:tabular-nums; }
+.modern-dashboard .ability-score-mod { width:44px; min-width:44px; box-sizing:border-box; justify-self:end; display:grid; place-items:center; overflow:hidden; padding:5px 2px; line-height:1; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.modern-dashboard .sheet-panel h3,.modern-dashboard .sheet-panel h4,.modern-dashboard .sheet-panel .sheet-title,.modern-dashboard .sheet-panel .modern-feature-name,.modern-dashboard .sheet-panel .temp-hp-title,.modern-dashboard .sheet-panel .combat-stat-value,.modern-dashboard .sheet-panel .attack-name,.modern-dashboard .sheet-panel .side-action-name { color:var(--modern-text)!important; }
+.modern-dashboard .sheet-panel p,.modern-dashboard .sheet-panel .text-sm,.modern-dashboard .sheet-panel .text-xs,.modern-dashboard .sheet-panel .combat-stat-label,.modern-dashboard .sheet-panel .combat-unit,.modern-dashboard .sheet-panel .temp-hp-note,.modern-dashboard .sheet-panel .side-action-meta,.modern-dashboard .sheet-panel .effect-meta,.modern-dashboard .sheet-panel .effect-duration,.modern-dashboard .sheet-panel .modern-feature-description { color:var(--modern-muted)!important; }
+.modern-dashboard .sheet-panel .sheet-ghost-button,.modern-dashboard .sheet-panel .sheet-add-button,.modern-dashboard .sheet-panel input,.modern-dashboard .sheet-panel select { color:var(--modern-text)!important; }
 .modern-sheet .modern-content .text-sm:not(.modern-section-kicker),.modern-sheet .modern-content p:not(.text-xs) { color:var(--modern-text); }
 .modern-sheet .modern-content .text-xs { color:var(--modern-muted); }
 .dark .modern-sheet { --modern-muted:#b1bdcc; }
@@ -1129,10 +1136,10 @@
  .modern-level-actions { gap:6px; }
  .modern-level-indicator { min-height:38px; padding:0 8px; }
  .modern-level-indicator strong { font-size:17px; }
- .modern-dashboard .ability-score-row { grid-template-columns:28px minmax(0,1fr) 36px 40px; column-gap:5px; min-width:0; }
+ .modern-dashboard .ability-score-row { grid-template-columns:26px minmax(0,1fr) 38px 42px; grid-template-rows:1fr; column-gap:5px; min-width:0; }
  .modern-dashboard .ability-score-icon { width:26px; height:26px; }
- .modern-dashboard .ability-score-value { font-size:18px; }
- .modern-dashboard .ability-score-mod { width:40px; min-width:40px; padding:5px 1px; font-size:13px; }
+ .modern-dashboard .ability-score-value { grid-column:3; grid-row:1; font-size:18px; }
+ .modern-dashboard .ability-score-mod { grid-column:4; grid-row:1; width:42px; min-width:42px; padding:5px 1px; font-size:13px; }
  .modern-dashboard .hp-controls { max-width:none!important; }
  .modern-skill-snapshot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .modern-nav-badge { max-width:90px; }
