@@ -797,3 +797,14 @@
 @media(prefers-reduced-motion:reduce){
  .modern-sheet *, .modern-character-select *, .character-creator *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Distinct but restrained identity accents for the remaining core classes */
+.modern-sheet[data-character-class="bard"] .modern-hero{background:linear-gradient(105deg,#211b25,#443044 58%,#80614d)}
+.modern-sheet[data-character-class="druid"] .modern-hero{background:linear-gradient(105deg,#17221d,#2b4433 58%,#65704b)}
+.modern-sheet[data-character-class="fighter"] .modern-hero{background:linear-gradient(105deg,#1a2028,#35404d 58%,#665b4d)}
+.modern-sheet[data-character-class="monk"] .modern-hero{background:linear-gradient(105deg,#1d2024,#3c4245 58%,#88704d)}
+.modern-sheet[data-character-class="paladin"] .modern-hero{background:linear-gradient(105deg,#20202a,#3c3d54 58%,#8a704b)}
+.modern-sheet[data-character-class="rogue"] .modern-hero{background:linear-gradient(105deg,#171b22,#30343c 58%,#4c514e)}
+.modern-sheet[data-character-class="sorcerer"] .modern-hero{background:linear-gradient(105deg,#211a26,#45304b 58%,#7b5148)}
+.modern-sheet[data-character-class="warlock"] .modern-hero{background:linear-gradient(105deg,#191b25,#34304a 58%,#654b5b)}
