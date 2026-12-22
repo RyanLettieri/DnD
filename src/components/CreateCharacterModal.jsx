@@ -219,10 +219,10 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
 
   return (
     <div className="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-3 sm:p-5" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-      <div className="character-creator sheet-panel w-full max-w-5xl max-h-[92vh] overflow-hidden">
+      <div className="character-creator sheet-panel w-full max-w-5xl max-h-[92vh] overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="character-creator-title">
         <div className="creator-header">
           <div>
-            <h2>{isEditing ? 'Edit Character' : 'Create Character'}</h2>
+            <h2 id="character-creator-title">{isEditing ? 'Edit Character' : 'Create Character'}</h2>
             <p>Build the adventurer first, then fine tune the full sheet.</p>
           </div>
           <button type="button" onClick={onClose} className="creator-close" aria-label="Close character editor"><X size={17}/> Close</button>
@@ -234,6 +234,7 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
               key={label}
               type="button"
               onClick={() => setStep(index)}
+              aria-label={`Go to step ${index + 1}: ${label}`}
               className={`${step === index ? 'is-active' : ''} ${step > index ? 'is-complete' : ''}`}
               aria-current={step === index ? 'step' : undefined}
             >
@@ -243,7 +244,7 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="creator-body">
+        <form onSubmit={handleSubmit} className="creator-body" noValidate>
           {step === 0 && (
             <div className="creator-grid">
               <label className="creator-field is-wide">
