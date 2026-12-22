@@ -726,7 +726,11 @@
 @media(max-width:900px){
  .modern-mobile-nav-toggle{position:sticky;top:0;z-index:35;display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:10px 12px 0;padding:0 13px;border:1px solid var(--modern-border);border-radius:9px;color:var(--modern-text);background:var(--modern-panel);box-shadow:0 5px 18px rgba(0,0,0,.12)}
  .modern-mobile-nav-backdrop{position:fixed;inset:0;z-index:49;display:block;width:100%;height:100%;border:0;background:rgba(5,9,16,.62)}
- .modern-sidebar{position:fixed!important;z-index:50!important;top:0;bottom:0;left:0;width:min(310px,86vw)!important;max-width:86vw;transform:translateX(-105%);transition:transform .22s ease;box-shadow:18px 0 48px rgba(0,0,0,.28);overflow-y:auto}
+ .modern-sidebar{position:fixed!important;z-index:50!important;top:0;bottom:0;left:0;width:min(310px,86vw)!important;max-width:86vw;min-width:0;min-height:100vh!important;padding:24px 14px 16px!important;transform:translateX(-105%);transition:transform .22s ease;box-shadow:18px 0 48px rgba(0,0,0,.28);overflow-y:auto}
+ .modern-sidebar .modern-nav{display:grid;gap:6px;overflow:visible;padding:8px 0 12px}
+ .modern-sidebar .modern-nav-item{flex:none;min-height:43px;padding:9px 12px;font-size:13px}
+ .modern-sidebar .modern-nav-glyph{display:grid;width:22px;height:22px}
+ .modern-sidebar .modern-sidebar-footer{display:block}
  .modern-sidebar.is-mobile-open{transform:translateX(0)}
  .modern-mobile-nav-heading{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 10px;color:var(--modern-muted);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
  .modern-mobile-nav-heading button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--modern-border);border-radius:8px;color:var(--modern-text);background:var(--modern-panel)}
