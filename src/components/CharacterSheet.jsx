@@ -1489,7 +1489,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   return (
-    <div className="modern-sheet character-sheet-shell">
+    <div className="modern-sheet character-sheet-shell" data-character-class={(character?.class || stats.class || "adventurer").toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
       <aside className="modern-sidebar">
         <div className="modern-brand">
           <div className="modern-brand-mark">✧</div>
