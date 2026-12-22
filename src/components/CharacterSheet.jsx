@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import usePersistentState from '../hooks/usePersistentState';
 import '../styles/enhancements.css';
+import '../styles/modern-character-sheet.css';
 import HitDice from './HitDice';
 import Card from './Card';
 import ActionCard from './ActionCard';
