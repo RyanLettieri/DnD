@@ -1060,6 +1060,42 @@
 .modern-dashboard .ability-score-row { grid-template-columns:30px minmax(0,1fr) 42px 44px; column-gap:8px; }
 .modern-dashboard .sheet-panel,.modern-dashboard .ability-score-list { min-width:0; }
 .modern-dashboard .sheet-panel { overflow:hidden; }
+.modern-nav-item { min-width:0; }
+.modern-nav-item > span:nth-child(2) { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.modern-nav-badge { margin-left:auto; max-width:110px; overflow:hidden; color:var(--modern-muted); font-size:8px; font-weight:700; letter-spacing:.02em; text-align:right; text-overflow:ellipsis; white-space:nowrap; }
+.modern-skill-snapshot .sheet-title button { padding:3px 6px; color:var(--modern-gold); background:transparent; border:1px solid var(--modern-border); border-radius:5px; font-size:9px; font-weight:800; }
+.modern-passive-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-bottom:10px; }
+.modern-passive-grid > div { padding:7px 5px; background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:6px; text-align:center; }
+.modern-passive-grid small { display:block; color:var(--modern-muted); font-size:7px; font-weight:800; letter-spacing:.05em; line-height:1.2; }
+.modern-passive-grid strong { display:block; margin-top:3px; color:var(--modern-text); font-family:Georgia,serif; font-size:18px; line-height:1; }
+.modern-skill-snapshot-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 7px; }
+.modern-skill-snapshot-grid button { display:flex; align-items:center; justify-content:space-between; gap:6px; min-width:0; padding:5px 0; color:var(--modern-muted); background:transparent; border:0; border-bottom:1px solid color-mix(in srgb,var(--modern-border) 65%,transparent); font-size:9px; text-align:left; }
+.modern-skill-snapshot-grid button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.modern-skill-snapshot-grid button strong { flex:none; color:var(--modern-text); font-size:10px; font-variant-numeric:tabular-nums; }
+.modern-skill-snapshot-grid button.is-proficient span { color:var(--modern-text); font-weight:750; }
+.modern-skill-snapshot-grid button:hover span,.modern-skill-snapshot-grid button:hover strong { color:var(--modern-gold); }
+.modern-resource-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 14px; }
+.modern-resource-strip > div { padding:8px 7px; background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:7px; text-align:center; }
+.modern-resource-strip small { display:block; color:var(--modern-muted); font-size:7px; font-weight:800; letter-spacing:.08em; }
+.modern-resource-strip strong { display:block; margin-top:3px; color:var(--modern-text); font-size:12px; font-variant-numeric:tabular-nums; }
+.modern-hit-dice { margin:0 0 14px; padding:12px!important; background:var(--modern-panel-soft)!important; border:1px solid var(--modern-border)!important; box-shadow:none!important; }
+.modern-hit-dice .w-10 { width:30px; height:30px; background:rgba(216,170,88,.14); }
+.modern-hit-dice .text-xl { font-size:14px; }
+.modern-hit-dice button { min-height:30px; padding:5px 8px!important; color:#171b22!important; background:linear-gradient(135deg,#f0cf86,#c99545)!important; border:1px solid #d7aa59!important; font-size:10px; }
+.modern-death-save-panel { margin-top:14px; }
+.modern-death-save-panel > .card { color:var(--modern-text); background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:10px; box-shadow:none; }
+.modern-death-save-panel .tab-sheet-header { padding:11px 13px; color:var(--modern-text); border-bottom:1px solid var(--modern-border); }
+.modern-death-save-panel .tab-sheet-content { padding:12px; }
+.modern-death-save-panel .parchment-text,.modern-death-save-panel .parchment-text-light { color:var(--modern-text); }
+.modern-death-save-panel .card-content button { min-width:28px; min-height:28px; }
+.modern-action-economy .sheet-title { margin-bottom:10px; }
+.modern-action-economy-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.modern-action-economy-grid button { min-width:0; min-height:48px; padding:6px 3px; color:var(--modern-text); background:var(--modern-panel-soft); border:1px solid var(--modern-border); border-radius:7px; }
+.modern-action-economy-grid button span { display:block; overflow:hidden; font-size:8px; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+.modern-action-economy-grid button strong { display:block; margin-top:4px; color:var(--modern-gold); font-size:9px; }
+.modern-action-economy-grid button:hover { border-color:var(--modern-gold); }
+.modern-movement-callout { display:flex; justify-content:space-between; margin-top:7px; padding:8px 9px; color:var(--modern-muted); background:rgba(216,170,88,.08); border:1px solid color-mix(in srgb,var(--modern-gold) 28%,var(--modern-border)); border-radius:7px; font-size:10px; }
+.modern-movement-callout strong { color:var(--modern-text); font-variant-numeric:tabular-nums; }
 .modern-dashboard .ability-score-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .modern-dashboard .ability-score-value { min-width:0; font-size:20px; line-height:1; text-align:center; font-variant-numeric:tabular-nums; }
 .modern-dashboard .ability-score-mod { grid-column:auto; width:44px; min-width:44px; box-sizing:border-box; justify-self:end; display:grid; place-items:center; padding:5px 2px; line-height:1; font-variant-numeric:tabular-nums; }
@@ -1072,6 +1108,23 @@
 .modern-rage-controls button { min-height:32px; font-weight:800; }
 .modern-page-heading-art { color:var(--modern-class-accent,var(--modern-gold)); }
 .section-emblem { display:block; width:100%; height:100%; overflow:visible; }
+.portrait-gallery { padding:12px; background:var(--modern-panel-soft,#202733); border:1px solid var(--modern-border,#3d4654); border-radius:9px; }
+.portrait-gallery-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.portrait-gallery-heading > div > span,.portrait-external-field > span { display:block; color:var(--modern-text,#eef1f5); font-size:11px; font-weight:800; }
+.portrait-gallery-heading small { display:block; margin-top:3px; color:var(--modern-muted,#aeb8c6); font-size:9px; }
+.portrait-upload-button { position:relative; display:inline-flex; flex:none; align-items:center; min-height:32px; padding:0 10px; color:#171b22; background:linear-gradient(135deg,#f0cf86,#c99545); border:1px solid #d7aa59; border-radius:6px; font-size:10px; font-weight:800; cursor:pointer; }
+.portrait-upload-button input { position:absolute; inset:0; width:100%; height:100%; cursor:pointer; opacity:0; }
+.portrait-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+.portrait-choice { display:flex; min-width:0; flex-direction:column; padding:5px; color:var(--modern-text,#eef1f5); background:var(--modern-panel,#161b24); border:1px solid var(--modern-border,#3d4654); border-radius:7px; text-align:left; }
+.portrait-choice:hover,.portrait-choice.is-selected { border-color:var(--modern-gold,#c89d54); box-shadow:0 0 0 1px color-mix(in srgb,var(--modern-gold,#c89d54) 35%,transparent); }
+.portrait-choice img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:5px; background:#0b0e14; }
+.portrait-choice span { display:block; min-width:0; padding:5px 2px 1px; }
+.portrait-choice strong,.portrait-choice small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.portrait-choice strong { font-size:9px; }
+.portrait-choice small { margin-top:2px; color:var(--modern-muted,#aeb8c6); font-size:8px; }
+.portrait-external-field { display:block; margin-top:10px; }
+.portrait-external-field input { width:100%; margin-top:5px; }
+@media(max-width:560px){ .portrait-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:760px){
  .modern-level-actions { gap:6px; }
  .modern-level-indicator { min-height:38px; padding:0 8px; }
@@ -1081,6 +1134,8 @@
  .modern-dashboard .ability-score-value { font-size:18px; }
  .modern-dashboard .ability-score-mod { width:40px; min-width:40px; padding:5px 1px; font-size:13px; }
  .modern-dashboard .hp-controls { max-width:none!important; }
+ .modern-skill-snapshot-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .modern-nav-badge { max-width:90px; }
 }
 @media(max-width:760px){
  .modern-select-header { padding-top:12px; }

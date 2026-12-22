@@ -12,6 +12,7 @@ import {
   STANDARD_ARRAY,
   getClassOptions
 } from '../data/characterOptions';
+import PortraitGallery from './PortraitGallery';
 
 const emptyCharacterForm = {
   name: '',
@@ -283,15 +284,7 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
                 </select>
               </label>
 
-              <label className="creator-field is-wide">
-                <span>Portrait URL or Path</span>
-                <input
-                  type="text"
-                  value={characterData.portrait}
-                  onChange={(e) => updateField('portrait', e.target.value)}
-                  placeholder="/tortle-portrait.png"
-                />
-              </label>
+              <PortraitGallery value={characterData.portrait} onChange={(value) => updateField('portrait', value)} />
             </div>
           )}
 

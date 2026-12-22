@@ -56,6 +56,7 @@ import EnhancedNotes from './EnhancedNotes';
 import DeathSavingThrows from './DeathSavingThrows';
 import ClassEmblem from './ClassEmblem';
 import SectionEmblem from './SectionEmblem';
+import PortraitImage from './PortraitImage';
 import { SPELL_DETAILS } from '../data/spells';
 import { DEFAULT_EQUIPMENT } from '../data/equipment';
 import { DND_CLASSES } from '../data/characterOptions';
@@ -348,6 +349,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [customQuickActions, setCustomQuickActions] = usePersistentState(`${characterDataPrefix}_customQuickActions`, []);
   
   const [quickActionInput, setQuickActionInput] = useState('');
+  const [rollFeedback, setRollFeedback] = useState(null);
   
   // Common D&D 5e conditions for autocomplete
   const COMMON_CONDITIONS = [
@@ -359,16 +361,20 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const characterClass = character?.class || stats.class || 'Artificer';
   const classConfig = DND_CLASSES[characterClass] || { spellcaster: false };
+  const preparedSpellCount = Object.values(preparedSpells || {}).reduce((total, spells) => total + (Array.isArray(spells) ? spells.length : 0), 0);
+  const remainingSpellSlots = Object.values(stats.spellSlots || {}).reduce((total, slots) => total + (Array.isArray(slots) ? slots.filter(slot => !slot).length : 0), 0);
+  const inventoryEntries = Array.isArray(equipment) ? equipment : Object.values(equipment || {});
+  const inventoryCount = inventoryEntries.reduce((total, item) => total + Math.max(1, Number(item?.quantity) || 1), 0);
   const tabs = [
-    { id: 'main', label: 'Character' },
+    { id: 'main', label: 'Character', badge: activeConditions.length ? `${activeConditions.length} effect${activeConditions.length === 1 ? '' : 's'}` : null },
     { id: 'background', label: 'Background' },
     { id: 'combat', label: 'Combat' },
     { id: 'actions', label: 'Actions' },
-    ...(classConfig.spellcaster ? [{ id: 'spells', label: 'Spells' }] : []),
+    ...(classConfig.spellcaster ? [{ id: 'spells', label: 'Spells', badge: `${preparedSpellCount} prepared · ${remainingSpellSlots} slots` }] : []),
     ...(characterClass === 'Artificer' ? [{ id: 'infusions', label: 'Infusions' }] : []),
     ...(characterClass === 'Culinarian' ? [{ id: 'culinarian', label: 'Culinary' }] : []),
     { id: 'skills', label: 'Skills' },
-    { id: 'inventory', label: 'Inventory' },
+    { id: 'inventory', label: 'Inventory', badge: `${inventoryCount} item${inventoryCount === 1 ? '' : 's'}` },
     { id: 'features', label: 'Features' },
     { id: 'notes', label: 'Notes' }
   ];
@@ -541,6 +547,11 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     return '';
   };
 
+  const rollSkillCheck = (skill, modifier) => {
+    const die = Math.floor(Math.random() * 20) + 1;
+    setRollFeedback({ label: skill, die, modifier, total: die + modifier });
+  };
+
   const renderMainTab = () => {
     const characterClass = character?.class || stats.class || 'Artificer';
     const quickActions = ['Attack', 'Dodge', 'Help', ...(classConfig.spellcaster ? ['Cast a Spell'] : []), ...(characterClass === 'Barbarian' ? ['Rage'] : [])];
@@ -556,6 +567,13 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
           </div>
           <div className="modern-class-chip"><span className="modern-class-chip-dot" />{characterClass} <span>·</span> Level {stats.level}</div>
         </div>
+        {rollFeedback && (
+          <div className="modern-roll-feedback" role="status">
+            <span>Latest roll</span>
+            <strong>{rollFeedback.label}: d20 {rollFeedback.die} {rollFeedback.modifier >= 0 ? '+' : ''}{rollFeedback.modifier} = {rollFeedback.total}</strong>
+            <button type="button" onClick={() => setRollFeedback(null)} aria-label="Dismiss latest roll">×</button>
+          </div>
+        )}
         {/* Three Column Grid Layout */}
         <div className="sheet-grid grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
           
@@ -625,6 +643,23 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                       <span className="save-value">{modifier >= 0 ? '+' : ''}{modifier}</span>
                     </div>
                   );
+                })}
+              </div>
+            </div>
+            <div className="sheet-panel modern-skill-snapshot p-5">
+              <div className="sheet-title"><span>Skills &amp; passive senses</span><button type="button" onClick={() => setActiveTab('skills')}>Open all</button></div>
+              <div className="modern-passive-grid">
+                {[
+                  ['Perception', getModifier(Number(stats.wisdom) || 10) + (proficiencies.Perception ? Number(stats.proficiencyBonus) || 2 : 0)],
+                  ['Investigation', getModifier(Number(stats.intelligence) || 10) + (proficiencies.Investigation ? Number(stats.proficiencyBonus) || 2 : 0)],
+                  ['Insight', getModifier(Number(stats.wisdom) || 10) + (proficiencies.Insight ? Number(stats.proficiencyBonus) || 2 : 0)]
+                ].map(([label, modifier]) => <div key={label}><small>PASSIVE {label.toUpperCase()}</small><strong>{10 + modifier}</strong></div>)}
+              </div>
+              <div className="modern-skill-snapshot-grid">
+                {allSkills.map(skill => {
+                  const ability = SKILL_ABILITIES[skill];
+                  const modifier = getModifier(Number(stats[ability]) || 10) + (proficiencies[skill] ? Number(stats.proficiencyBonus) || 2 : 0);
+                  return <button type="button" key={skill} className={proficiencies[skill] ? 'is-proficient' : ''} onClick={() => rollSkillCheck(skill, modifier)}><span>{skill}</span><strong>{modifier >= 0 ? '+' : ''}{modifier}</strong></button>;
                 })}
               </div>
             </div>
@@ -776,6 +811,30 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                 </div>
               </div>
 
+              <div className="modern-resource-strip" aria-label="Combat resources">
+                <div><small>PROFICIENCY</small><strong>+{derivedStats.proficiencyBonus}</strong></div>
+                <div><small>HIT DICE</small><strong>{Math.max(0, Number(stats.level) || 1) - Math.max(0, Number(stats.hitDiceSpent) || 0)} / {stats.level} d{stats.hitDiceSize}</strong></div>
+                <div><small>CONDITIONS</small><strong>{activeConditions.length || '—'}</strong></div>
+              </div>
+
+              <HitDice
+                level={stats.level}
+                hitDiceSize={stats.hitDiceSize}
+                hitDiceSpent={stats.hitDiceSpent}
+                conMod={getModifier(Number(stats.constitution) || 10)}
+                onChange={(updates) => {
+                  const newStats = { ...stats, ...updates };
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats });
+                }}
+                onApplyHealing={(amount) => {
+                  const newStats = { ...stats, HP: Math.min(Number(stats.MaxHP) || 1, (Number(stats.HP) || 0) + amount) };
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats });
+                }}
+                className="modern-hit-dice"
+              />
+
               {/* Rage Tracking (Barbarian Only) */}
               {characterClass === 'Barbarian' && (
                 <div className="modern-rage-tracker">
@@ -797,13 +856,9 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                 </div>
               )}
 
-              {/* Death Saving Throws - Show when HP is 0 */}
-              {(Number(stats.HP) || 0) === 0 && (
-                <div className="mt-4">
-                  <h3 className="font-bold text-[#654321] mb-3 text-base" style={{ fontFamily: 'Cinzel, serif', textTransform: 'small-caps' }}>Death Saving Throws</h3>
-                  <DeathSavingThrows characterDataPrefix={characterDataPrefix} />
-                </div>
-              )}
+              <div className="modern-death-save-panel">
+                <DeathSavingThrows characterDataPrefix={characterDataPrefix} />
+              </div>
 
             </div>
 
@@ -850,6 +905,15 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
           {/* Right Column - Narrow */}
           <div className="lg:col-span-3 space-y-4">
+
+            <div className="sheet-panel modern-action-economy p-5">
+              <div className="modern-section-kicker">TURN ECONOMY</div>
+              <h3 className="sheet-title">Ready your turn</h3>
+              <div className="modern-action-economy-grid">
+                {['Action', 'Bonus Action', 'Reaction'].map(type => <button type="button" key={type} onClick={() => setActiveTab('actions')}><span>{type}</span><strong>View</strong></button>)}
+              </div>
+              <div className="modern-movement-callout"><span>Movement</span><strong>{stats.speed || 30} ft.</strong></div>
+            </div>
             
             {/* Quick Actions Block */}
             {characterClass === 'Culinarian' ? (
@@ -1434,6 +1498,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               >
                 <span className="modern-nav-glyph" aria-hidden="true"><TabIcon size={16} strokeWidth={1.8} /></span>
                 <span>{tab.label}</span>
+                {tab.badge && <small className="modern-nav-badge">{tab.badge}</small>}
                 {activeTab === tab.id && <span className="modern-nav-active-mark" aria-hidden="true" />}
               </button>
             );
@@ -1446,7 +1511,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             <ArrowLeftRight size={15} aria-hidden="true" /> Switch Character
           </button>
           <div className="modern-mini-character">
-            <div className="modern-mini-character-art"><ClassEmblem characterClass={character?.class || stats.class} /><img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" /></div>
+            <div className="modern-mini-character-art"><ClassEmblem characterClass={character?.class || stats.class} /><PortraitImage src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" /></div>
             <div><strong>{character?.name || stats.characterName || 'Unnamed Character'}</strong><span>Level {stats.level} {character?.class || stats.class}</span></div>
           </div>
         </div>
@@ -1457,7 +1522,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
           <div className="modern-hero">
             <div className="modern-hero-sigil"><ClassEmblem characterClass={character?.class || stats.class} /></div>
             <div className="modern-portrait-wrap">
-              <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt={character?.name || 'Character portrait'} />
+              <PortraitImage src={character?.portrait || '/default-adventurer-portrait.svg'} alt={character?.name || 'Character portrait'} />
             </div>
             <div className="modern-identity">
               <input

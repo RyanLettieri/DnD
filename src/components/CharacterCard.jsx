@@ -1,5 +1,6 @@
 import React from 'react';
 import ClassEmblem from './ClassEmblem';
+import PortraitImage from './PortraitImage';
 
 const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   const formatDate = (timestamp) => {
@@ -26,13 +27,13 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
         <div className="modern-card-portrait-frame w-24 h-24 rounded-full overflow-hidden border-4 border-artificerBronze/50 bg-gray-700/50 flex items-center justify-center">
           <ClassEmblem characterClass={character.class} className="modern-card-emblem" />
           {character.portrait ? (
-            <img 
+            <PortraitImage
               src={character.portrait} 
               alt={character.name}
               className="w-full h-full object-cover"
             />
           ) : (
-            <img src="/default-adventurer-portrait.svg" alt="" className="w-full h-full object-cover" />
+            <PortraitImage src="/default-adventurer-portrait.svg" alt="" className="w-full h-full object-cover" />
           )}
         </div>
       </div>

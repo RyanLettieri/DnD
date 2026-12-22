@@ -53,4 +53,40 @@
     <path d="M400 143 514 286 454 620 400 669 346 620 286 286z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
     <path d="M400 179v424M325 323h150M306 402h188" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
   </symbol>
+  <symbol id="bard" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M253 232c75 44 130 107 147 185 17-78 72-141 147-185-18 107-19 213-4 318-92 58-194 58-286 0 15-105 14-211-4-318z" fill="none" stroke="url(#ink)" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M312 344c-28 41-28 89 0 130M488 344c28 41 28 89 0 130M350 520h100" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="druid" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 145c-39 88-118 132-205 147 49 28 84 62 104 103-64 48-91 111-80 190 61-39 122-55 181-47 59-8 120 8 181 47 11-79-16-142-80-190 20-41 55-75 104-103-87-15-166-59-205-147z" fill="none" stroke="url(#ink)" stroke-width="19" stroke-linejoin="round"/>
+    <path d="M400 253v335M285 365c70 12 108 45 115 101M515 365c-70 12-108 45-115 101" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="fighter" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 143 522 236l-34 273-88 118-88-118-34-273z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M286 283h228M312 368h176M335 454h130M400 144v484" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="monk" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 152c-74 0-129 55-129 129v73c0 57 23 105 61 136v137h136V490c38-31 61-79 61-136v-73c0-74-55-129-129-129z" fill="none" stroke="url(#ink)" stroke-width="19"/>
+    <path d="M271 317h258M330 250c18 35 42 52 70 52s52-17 70-52M332 490h136" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="paladin" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 131 469 273l157 23-113 111 27 157-140-74-140 74 27-157-113-111 157-23z" fill="none" stroke="url(#ink)" stroke-width="19" stroke-linejoin="round"/>
+    <path d="M400 210v327M276 364h248M318 514h164" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sorcerer" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 145c-105 93-153 186-153 281 0 104 62 176 153 229 91-53 153-125 153-229 0-95-48-188-153-281z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M400 207c-35 76-32 135 0 178 32-43 35-102 0-178zM329 429c49-27 90-25 142 0-41 29-83 29-142 0z" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="warlock" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 139 464 271l146 21-105 102 25 145-130-68-130 68 25-145-105-102 146-21z" fill="none" stroke="url(#ink)" stroke-width="18" stroke-linejoin="round"/>
+    <circle cx="400" cy="394" r="70" fill="none" stroke="url(#metal)" stroke-width="14" stroke-dasharray="10 16"/>
+    <path d="M400 324v140M330 394h140" stroke="url(#metal)" stroke-width="12" stroke-linecap="round"/>
+  </symbol>
 </svg>
