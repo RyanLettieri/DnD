@@ -1444,6 +1444,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         </nav>
 
         <div className="modern-sidebar-footer">
+          <span className="modern-sidebar-label">Current character</span>
           <button onClick={onBackToDashboard} className="modern-switch-character">
             <ArrowLeftRight size={15} aria-hidden="true" /> Switch Character
           </button>
