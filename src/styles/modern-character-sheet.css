@@ -420,7 +420,7 @@
 }
 
 
-.inspiration-vital { width:100%; text-align:left; cursor:pointer; font:inherit; }
+.inspiration-vital { width:100%; text-align:left; cursor:pointer; font:inherit; border-top:0; border-bottom:0; border-left:0; }
 .inspiration-vital:hover { background:var(--modern-panel-soft); }
 .inspiration-vital.is-available { background:linear-gradient(135deg,rgba(216,170,88,.12),var(--modern-panel)); }
 .inspiration-vital.is-available .modern-vital-icon { color:#e2b85f; filter:drop-shadow(0 0 7px rgba(226,184,95,.4)); }
