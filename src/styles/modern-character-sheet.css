@@ -545,3 +545,100 @@
   .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4 > div,
   .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 > div { padding:10px 7px; }
 }
+
+
+/* Purpose-built character-sheet workspaces */
+.modern-actions-page,.modern-spells-page,.modern-inventory-page,.modern-skills-page,
+.modern-features-page,.modern-background-page,.modern-notes-page {
+  display:grid;
+  gap:16px;
+  align-content:start;
+  min-width:0;
+}
+.modern-actions-page > *, .modern-spells-page > *, .modern-inventory-page > *,
+.modern-skills-page > *, .modern-features-page > *, .modern-background-page > *,
+.modern-notes-page > * { min-width:0; }
+.modern-actions-page .parchment-card,
+.modern-spells-page .parchment-card,
+.modern-inventory-page .parchment-card,
+.modern-skills-page .parchment-card,
+.modern-features-page .parchment-card,
+.modern-background-page .parchment-card,
+.modern-notes-page .parchment-card {
+  border-color:var(--modern-border);
+  border-radius:10px;
+}
+.modern-actions-page .modern-action-row {
+  background:var(--modern-panel-soft);
+  border-color:var(--modern-border);
+  box-shadow:none;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+.modern-actions-page .modern-action-row:hover {
+  transform:translateY(-1px);
+  border-color:var(--modern-gold);
+  background:var(--modern-panel);
+}
+.modern-action-glyph {
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  color:var(--modern-gold);background:color-mix(in srgb,var(--modern-gold) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--modern-gold) 32%,transparent);border-radius:10px;
+}
+.modern-actions-page .modern-action-row h3 { color:var(--modern-text); }
+.modern-actions-page .modern-action-row p { color:var(--modern-muted); }
+.modern-actions-page .modern-action-row button { flex:none; }
+.modern-actions-page > .card,
+.modern-spells-page > .card,
+.modern-inventory-page > .card,
+.modern-skills-page > .card,
+.modern-features-page > .card,
+.modern-background-page > .card,
+.modern-notes-page > .card {
+  overflow:hidden;
+  background:var(--modern-panel);
+  border:1px solid var(--modern-border);
+  border-radius:12px;
+  box-shadow:var(--modern-shadow);
+}
+.modern-skills-page .modern-skill-row {
+  width:100%;min-width:0;gap:12px;text-align:left;
+  color:var(--modern-text);background:var(--modern-panel-soft);
+  border:1px solid var(--modern-border);
+}
+.modern-skills-page .modern-skill-row:hover { border-color:var(--modern-gold);background:var(--modern-panel); }
+.modern-skills-page .modern-skill-row.is-proficient {
+  border-color:color-mix(in srgb,var(--modern-gold) 62%,var(--modern-border));
+  background:color-mix(in srgb,var(--modern-gold) 8%,var(--modern-panel));
+}
+.modern-skills-page .modern-skill-row input { accent-color:var(--modern-gold); }
+.modern-skills-page .modern-skill-row span { color:var(--modern-text); }
+.modern-skills-page .modern-skill-row .text-right span:first-child { color:var(--modern-muted);font-size:10px;letter-spacing:.1em; }
+.modern-skills-page .modern-skill-row .text-right span:last-child {
+  display:inline-grid;place-items:center;min-width:34px;padding:4px 7px;
+  border-radius:6px;background:var(--modern-panel);font-variant-numeric:tabular-nums;
+}
+.modern-inventory-page .grid { min-width:0; }
+.modern-inventory-page input,.modern-inventory-page select,.modern-inventory-page textarea,
+.modern-spells-page input,.modern-spells-page select,.modern-spells-page textarea,
+.modern-background-page input,.modern-background-page textarea,
+.modern-notes-page input,.modern-notes-page textarea {
+  max-width:100%;color:var(--modern-text);background:var(--modern-panel-soft);
+  border-color:var(--modern-border);border-radius:8px;
+}
+.modern-spells-page .parchment-text,.modern-inventory-page .parchment-text,
+.modern-features-page .parchment-text,.modern-background-page .parchment-text,
+.modern-notes-page .parchment-text { color:var(--modern-text); }
+.modern-spells-page .parchment-text-light,.modern-inventory-page .parchment-text-light,
+.modern-features-page .parchment-text-light,.modern-background-page .parchment-text-light,
+.modern-notes-page .parchment-text-light { color:var(--modern-muted); }
+.modern-features-page > * { min-width:0; }
+.modern-features-page .parchment-card { background:var(--modern-panel-soft); }
+.modern-content .modern-page-heading { margin-bottom:18px; }
+.modern-page-heading h1 { color:var(--modern-text);font-family:Georgia,"Times New Roman",serif;letter-spacing:-.025em; }
+.modern-page-heading p { max-width:680px;color:var(--modern-muted);line-height:1.55; }
+@media(max-width:760px) {
+  .modern-actions-page,.modern-spells-page,.modern-inventory-page,.modern-skills-page,
+  .modern-features-page,.modern-background-page,.modern-notes-page { gap:12px; }
+  .modern-action-glyph { width:32px;height:32px; }
+  .modern-actions-page .modern-action-row { padding:12px; }
+}
