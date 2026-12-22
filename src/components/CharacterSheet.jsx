@@ -1525,7 +1525,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             <span aria-hidden="true">⇄</span> Switch Character
           </button>
           <div className="modern-mini-character">
-            <img src={character?.portrait || '/default-character-portrait.png'} alt="" />
+            <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" />
             <div><strong>{character?.name || stats.characterName || 'Unnamed Character'}</strong><span>Level {stats.level} {character?.class || stats.class}</span></div>
           </div>
         </div>
@@ -1535,7 +1535,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         <header className="modern-top">
           <div className="modern-hero">
             <div className="modern-portrait-wrap">
-              <img src={character?.portrait || '/default-character-portrait.png'} alt={character?.name || 'Character portrait'} />
+              <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt={character?.name || 'Character portrait'} />
             </div>
             <div className="modern-identity">
               <input
