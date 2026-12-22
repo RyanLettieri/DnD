@@ -365,3 +365,42 @@
   .modern-library-controls { grid-template-columns:1fr; }
   .modern-class-filter,.modern-create-button { width:100%; }
 }
+
+
+/* Character creator inherits the active app theme instead of reverting to parchment. */
+.modern-sheet .character-creator,.modern-character-select .character-creator {
+  --creator-panel:var(--modern-panel,var(--picker-panel));
+  --creator-soft:var(--modern-panel-soft,var(--picker-panel-raised));
+  --creator-border:var(--modern-border,var(--picker-border));
+  --creator-text:var(--modern-text,var(--picker-text));
+  --creator-muted:var(--modern-muted,var(--picker-muted));
+  color:var(--creator-text)!important;
+  background:var(--creator-panel)!important;
+  border:1px solid var(--creator-border)!important;
+  border-radius:15px!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.38)!important;
+}
+.modern-sheet .character-creator .creator-header,.modern-character-select .character-creator .creator-header { border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-header h2,.modern-character-select .character-creator .creator-header h2 { color:var(--creator-text); font-family:Georgia,serif; }
+.modern-sheet .character-creator .creator-header p,.modern-character-select .character-creator .creator-header p { color:var(--creator-muted); }
+.modern-sheet .character-creator .creator-close,.modern-character-select .character-creator .creator-close { color:var(--creator-muted); background:var(--creator-soft); border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-steps,.modern-character-select .character-creator .creator-steps { border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-steps button,.modern-character-select .character-creator .creator-steps button { color:var(--creator-muted); background:var(--creator-soft); border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-steps button span,.modern-character-select .character-creator .creator-steps button span { color:var(--creator-text); background:var(--creator-panel); }
+.modern-sheet .character-creator .creator-steps button.is-active,.modern-character-select .character-creator .creator-steps button.is-active { color:#161b23; background:linear-gradient(135deg,#e4bd76,#c99545); border-color:#c99545; }
+.modern-sheet .character-creator .creator-steps button.is-active span,.modern-character-select .character-creator .creator-steps button.is-active span { color:#161b23; background:rgba(255,255,255,.35); }
+.modern-sheet .character-creator .creator-field span,.modern-sheet .character-creator .creator-ability-card span,.modern-character-select .character-creator .creator-field span,.modern-character-select .character-creator .creator-ability-card span { color:var(--creator-text); font-family:inherit; font-size:11px; letter-spacing:.02em; }
+.modern-sheet .character-creator .creator-field input,.modern-sheet .character-creator .creator-field select,.modern-sheet .character-creator .creator-field textarea,.modern-sheet .character-creator .creator-ability-card input,.modern-character-select .character-creator .creator-field input,.modern-character-select .character-creator .creator-field select,.modern-character-select .character-creator .creator-field textarea,.modern-character-select .character-creator .creator-ability-card input { color:var(--creator-text); background:var(--creator-soft); border:1px solid var(--creator-border); border-radius:8px; }
+.modern-sheet .character-creator .creator-field input:focus,.modern-sheet .character-creator .creator-field select:focus,.modern-sheet .character-creator .creator-field textarea:focus,.modern-character-select .character-creator .creator-field input:focus,.modern-character-select .character-creator .creator-field select:focus,.modern-character-select .character-creator .creator-field textarea:focus { border-color:var(--modern-gold,var(--picker-gold)); outline:2px solid rgba(216,170,88,.13); }
+.modern-sheet .character-creator .creator-option-summary,.modern-sheet .character-creator .creator-ability-card,.modern-character-select .character-creator .creator-option-summary,.modern-character-select .character-creator .creator-ability-card { color:var(--creator-text); background:var(--creator-soft); border:1px solid var(--creator-border); border-radius:10px; }
+.modern-sheet .character-creator .creator-option-summary h3,.modern-sheet .character-creator .creator-ability-toolbar h3,.modern-character-select .character-creator .creator-option-summary h3,.modern-character-select .character-creator .creator-ability-toolbar h3 { color:var(--creator-text); font-family:Georgia,serif; }
+.modern-sheet .character-creator .creator-option-summary p,.modern-sheet .character-creator .creator-ability-toolbar p,.modern-sheet .character-creator .creator-help-text,.modern-character-select .character-creator .creator-option-summary p,.modern-character-select .character-creator .creator-ability-toolbar p,.modern-character-select .character-creator .creator-help-text { color:var(--creator-muted); }
+.modern-sheet .character-creator .creator-option-summary div span,.modern-character-select .character-creator .creator-option-summary div span { color:var(--creator-text); background:rgba(216,170,88,.12); border:1px solid rgba(216,170,88,.18); }
+.modern-sheet .character-creator .creator-ability-toolbar button,.modern-sheet .character-creator .creator-footer button,.modern-character-select .character-creator .creator-ability-toolbar button,.modern-character-select .character-creator .creator-footer button { color:var(--creator-text); background:var(--creator-soft); border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-footer,.modern-character-select .character-creator .creator-footer { border-color:var(--creator-border); }
+.modern-sheet .character-creator .creator-footer .creator-primary,.modern-character-select .character-creator .creator-footer .creator-primary { color:#171b22; background:linear-gradient(135deg,#e4bd76,#c99545); border-color:#c99545; }
+.modern-sheet .character-creator .creator-body,.modern-character-select .character-creator .creator-body { scrollbar-color:var(--creator-border) transparent; }
+@media(max-width:760px) {
+  .modern-sheet .character-creator,.modern-character-select .character-creator { max-height:95vh!important; }
+  .modern-sheet .character-creator .creator-header,.modern-sheet .character-creator .creator-body,.modern-character-select .character-creator .creator-header,.modern-character-select .character-creator .creator-body { padding-left:15px; padding-right:15px; }
+}
