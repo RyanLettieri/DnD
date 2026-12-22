@@ -407,10 +407,10 @@
 
 
 /* Original illustrated mountain artwork used across the shell. */
-.modern-hero { background-image:linear-gradient(90deg,rgba(8,15,24,.94),rgba(12,22,34,.76) 52%,rgba(12,22,34,.48)),url('/modern-mountain-banner.svg'); background-size:cover; background-position:center 48%; }
+.modern-hero { background-image:linear-gradient(90deg,rgba(8,15,24,.94),rgba(12,22,34,.76) 52%,rgba(12,22,34,.48)),url('../../public/modern-mountain-banner.svg'); background-size:cover; background-position:center 48%; }
 .modern-hero:before { opacity:.18; }
-.modern-character-select { background-color:var(--picker-bg); background-image:linear-gradient(180deg,rgba(8,14,22,.22) 0,rgba(9,14,22,.82) 420px,var(--picker-bg) 660px),url('/modern-mountain-banner.svg'); background-repeat:no-repeat; background-position:center top; background-size:100% 680px,100% 430px; }
-.modern-character-select.theme-light { background-image:linear-gradient(180deg,rgba(238,240,243,.15) 0,rgba(238,240,243,.82) 420px,var(--picker-bg) 660px),url('/modern-mountain-banner.svg'); }
+.modern-character-select { background-color:var(--picker-bg); background-image:linear-gradient(180deg,rgba(8,14,22,.22) 0,rgba(9,14,22,.82) 420px,var(--picker-bg) 660px),url('../../public/modern-mountain-banner.svg'); background-repeat:no-repeat; background-position:center top; background-size:100% 680px,100% 430px; }
+.modern-character-select.theme-light { background-image:linear-gradient(180deg,rgba(238,240,243,.15) 0,rgba(238,240,243,.82) 420px,var(--picker-bg) 660px),url('../../public/modern-mountain-banner.svg'); }
 .modern-brand-mark { width:42px; height:42px; border:0; border-radius:0; background:none; }
 .modern-brand-mark:before,.modern-brand-mark:after { display:none; }
 .modern-brand-mark img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 3px 7px rgba(216,170,88,.18)); }
