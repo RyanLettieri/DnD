@@ -485,3 +485,63 @@
 .modern-rage-controls button:disabled { opacity:.45; cursor:not-allowed; }
 .modern-rage-controls label { display:flex; align-items:center; gap:5px; margin-left:auto; color:var(--modern-muted); font-size:9px; }
 .modern-rage-controls input { width:39px!important; min-height:27px; padding:3px!important; text-align:center; font-size:10px; }
+
+
+/* Combat workspace: make the page read like a focused encounter console. */
+.modern-combat-page { display:grid; gap:16px; align-content:start; }
+.modern-combat-page > .parchment-card,
+.modern-combat-page > .sheet-panel,
+.modern-combat-page > .card {
+  min-width:0;
+  overflow:hidden;
+  color:var(--modern-text);
+  background:var(--modern-panel);
+  border:1px solid var(--modern-border);
+  border-radius:12px;
+  box-shadow:var(--modern-shadow);
+}
+.modern-combat-page > .parchment-card > :first-child,
+.modern-combat-page > .sheet-panel > :first-child { border-color:var(--modern-border); }
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4,
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 {
+  gap:10px;
+}
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4 > div,
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 > div {
+  min-width:0;
+  padding:14px 10px;
+  color:var(--modern-muted);
+  background:var(--modern-panel-soft);
+  border:1px solid var(--modern-border);
+  border-radius:9px;
+}
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4 > div > div:last-child,
+.modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 > div > div:last-child {
+  margin-top:5px;
+  color:var(--modern-text);
+  font-family:Georgia,serif;
+  font-size:clamp(18px,2vw,24px);
+  font-weight:700;
+}
+.modern-combat-page .parchment-text,
+.modern-combat-page .parchment-text-light { color:var(--modern-muted)!important; }
+.modern-combat-page .parchment-card .parchment-text.font-bold,
+.modern-combat-page .parchment-card .parchment-text.text-2xl { color:var(--modern-text)!important; }
+.modern-combat-page .action-card,
+.modern-combat-page [class*="action-card"] {
+  border-color:var(--modern-border);
+  border-radius:9px;
+}
+.modern-combat-page button:focus-visible,
+.modern-combat-page input:focus-visible,
+.modern-combat-page select:focus-visible {
+  outline:2px solid var(--modern-gold);
+  outline-offset:2px;
+}
+@media(max-width:760px) {
+  .modern-combat-page { gap:12px; }
+  .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4,
+  .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 { gap:7px; }
+  .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-4 > div,
+  .modern-combat-page .grid.grid-cols-2.md\\:grid-cols-3 > div { padding:10px 7px; }
+}
