@@ -34,8 +34,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
         <h3 className="parchment-text text-xl font-bold">{character.name}</h3>
         <div className="parchment-text-light text-sm space-y-1">
           <div className="modern-card-class">{character.class || "Adventurer"}{character.subclass ? ` · ${character.subclass}` : ""}</div>
-          <div>Level {character.level} · {character.race || "Lineage unknown"}</div>
-          <div>Race: {character.race || 'Not specified'}</div>
+          <div>Level {character.level} · {character.race || "Race not set"}</div>
         </div>
       </div>
 
@@ -61,7 +60,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
         </div>
       </div>
 
-      <div className="modern-card-health" aria-label={`Hit points ${character.stats?.HP || 0} of ${character.stats?.MaxHP || 0}`}><span style={{ width: `${Math.max(0, Math.min(100, (Number(character.stats?.HP) || 0) / Math.max(1, Number(character.stats?.MaxHP) || 1) * 100))}%` }} /></div>
+      <div className="modern-card-health" role="progressbar" aria-label="Hit points" aria-valuemin={0} aria-valuemax={Number(character.stats?.MaxHP) || 0} aria-valuenow={Math.max(0, Number(character.stats?.HP) || 0)}><span style={{ width: `${Math.max(0, Math.min(100, (Number(character.stats?.HP) || 0) / Math.max(1, Number(character.stats?.MaxHP) || 1) * 100))}%` }} /></div>
 
       {/* Last Modified */}
       <div className="modern-card-updated mt-4 text-center">
