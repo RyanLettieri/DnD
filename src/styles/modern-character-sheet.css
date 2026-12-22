@@ -456,3 +456,11 @@
   .modern-vital { min-height:64px; }
   .modern-page-heading { margin-bottom:13px; }
 }
+
+
+.modern-card-class { display:inline-flex; align-items:center; justify-content:center; margin:2px auto 4px; padding:4px 9px; color:var(--picker-gold); background:rgba(216,170,88,.1); border:1px solid rgba(216,170,88,.2); border-radius:20px; font-size:9px; font-weight:750; letter-spacing:.04em; }
+.modern-character-card .modern-card-portrait > div { overflow:hidden; }
+.modern-character-card .modern-card-portrait > div img { display:block; width:100%; height:100%; object-fit:cover; }
+.modern-character-card .modern-card-identity > div:last-child { color:var(--picker-muted); font-size:10px; }
+.modern-character-card .modern-card-stats > div { min-width:0; }
+.modern-character-card .modern-card-stats .parchment-text { overflow-wrap:anywhere; }
