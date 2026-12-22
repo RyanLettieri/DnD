@@ -1,4 +1,5 @@
 import React from 'react';
+import ClassEmblem from './ClassEmblem';
 
 const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   const formatDate = (timestamp) => {
@@ -8,13 +9,22 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   return (
     <div 
       className="modern-character-card parchment-card p-5 rounded-xl cursor-pointer transition-all duration-200"
+      data-character-class={String(character.class || 'adventurer').toLowerCase().replace(/[^a-z0-9]+/g, '-')}
       onClick={() => onSelect(character.id)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onSelect(character.id);
+        }
+      }}
       role="group"
+      tabIndex="0"
       aria-label={`${character.name}, level ${character.level} ${character.class}`}
     >
       {/* Character Portrait */}
       <div className="modern-card-portrait flex justify-center mb-4">
-        <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-artificerBronze/50 bg-gray-700/50 flex items-center justify-center">
+        <div className="modern-card-portrait-frame w-24 h-24 rounded-full overflow-hidden border-4 border-artificerBronze/50 bg-gray-700/50 flex items-center justify-center">
+          <ClassEmblem characterClass={character.class} className="modern-card-emblem" />
           {character.portrait ? (
             <img 
               src={character.portrait} 
@@ -31,7 +41,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       <div className="modern-card-identity text-center space-y-2">
         <h3 className="parchment-text text-xl font-bold">{character.name}</h3>
         <div className="parchment-text-light text-sm space-y-1">
-          <div className="modern-card-class">{character.class || "Adventurer"}{character.subclass ? ` · ${character.subclass}` : ""}</div>
+          <div className="modern-card-class"><span className="modern-card-class-sigil"><ClassEmblem characterClass={character.class} /></span>{character.class || "Adventurer"}{character.subclass ? ` · ${character.subclass}` : ""}</div>
           <div>Level {character.level} · {character.race || "Race not set"}</div>
         </div>
       </div>

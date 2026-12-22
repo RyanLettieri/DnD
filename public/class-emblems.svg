@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2d394"/>
+      <stop offset="0.48" stop-color="#b7833e"/>
+      <stop offset="1" stop-color="#6a4526"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9f0f7"/>
+      <stop offset="1" stop-color="#8fa4b8"/>
+    </linearGradient>
+  </defs>
+  <symbol id="generic" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="290" fill="none" stroke="url(#metal)" stroke-width="22"/>
+    <path d="M400 148 610 270v260L400 652 190 530V270z" fill="none" stroke="url(#metal)" stroke-width="16"/>
+    <path d="m400 148 76 252-76 252-76-252zM190 270l210 130 210-130M190 530l210-130 210 130" fill="none" stroke="url(#ink)" stroke-width="12" opacity=".9"/>
+  </symbol>
+  <symbol id="artificer" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M473 188a126 126 0 0 0-91 169L207 532a42 42 0 0 0 59 59l164-164a126 126 0 0 0 169-91l-72 43-58-34-7-67z" fill="none" stroke="url(#ink)" stroke-width="22" stroke-linejoin="round"/>
+    <circle cx="400" cy="400" r="38" fill="none" stroke="url(#metal)" stroke-width="14"/>
+    <path d="M400 90v54M400 656v54M90 400h54M656 400h54" stroke="url(#metal)" stroke-width="14"/>
+  </symbol>
+  <symbol id="barbarian" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 166c-30 75-93 113-176 126 53 24 83 60 96 105-37 50-42 108-27 170 41-31 77-43 107-35 30-8 66 4 107 35 15-62 10-120-27-170 13-45 43-81 96-105-83-13-146-51-176-126z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M316 335c-39-31-80-48-125-52M484 335c39-31 80-48 125-52M337 543c42 21 84 21 126 0" fill="none" stroke="url(#metal)" stroke-width="16" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wizard" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="m400 137 57 177 187 4-149 111 49 181-144-106-144 106 49-181-149-111 187-4z" fill="none" stroke="url(#ink)" stroke-width="18" stroke-linejoin="round"/>
+    <circle cx="400" cy="400" r="48" fill="none" stroke="url(#metal)" stroke-width="14"/>
+    <path d="M400 70v58M400 672v58M70 400h58M672 400h58" stroke="url(#metal)" stroke-width="12"/>
+  </symbol>
+  <symbol id="cleric" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M345 160h110v185h185v110H455v185H345V455H160V345h185z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
+    <circle cx="400" cy="400" r="222" fill="none" stroke="url(#metal)" stroke-width="10" stroke-dasharray="9 18"/>
+  </symbol>
+  <symbol id="ranger" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M238 610c18-197 91-342 226-432 28 111 24 246-28 409" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M226 606c101-79 194-118 351-152M234 534c-61-33-91-83-91-149 58 19 106 50 143 91M271 462c-30-73-25-130 15-184 44 48 64 100 57 158" fill="none" stroke="url(#metal)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="culinarian" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M337 168c-47 18-69 72-51 118 12 31 38 51 69 57v224c0 25 20 45 45 45s45-20 45-45V343c31-6 57-26 69-57 18-46-4-100-51-118v125h-34V154h-34v139h-34V154h-34z" fill="none" stroke="url(#ink)" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M236 620c106 42 222 42 328 0" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M245 264c-27-28-37-64-30-105M555 264c27-28 37-64 30-105" fill="none" stroke="url(#metal)" stroke-width="13" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rogue" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="284" fill="none" stroke="url(#metal)" stroke-width="20"/>
+    <path d="M400 143 514 286 454 620 400 669 346 620 286 286z" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M400 179v424M325 323h150M306 402h188" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  </symbol>
+</svg>

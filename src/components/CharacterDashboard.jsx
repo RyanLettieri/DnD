@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Theater, Search, Plus, Users, Sun, Moon, SlidersHorizontal, X } from 'lucide-react';
+import { Theater, Search, Plus, Users, Sun, Moon, SlidersHorizontal, X, BookOpen } from 'lucide-react';
 import CharacterCard from './CharacterCard';
 import CreateCharacterModal from './CreateCharacterModal';
 import Card from './Card';
+import ClassEmblem from './ClassEmblem';
 
 const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, onEditCharacter, onDeleteCharacter, darkMode, setDarkMode }) => {
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -46,16 +47,20 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
           {darkMode ? <Sun size={17} /> : <Moon size={17} />}
         </button>
         
+        <div className="modern-archive-masthead" aria-hidden="true">
+          <span className="modern-archive-seal"><ClassEmblem characterClass="generic" /></span>
+          <span><BookOpen size={13} /> THE ADVENTURER'S ARCHIVE</span>
+        </div>
         <h1 className="modern-select-title text-4xl font-bold mb-2" style={{
           fontFamily: 'Georgia, serif',
         }}>
           YOUR ADVENTURERS
         </h1>
         <p className="modern-select-subtitle" style={{
-          
         }}>
-          Select a character to continue, or create a new adventurer
+          A living codex of the heroes, histories, and battles that shape your campaign.
         </p>
+        <div className="modern-ornament-divider" aria-hidden="true" />
       </div>
 
       <div className="modern-library-toolbar">

@@ -55,8 +55,6 @@ const SpellPreparation = ({ level, onUpdatePreparedSpells, preparedSpells = {} }
     const currentPrepared = preparedSpells[spellLevel] || [];
     const isPrepared = currentPrepared.includes(spellName);
     
-    console.log(`Toggling ${spellName} (Level ${spellLevel}): Currently prepared = ${isPrepared}`);
-    
     if (isPrepared) {
       // Remove from prepared
       const newPrepared = currentPrepared.filter(spell => spell !== spellName);
@@ -68,14 +66,11 @@ const SpellPreparation = ({ level, onUpdatePreparedSpells, preparedSpells = {} }
       if (newPrepared.length === 0) {
         delete updatedPreparedSpells[spellLevel];
       }
-      console.log('Removing spell, new state:', updatedPreparedSpells);
       onUpdatePreparedSpells(updatedPreparedSpells);
     } else {
       // Add to prepared (if under limit)
       const maxPrepared = getPreparedSpells();
       const currentTotal = getTotalPrepared();
-      
-      console.log(`Current total: ${currentTotal}, Max allowed: ${maxPrepared}`);
       
       if (currentTotal < maxPrepared) {
         const newPrepared = [...currentPrepared, spellName];
@@ -83,7 +78,6 @@ const SpellPreparation = ({ level, onUpdatePreparedSpells, preparedSpells = {} }
           ...preparedSpells,
           [spellLevel]: newPrepared
         };
-        console.log('Adding spell, new state:', newState);
         onUpdatePreparedSpells(newState);
       } else {
         alert(`You can only prepare ${maxPrepared} spells. Remove a spell first.`);

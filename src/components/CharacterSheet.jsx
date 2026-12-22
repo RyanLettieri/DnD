@@ -54,6 +54,7 @@ import LevelUpManager from './LevelUpManager';
 import EnhancedActions from './EnhancedActions';
 import EnhancedNotes from './EnhancedNotes';
 import DeathSavingThrows from './DeathSavingThrows';
+import ClassEmblem from './ClassEmblem';
 import { SPELL_DETAILS } from '../data/spells';
 import { DEFAULT_EQUIPMENT } from '../data/equipment';
 import { DND_CLASSES } from '../data/characterOptions';
@@ -308,11 +309,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats.level]);
-
-  // Debug: Monitor stats changes
-  React.useEffect(() => {
-    console.log('STATS STATE CHANGED:', stats);
-  }, [stats]);
 
   const [hpModalOpen, setHpModalOpen] = useState(false);
   const [hpAmount, setHpAmount] = useState(0);
@@ -1449,7 +1445,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
             <ArrowLeftRight size={15} aria-hidden="true" /> Switch Character
           </button>
           <div className="modern-mini-character">
-            <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" />
+            <div className="modern-mini-character-art"><ClassEmblem characterClass={character?.class || stats.class} /><img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" /></div>
             <div><strong>{character?.name || stats.characterName || 'Unnamed Character'}</strong><span>Level {stats.level} {character?.class || stats.class}</span></div>
           </div>
         </div>
@@ -1458,6 +1454,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
       <main className="modern-main">
         <header className="modern-top">
           <div className="modern-hero">
+            <div className="modern-hero-sigil"><ClassEmblem characterClass={character?.class || stats.class} /></div>
             <div className="modern-portrait-wrap">
               <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt={character?.name || 'Character portrait'} />
             </div>

@@ -978,3 +978,77 @@
 .modern-sheet[data-character-class="rogue"] .modern-hero{background:linear-gradient(105deg,#171b22,#30343c 58%,#4c514e)}
 .modern-sheet[data-character-class="sorcerer"] .modern-hero{background:linear-gradient(105deg,#211a26,#45304b 58%,#7b5148)}
 .modern-sheet[data-character-class="warlock"] .modern-hero{background:linear-gradient(105deg,#191b25,#34304a 58%,#654b5b)}
+
+/* Codex art direction: authored emblems, manuscript ornaments, and class-led color. */
+.class-emblem { display:block; width:100%; height:100%; overflow:visible; color:currentColor; }
+.modern-character-select { position:relative; isolation:isolate; overflow:hidden; background-image:radial-gradient(ellipse at 50% -15%,rgba(88,111,135,.34),transparent 54%),linear-gradient(180deg,rgba(8,14,23,.88),rgba(8,14,23,.96)),url('../../public/ink-blots.png'); background-size:auto,auto,520px; background-repeat:no-repeat,no-repeat,repeat; }
+.modern-character-select::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.18; background-image:linear-gradient(90deg,transparent 49.8%,rgba(216,170,88,.24) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(216,170,88,.16) 50%,transparent 50.2%); background-size:92px 92px; mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 74%); }
+.modern-select-inner { position:relative; z-index:1; }
+.modern-select-header { padding-top:22px; }
+.modern-archive-masthead { display:inline-flex; align-items:center; gap:9px; margin-bottom:14px; color:var(--picker-gold); font-size:10px; font-weight:700; letter-spacing:.22em; }
+.modern-archive-masthead > span:last-child { display:inline-flex; align-items:center; gap:7px; }
+.modern-archive-seal { width:28px; height:28px; color:var(--picker-gold); opacity:.95; }
+.modern-archive-seal .class-emblem { filter:drop-shadow(0 0 8px rgba(216,170,88,.24)); }
+.modern-ornament-divider { width:min(580px,82vw); height:40px; margin:12px auto 0; background:url('../../public/codex-ornament.svg') center/100% 100% no-repeat; opacity:.72; }
+.modern-library-toolbar { position:relative; overflow:hidden; }
+.modern-library-toolbar::before { content:""; position:absolute; top:0; left:28px; width:120px; height:1px; background:linear-gradient(90deg,transparent,var(--picker-gold),transparent); opacity:.6; }
+.modern-character-card { position:relative; overflow:hidden; border-top:1px solid color-mix(in srgb,var(--card-accent,#d8aa58) 56%,transparent)!important; background:linear-gradient(145deg,rgba(28,39,54,.98),rgba(17,25,37,.98))!important; }
+.modern-character-card::before { content:""; position:absolute; inset:0 0 auto; height:112px; pointer-events:none; opacity:.16; background:radial-gradient(circle at 50% 0,var(--card-accent,#d8aa58),transparent 68%); }
+.modern-character-card[data-character-class="barbarian"] { --card-accent:#c77656; }
+.modern-character-card[data-character-class="artificer"] { --card-accent:#77a9c8; }
+.modern-character-card[data-character-class="wizard"] { --card-accent:#9b8bda; }
+.modern-character-card[data-character-class="cleric"] { --card-accent:#e2c67b; }
+.modern-character-card[data-character-class="ranger"] { --card-accent:#86b276; }
+.modern-character-card[data-character-class="culinarian"] { --card-accent:#d98f62; }
+.modern-character-card[data-character-class="rogue"] { --card-accent:#9ca8b6; }
+.modern-card-portrait-frame { position:relative; z-index:1; border-color:color-mix(in srgb,var(--card-accent,#d8aa58) 72%,transparent)!important; box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 0 5px color-mix(in srgb,var(--card-accent,#d8aa58) 11%,transparent); }
+.modern-card-portrait-frame .modern-card-emblem { position:absolute; inset:-17px; z-index:0; color:var(--card-accent,#d8aa58); opacity:.42; filter:drop-shadow(0 0 10px color-mix(in srgb,var(--card-accent,#d8aa58) 34%,transparent)); }
+.modern-card-portrait-frame img { position:relative; z-index:1; }
+.modern-card-class { display:flex; align-items:center; justify-content:center; gap:6px; }
+.modern-card-class-sigil { width:17px; height:17px; color:var(--card-accent,#d8aa58); }
+.modern-character-card .modern-card-stats > div { background:rgba(8,14,22,.28)!important; border-color:color-mix(in srgb,var(--card-accent,#d8aa58) 22%,var(--picker-border))!important; }
+.modern-character-select.theme-light .modern-character-card { color:var(--picker-text)!important; background:linear-gradient(145deg,#ffffff,#f3f5f8)!important; }
+.modern-character-select.theme-light .modern-character-card::before { opacity:.11; }
+.modern-character-select.theme-light .modern-character-card .modern-card-stats > div { background:rgba(255,255,255,.74)!important; }
+.modern-character-select.theme-light .modern-character-card .action-button.utility { color:#72582b; background:rgba(183,131,62,.1); }
+.modern-character-select.theme-light .modern-character-card .action-button.danger { color:#9b4747; background:rgba(180,67,67,.08); }
+.modern-sheet[data-character-class="barbarian"] { --modern-class-accent:#c77656; }
+.modern-sheet[data-character-class="artificer"] { --modern-class-accent:#77a9c8; }
+.modern-sheet[data-character-class="wizard"] { --modern-class-accent:#9b8bda; }
+.modern-sheet[data-character-class="cleric"] { --modern-class-accent:#e2c67b; }
+.modern-sheet[data-character-class="ranger"] { --modern-class-accent:#86b276; }
+.modern-sheet[data-character-class="culinarian"] { --modern-class-accent:#d98f62; }
+.modern-sheet[data-character-class="rogue"] { --modern-class-accent:#9ca8b6; }
+.modern-sheet .modern-hero { border-top-color:color-mix(in srgb,var(--modern-class-accent,var(--modern-gold)) 64%,var(--modern-border)); }
+.modern-hero-sigil { position:absolute; z-index:0; right:20px; top:-38px; width:250px; height:250px; color:var(--modern-class-accent,var(--modern-gold)); opacity:.18; transform:rotate(8deg); filter:drop-shadow(0 0 20px color-mix(in srgb,var(--modern-class-accent,var(--modern-gold)) 34%,transparent)); }
+.modern-mini-character-art { position:relative; flex:none; width:40px; height:40px; color:var(--modern-class-accent,var(--modern-gold)); }
+.modern-mini-character-art .class-emblem { position:absolute; inset:-5px; opacity:.7; }
+.modern-mini-character-art img { position:absolute; inset:2px; z-index:1; width:36px; height:36px; }
+.modern-content .modern-page-heading { position:relative; padding-bottom:15px; border-bottom:1px solid var(--modern-border); }
+.modern-content .modern-page-heading::after { content:""; position:absolute; left:0; bottom:-13px; width:210px; height:28px; background:url('../../public/codex-ornament.svg') left center/420px 28px no-repeat; opacity:.55; }
+.culinarian-codex-page { --culinary-accent:#d98f62; }
+.culinarian-codex-banner { display:flex; align-items:center; gap:16px; min-height:132px; padding:20px 22px; overflow:hidden; position:relative; border:1px solid color-mix(in srgb,var(--culinary-accent) 38%,var(--modern-border)); border-radius:13px; background:linear-gradient(110deg,rgba(38,31,29,.98),rgba(30,48,54,.94)),url('../../public/parchment-background.png'); background-size:auto,420px; box-shadow:var(--modern-shadow); }
+.culinarian-codex-banner::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background:url('../../public/codex-ornament.svg') center/100% auto no-repeat; }
+.culinarian-codex-emblem { flex:none; width:86px; height:86px; color:var(--culinary-accent); filter:drop-shadow(0 0 15px rgba(217,143,98,.24)); z-index:1; }
+.culinarian-codex-banner > div:nth-child(2),.culinarian-codex-level { position:relative; z-index:1; }
+.culinarian-codex-banner h2 { margin:3px 0 4px; color:#f5e4c3; font:700 clamp(22px,3vw,30px)/1.05 Georgia,"Times New Roman",serif; }
+.culinarian-codex-banner p { margin:0; max-width:560px; color:#cbbcac; font-size:12px; line-height:1.5; }
+.culinarian-codex-level { display:flex; flex-direction:column; align-items:flex-end; gap:2px; margin-left:auto; color:#cbbcac; text-align:right; }
+.culinarian-codex-level span { font-size:9px; letter-spacing:.16em; }
+.culinarian-codex-level strong { color:#f0c477; font:700 30px/1 Georgia,serif; }
+.culinarian-codex-level em { color:#e4a878; font-size:10px; font-style:normal; }
+.culinarian-codex-page .parchment-card { border-color:color-mix(in srgb,var(--culinary-accent) 20%,var(--modern-border)); }
+.culinarian-grimoire-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.culinarian-grimoire-title { display:flex; align-items:center; gap:9px; }
+.culinarian-grimoire-mark { display:grid; place-items:center; width:27px; height:27px; color:var(--culinary-accent,#d98f62); }
+.culinarian-book .culinarian-recipe-card,.culinarian-book .culinarian-known-row { border-color:color-mix(in srgb,var(--culinary-accent,#d98f62) 24%,var(--modern-border)); }
+@media(max-width:760px){
+ .modern-select-header { padding-top:12px; }
+ .modern-archive-masthead { font-size:8px; letter-spacing:.16em; }
+ .modern-ornament-divider { height:27px; }
+ .modern-hero-sigil { right:-28px; top:-48px; width:190px; height:190px; opacity:.14; }
+ .culinarian-codex-banner { align-items:flex-start; min-height:0; padding:16px; }
+ .culinarian-codex-emblem { width:58px; height:58px; }
+ .culinarian-codex-level { align-self:center; }
+ .culinarian-codex-banner p { font-size:11px; }
+}

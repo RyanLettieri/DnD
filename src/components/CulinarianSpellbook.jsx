@@ -4,6 +4,7 @@ import usePersistentState from '../hooks/usePersistentState';
 import {CULINARIAN_RECIPES} from '../data/culinarianData';
 import {SPELL_DETAILS} from '../data/spells';
 import SpellCard from './SpellCard';
+import ClassEmblem from './ClassEmblem';
 
 const EMPTY={0:[],1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[],9:[]};
 const recipeOptions=(level,grimoire)=>Object.entries(CULINARIAN_RECIPES)
@@ -67,7 +68,7 @@ export default function CulinarianSpellbook({characterId,level=1,intelligence=10
   .filter(x=>x.name.toLowerCase().includes(search.toLowerCase()));
  const preparedItems=known.filter(x=>x.level===0||(prepared[x.level]||[]).includes(x.name)).filter(x=>x.name.toLowerCase().includes(search.toLowerCase()));
  return <div className="culinarian-book space-y-4">
-  <Card><Card.Header><div className="flex items-center justify-between gap-2"><span>Culinary Grimoire</span><span className="text-xs opacity-70">Level {level} · INT {intMod>=0?'+':''}{intMod}</span></div></Card.Header><Card.Content>
+  <Card><Card.Header><div className="culinarian-grimoire-heading"><span className="culinarian-grimoire-title"><span className="culinarian-grimoire-mark"><ClassEmblem characterClass="Culinarian" /></span><span>Culinary Grimoire</span></span><span className="text-xs opacity-70">Level {level} · INT {intMod>=0?'+':''}{intMod}</span></div></Card.Header><Card.Content>
    <p className="text-sm opacity-80 mb-4">Browse the handbook's proposed recipes, add approved choices to your grimoire, and prepare leveled recipes for the day. Cantrips are always available once known.</p>
    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
     {[['Prepared',preparedCount+'/'+preparedLimit],['Cantrips',cantripCount+'/'+cantripsKnown],['Grimoire',leveledKnown+'/'+expectedRecipes],['Highest recipe level',maxSpellLevel]].map(([label,value])=><div className="culinarian-stat" key={label}><span>{label}</span><strong>{value}</strong></div>)}
