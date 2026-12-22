@@ -642,3 +642,9 @@
   .modern-action-glyph { width:32px;height:32px; }
   .modern-actions-page .modern-action-row { padding:12px; }
 }
+
+.modern-skills-page .modern-skill-check { width:18px;height:18px;flex:none;display:grid;place-items:center;border:1px solid var(--modern-border);border-radius:5px;color:transparent;background:var(--modern-panel);font-size:12px;font-weight:800;line-height:1; }
+.modern-skills-page .modern-skill-check.is-checked { color:#172131;background:var(--modern-gold);border-color:var(--modern-gold); }
+.modern-actions-page .modern-action-row .text-xs.rounded { display:inline-flex;align-items:center;gap:4px;color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
+.modern-actions-page .modern-action-row .text-xs.rounded svg { color:var(--modern-gold); }
+.modern-actions-page .modern-action-row [class*='bg-artificer'] { color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
