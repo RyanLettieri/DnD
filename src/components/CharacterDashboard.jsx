@@ -28,9 +28,10 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
   };
 
   return (
-    <div className="min-h-screen p-8">
+    <div className={`modern-character-select min-h-screen p-6 md:p-10 ${darkMode ? "theme-dark" : "theme-light"}`}>
+      <div className="modern-select-inner">
       {/* Header */}
-      <div className="text-center mb-8 relative">
+      <div className="modern-select-header text-center mb-8 relative">
         {/* Dark Mode Toggle */}
         <button
           onClick={() => setDarkMode(!darkMode)}
@@ -42,7 +43,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
           {darkMode ? '☀️' : '🌙'}
         </button>
         
-        <h1 className="text-4xl font-bold mb-2" style={{
+        <h1 className="modern-select-title text-4xl font-bold mb-2" style={{
           fontFamily: 'Cinzel, serif',
           color: darkMode ? '#e8e0d0' : '#3C2415',
           textShadow: darkMode ? '2px 2px 4px rgba(0, 0, 0, 0.5)' : '2px 2px 4px rgba(0, 0, 0, 0.3)',
@@ -50,7 +51,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
         }}>
           CHARACTER DASHBOARD
         </h1>
-        <p className="parchment-text-light" style={{
+        <p className="modern-select-subtitle" style={{
           color: darkMode ? '#c4a882' : '#6b3212',
         }}>
           Select a character to continue, or create a new adventurer
@@ -58,10 +59,10 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
       </div>
 
       {/* Create New Character Button */}
-      <div className="text-center mb-8">
+      <div className="modern-create-row text-center mb-8">
         <button
           onClick={() => setShowCreateModal(true)}
-          className="px-6 py-3 bg-artificerBronze hover:bg-artificerBronze/90 text-white rounded-lg font-semibold text-lg transition-all button-glow"
+          className="modern-create-button px-6 py-3 rounded-lg font-semibold text-lg transition-all"
         >
           + Create New Character
         </button>
@@ -69,7 +70,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
 
       {/* Character Grid */}
       {characters.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="modern-character-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
           {characters.map(character => (
             <CharacterCard
               key={character.id}
@@ -84,7 +85,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
         /* Empty State */
         <Card className="max-w-2xl mx-auto">
           <Card.Content>
-            <div className="text-center py-12">
+            <div className="modern-empty-state text-center py-12">
               <div className="flex justify-center mb-4 text-[#8B4513]">
                 <Theater size={54} strokeWidth={1.7} />
               </div>
@@ -119,6 +120,7 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
         onCreate={handleCreateCharacter}
         onUpdate={handleUpdateCharacter}
       />
+      </div>
     </div>
   );
 };
