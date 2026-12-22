@@ -153,7 +153,7 @@ export default function App() {
   const [characters, setCharacters] = usePersistentState('characters', {});
   const [activeCharacterId, setActiveCharacterId] = usePersistentState('activeCharacterId', null);
   const [currentView, setCurrentView] = useState('dashboard'); // 'dashboard' or 'character'
-  const [darkMode, setDarkMode] = usePersistentState('darkMode', false);
+  const [darkMode, setDarkMode] = usePersistentState('darkMode', true);
 
   // Apply dark mode class to document
   useEffect(() => {
