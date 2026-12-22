@@ -1,74 +1,69 @@
 import React, { useState } from 'react';
 import Card from './Card';
+import { Swords, Sparkles, Shield, Zap, RotateCw } from 'lucide-react';
+import { DND_CLASSES } from '../data/characterOptions';
 
 const ACTIONS = {
   "Standard Actions": {
     "Attack": {
       description: "Make one melee or ranged attack with a weapon or unarmed strike.",
       type: "action",
-      icon: "⚔️"
     },
     "Cast a Spell": {
       description: "Cast a spell with a casting time of 1 action.",
       type: "action",
-      icon: "✨"
     },
     "Dash": {
       description: "Gain extra movement equal to your speed for this turn.",
       type: "action",
-      icon: "🏃"
     },
     "Disengage": {
       description: "Your movement doesn't provoke opportunity attacks for the rest of the turn.",
       type: "action",
-      icon: "🔄"
     },
     "Dodge": {
       description: "Until the start of your next turn, any attack roll made against you has disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage.",
       type: "action",
-      icon: "🛡️"
     },
     "Help": {
       description: "You can aid a friendly creature in attacking a creature within 5 feet of you. You feint, distract the target, or in some other way team up to make your ally's attack more effective.",
       type: "action",
-      icon: "🤝"
     },
     "Hide": {
       description: "Make a Dexterity (Stealth) check in an attempt to hide.",
       type: "action",
-      icon: "👻"
     },
     "Ready": {
       description: "Choose an action and a trigger. When the trigger occurs, you can take the action as a reaction.",
       type: "action",
-      icon: "⏰"
     },
     "Search": {
       description: "Devote your attention to finding something. You might make a Wisdom (Perception) check or an Intelligence (Investigation) check.",
       type: "action",
-      icon: "🔍"
     },
     "Use an Object": {
       description: "You normally interact with a second object during your turn for free. Use this action when you need to interact with more objects.",
       type: "action",
-      icon: "📦"
     }
   },
   "Bonus Actions": {
     "Off-Hand Attack": {
       description: "When you take the Attack action and attack with a light melee weapon that you're holding in one hand, you can use a bonus action to attack with a different light melee weapon that you're holding in the other hand.",
       type: "bonus_action",
-      icon: "🗡️"
     },
     "Cast a Spell (Bonus)": {
       description: "Cast a spell with a casting time of 1 bonus action.",
       type: "bonus_action",
-      icon: "✨"
+    },
+    "Command Construct": {
+      description: "Use your bonus action to command one construct in your brigade, following its command options.",
+      type: "bonus_action",
+      classSpecific: "Culinarian",
+      minimumLevel: 6
     },
     "Rage": {
       description: "On your turn, you can enter a rage as a bonus action. While raging, you gain resistance to bludgeoning, piercing, and slashing damage, and you have advantage on Strength checks and Strength saving throws.",
       type: "bonus_action",
-      icon: "💢",
       classSpecific: "Barbarian"
     }
   },
@@ -76,17 +71,14 @@ const ACTIONS = {
     "Opportunity Attack": {
       description: "When a hostile creature that you can see moves out of your reach, you can use your reaction to make one melee attack against the provoking creature.",
       type: "reaction",
-      icon: "⚡"
     },
     "Cast a Spell (Reaction)": {
       description: "Cast a spell with a casting time of 1 reaction.",
       type: "reaction",
-      icon: "✨"
     },
     "Shield": {
       description: "An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.",
       type: "reaction",
-      icon: "🛡️",
       spellSpecific: "Shield"
     }
   },
@@ -94,19 +86,16 @@ const ACTIONS = {
     "Shell Defense": {
       description: "Withdraw into your shell: +4 AC, advantage on STR and CON saves, disadvantage on DEX saves, speed 0.",
       type: "action",
-      icon: "🐢",
       racialSpecific: "Tortle"
     },
     "Eldritch Cannon": {
       description: "Activate your eldritch cannon as a bonus action. Choose from Flamethrower, Force Ballista, or Protector modes.",
       type: "bonus_action",
-      icon: "🔫",
       classSpecific: "Artificer (Artillerist)"
     },
     "Arcane Firearm": {
       description: "When you cast an artificer spell through your arcane firearm, roll a d8 and add the number rolled to one of the spell's damage rolls.",
       type: "passive",
-      icon: "🔮",
       classSpecific: "Artificer (Artillerist)"
     }
   }
@@ -120,16 +109,11 @@ const EnhancedActions = ({ character, stats }) => {
 
   const getActionIcon = (type) => {
     switch (type) {
-      case 'action':
-        return '⚔️';
-      case 'bonus_action':
-        return '⚡';
-      case 'reaction':
-        return '🔄';
-      case 'passive':
-        return '🛡️';
-      default:
-        return '📋';
+      case 'action': return Swords;
+      case 'bonus_action': return Zap;
+      case 'reaction': return RotateCw;
+      case 'passive': return Shield;
+      default: return Sparkles;
     }
   };
 
@@ -174,6 +158,8 @@ const EnhancedActions = ({ character, stats }) => {
           <div className="space-y-3">
             {Object.entries(ACTIONS[selectedCategory])
               .filter(([actionName, action]) => {
+                if (action.minimumLevel && Number(stats?.level || 1) < action.minimumLevel) return false;
+                if (actionName.startsWith("Cast a Spell") && !DND_CLASSES[characterClass]?.spellcaster) return false;
                 // If action has classSpecific, only show if it matches the current class
                 if (action.classSpecific) {
                   return action.classSpecific.includes(characterClass);
@@ -186,20 +172,22 @@ const EnhancedActions = ({ character, stats }) => {
                 // Otherwise, show the action
                 return true;
               })
-              .map(([actionName, action]) => (
+              .map(([actionName, action]) => {
+              const Icon = getActionIcon(action.type);
+              return (
               <div
                 key={actionName}
-                className="parchment-card p-4 rounded-lg border border-artificerBronze/20 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                className="modern-action-row parchment-card p-4 rounded-lg border border-artificerBronze/20 hover:shadow-lg transition-all duration-200 cursor-pointer"
                 onClick={() => setShowDetails(showDetails === actionName ? null : actionName)}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-start space-x-3 flex-1">
-                    <span className="text-2xl">{action.icon}</span>
+                    <span className="modern-action-glyph"><Icon aria-hidden="true" size={19} strokeWidth={1.9} /></span>
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-1">
                         <h3 className="parchment-text font-semibold">{actionName}</h3>
                         <span className={`text-xs px-2 py-1 rounded ${getActionColor(action.type)} bg-artificerBronze/10`}>
-                          {getActionIcon(action.type)} {action.type.replace('_', ' ')}
+                          <Icon aria-hidden="true" size={12} className="mr-1 inline" /> {action.type.replace('_', ' ')}
                         </span>
                         {action.classSpecific && (
                           <span className="text-xs px-2 py-1 rounded bg-artificerBlue/20 text-white">
@@ -266,7 +254,8 @@ const EnhancedActions = ({ character, stats }) => {
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Action Economy Summary */}

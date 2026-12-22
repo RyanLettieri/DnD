@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import {
   ABILITY_KEYS,
   ABILITY_LABELS,
@@ -104,10 +105,16 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
   const [characterData, setCharacterData] = useState(emptyCharacterForm);
 
   useEffect(() => {
-    if (isOpen) {
-      setCharacterData(createFormFromCharacter(initialCharacter));
-      setStep(0);
-    }
+    if (!isOpen) return;
+    setCharacterData(createFormFromCharacter(initialCharacter));
+    setStep(0);
+    const handleKeyDown = event => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', handleKeyDown); document.body.style.overflow = previousOverflow; };
+  // onClose is intentionally captured when the dialog opens; parent render cycles must not reset the wizard.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialCharacter, isOpen]);
 
   const selectedClass = DND_CLASSES[characterData.class] || { hitDiceSize: 8, primaryAbilities: [], savingThrows: [], spellcaster: false, description: 'Unrecognized class.' };
@@ -132,6 +139,11 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
     if (!characterData.name.trim()) {
       alert('Please enter a character name.');
       setStep(0);
+      return;
+    }
+    if (selectedClass.skillChoices?.length && (characterData.classSkills || []).length !== (selectedClass.skillChoiceCount || 2)) {
+      alert(`Choose exactly ${selectedClass.skillChoiceCount || 2} class skills before saving.`);
+      setStep(1);
       return;
     }
 
@@ -162,7 +174,7 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
     setCharacterData(prev => ({
       ...prev,
       [field]: value,
-      ...(field === 'class' ? { subclass: '' } : {})
+      ...(field === 'class' ? { subclass: '', classSkills: [] } : {})
     }));
   };
 
@@ -202,17 +214,25 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
     }));
   };
 
+  const continueStep = () => {
+    if (step === 0 && !characterData.name.trim()) { alert('Please enter a character name.'); return; }
+    if (step === 1 && selectedClass.skillChoices?.length && (characterData.classSkills || []).length !== (selectedClass.skillChoiceCount || 2)) {
+      alert(`Choose exactly ${selectedClass.skillChoiceCount || 2} class skills before continuing.`); return;
+    }
+    setStep(current => Math.min(steps.length - 1, current + 1));
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
-      <div className="character-creator sheet-panel w-full max-w-5xl max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-3 sm:p-5" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="character-creator sheet-panel w-full max-w-5xl max-h-[92vh] overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="character-creator-title">
         <div className="creator-header">
           <div>
-            <h2>{isEditing ? 'Edit Character' : 'Create Character'}</h2>
+            <h2 id="character-creator-title">{isEditing ? 'Edit Character' : 'Create Character'}</h2>
             <p>Build the adventurer first, then fine tune the full sheet.</p>
           </div>
-          <button type="button" onClick={onClose} className="creator-close">Close</button>
+          <button type="button" onClick={onClose} className="creator-close" aria-label="Close character editor"><X size={17}/> Close</button>
         </div>
 
         <div className="creator-steps">
@@ -221,15 +241,17 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
               key={label}
               type="button"
               onClick={() => setStep(index)}
-              className={step === index ? 'is-active' : ''}
+              aria-label={`Go to step ${index + 1}: ${label}`}
+              className={`${step === index ? 'is-active' : ''} ${step > index ? 'is-complete' : ''}`}
+              aria-current={step === index ? 'step' : undefined}
             >
-              <span>{index + 1}</span>
+              <span>{step > index ? <Check size={14}/> : index + 1}</span>
               {label}
             </button>
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="creator-body">
+        <form onSubmit={handleSubmit} className="creator-body" noValidate>
           {step === 0 && (
             <div className="creator-grid">
               <label className="creator-field is-wide">
@@ -444,12 +466,12 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
           )}
 
           <div className="creator-footer">
-            <button type="button" onClick={() => step === 0 ? onClose() : setStep(step - 1)}>
+            <button type="button" onClick={() => step === 0 ? onClose() : setStep(step - 1)} className="creator-back">
               {step === 0 ? 'Cancel' : 'Back'}
             </button>
             {step < steps.length - 1 ? (
-              <button type="button" onClick={() => setStep(step + 1)} className="creator-primary">
-                Continue
+              <button type="button" onClick={continueStep} className="creator-primary">
+                Continue <ArrowRight size={15}/>
               </button>
             ) : (
               <button type="submit" className="creator-primary">

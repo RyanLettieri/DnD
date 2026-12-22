@@ -1,18 +1,19 @@
 import React from 'react';
-import { UserRound } from 'lucide-react';
 
 const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   const formatDate = (timestamp) => {
-    return new Date(timestamp).toLocaleDateString();
+    return timestamp ? new Date(timestamp).toLocaleDateString() : 'Not played yet';
   };
 
   return (
     <div 
-      className="parchment-card p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-105"
+      className="modern-character-card parchment-card p-5 rounded-xl cursor-pointer transition-all duration-200"
       onClick={() => onSelect(character.id)}
+      role="group"
+      aria-label={`${character.name}, level ${character.level} ${character.class}`}
     >
       {/* Character Portrait */}
-      <div className="flex justify-center mb-4">
+      <div className="modern-card-portrait flex justify-center mb-4">
         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-artificerBronze/50 bg-gray-700/50 flex items-center justify-center">
           {character.portrait ? (
             <img 
@@ -21,17 +22,17 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
               className="w-full h-full object-cover"
             />
           ) : (
-            <UserRound className="text-[#8B4513]" size={38} strokeWidth={1.8} />
+            <img src="/default-adventurer-portrait.svg" alt="" className="w-full h-full object-cover" />
           )}
         </div>
       </div>
 
       {/* Character Info */}
-      <div className="text-center space-y-2">
+      <div className="modern-card-identity text-center space-y-2">
         <h3 className="parchment-text text-xl font-bold">{character.name}</h3>
         <div className="parchment-text-light text-sm space-y-1">
-          <div>Level {character.level} {character.class}</div>
-          <div>Race: {character.race || 'Not specified'}</div>
+          <div className="modern-card-class">{character.class || "Adventurer"}{character.subclass ? ` · ${character.subclass}` : ""}</div>
+          <div>Level {character.level} · {character.race || "Race not set"}</div>
         </div>
       </div>
 
@@ -42,7 +43,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       )}
 
       {/* Stats Preview */}
-      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+      <div className="modern-card-stats mt-4 grid grid-cols-3 gap-2 text-center">
         <div className="parchment-card p-2 rounded">
           <div className="parchment-text-light text-xs">HP</div>
           <div className="parchment-text font-bold">{character.stats?.HP || 0}/{character.stats?.MaxHP || 0}</div>
@@ -57,8 +58,10 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
         </div>
       </div>
 
+      <div className="modern-card-health" role="progressbar" aria-label="Hit points" aria-valuemin={0} aria-valuemax={Number(character.stats?.MaxHP) || 0} aria-valuenow={Math.max(0, Number(character.stats?.HP) || 0)}><span style={{ width: `${Math.max(0, Math.min(100, (Number(character.stats?.HP) || 0) / Math.max(1, Number(character.stats?.MaxHP) || 1) * 100))}%` }} /></div>
+
       {/* Last Modified */}
-      <div className="mt-4 text-center">
+      <div className="modern-card-updated mt-4 text-center">
         <div className="parchment-text-light text-xs">
           Last played: {formatDate(character.lastModified)}
         </div>
@@ -66,6 +69,13 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
 
       {/* Action Buttons */}
       <div className="mt-4 flex gap-2 justify-center">
+        <button
+          onClick={(e) => { e.stopPropagation(); onSelect(character.id); }}
+          className="action-button primary text-sm px-3 py-1"
+          aria-label={`Open ${character.name}`}
+        >
+          Open
+        </button>
         <button
           onClick={(e) => {
             e.stopPropagation();

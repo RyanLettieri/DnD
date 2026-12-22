@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Activity,
+  ArrowLeftRight,
   Brain,
   BookOpen,
   Cross,
@@ -9,11 +10,18 @@ import {
   Flame,
   Footprints,
   Gauge,
+  Heart,
   MessageCircle,
+  Menu,
+  X,
   MoveDiagonal,
+  Moon,
+  Plus,
+  Settings2,
   Shield,
   ShieldPlus,
   Sparkles,
+  Sun,
   Swords,
   WandSparkles,
   Wrench,
@@ -22,11 +30,11 @@ import {
 } from 'lucide-react';
 import usePersistentState from '../hooks/usePersistentState';
 import '../styles/enhancements.css';
+import '../styles/modern-character-sheet.css';
 import HitDice from './HitDice';
 import Card from './Card';
 import ActionCard from './ActionCard';
 import SpellCard from './SpellCard';
-import ElditchCannonCard from './ElditchCannonCard';
 import CurrencyManager from './CurrencyManager';
 import SavingThrows from './SavingThrows';
 import ConditionsTracker from './ConditionsTracker';
@@ -198,6 +206,9 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const [activeConditions, setActiveConditions] = usePersistentState(`${characterDataPrefix}_conditions`, character?.conditions || []);
   const [equipment, setEquipment] = usePersistentState(`${characterDataPrefix}_equipment`, character?.equipment || DEFAULT_EQUIPMENT);
   const [preparedSpells, setPreparedSpells] = usePersistentState(`${characterDataPrefix}_preparedSpells`, character?.preparedSpells || {});
+  const [hasInspiration, setHasInspiration] = usePersistentState(`${characterDataPrefix}_inspiration`, false);
+  const [ragesUsed, setRagesUsed] = usePersistentState(`${characterDataPrefix}_ragesUsed`, 0);
+  const [rageDamage, setRageDamage] = usePersistentState(`${characterDataPrefix}_rageDamage`, 2);
 
   // Function to update character data in the main characters object
   const updateCharacterData = (updates) => {
@@ -328,6 +339,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     return `${baseDice + extraDice}d${dieSize} ${damageType}`.trim();
   };
   const [activeTab, setActiveTab] = useState('main');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [restPreview, setRestPreview] = useState(null);
   
   // States for conditions autocomplete
@@ -338,10 +350,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   // States for customizable quick actions and attacks
   const [customQuickActions, setCustomQuickActions] = usePersistentState(`${characterDataPrefix}_customQuickActions`, []);
   
-  // States for quick actions autocomplete
   const [quickActionInput, setQuickActionInput] = useState('');
-  const [quickActionSuggestions, setQuickActionSuggestions] = useState([]);
-  const [showQuickActionSuggestions, setShowQuickActionSuggestions] = useState(false);
   
   // Common D&D 5e conditions for autocomplete
   const COMMON_CONDITIONS = [
@@ -349,85 +358,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     'Invisible', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained',
     'Stunned', 'Unconscious', 'Exhaustion', 'Concentrating', 'Dominated',
     'Confused', 'Nauseated', 'Diseased', 'Cursed', 'Invisible'
-  ];
-
-  // All available actions for quick actions autocomplete
-  const ALL_AVAILABLE_ACTIONS = [
-    // Standard Actions
-    'Attack', 'Cast a Spell', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Ready', 'Search', 'Use an Object',
-    'Grapple', 'Shove', 'Improvise Weapon', 'Unarmed Strike', 'Two-Weapon Attack', 'Opportunity Attack',
-    
-    // Bonus Actions
-    'Second Wind', 'Action Surge', 'Rage', 'Unarmored Defense', 'Reckless Attack', 'Danger Sense', 'Feral Instinct',
-    'Fast Movement', 'Brutal Critical', 'Relentless Rage', 'Persistent Rage', 'Indomitable Might', 'Primal Champion',
-    'Infuse Item', 'Flash of Genius', 'Shield', 'Artificer Infusion', 'Magical Tinkering', 'Spell-Storing Item',
-    'Eldritch Cannon', 'Firebolt Cantrip', 'Shell Defense', 'Turtle Defense', 'Natural Armor',
-    'Second Wind (Fighter)', 'Battle Master Maneuver', 'Superiority Dice', 'Action Surge (Fighter)',
-    'Fighting Style', 'Second Wind (Warlock)', 'Eldritch Blast', 'Hexblade\'s Curse', 'Armor of Shadows',
-    'Bardic Inspiration', 'Song of Rest', 'Font of Inspiration', 'Expertise', 'Jack of All Trades',
-    'Subclass Feature', 'Metamagic', 'Sorcery Points', 'Font of Magic', 'Arcane Recovery',
-    'Divine Smite', 'Lay on Hands', 'Divine Sense', 'Fighting Style (Paladin)', 'Aura of Protection',
-    'Aura of Courage', 'Improved Divine Smite', 'Cleansing Touch', 'Channel Divinity', 'Sacred Oath',
-    
-    // Reactions
-    'Opportunity Attack', 'Shield Spell', 'Counterspell', 'Feather Fall', 'Absorb Elements', 'Protection',
-    'Riposte', 'Parry', 'Uncanny Dodge', 'Evasion', 'Defensive Duelist', 'Shield Master',
-    'Sentinel', 'War Caster', 'Mage Slayer', 'Grappler', 'Tavern Brawler', 'Mobile',
-    'Charger', 'Tavern Brawler', 'Tough', 'Resilient', 'Athlete', 'Heavily Armored',
-    'Moderately Armored', 'Lightly Armored', 'Weapon Master', 'Keen Mind', 'Linguist',
-    'Actor', 'Alert', 'Athlete', 'Charger', 'Crossbow Expert', 'Dual Wielder',
-    'Grappler', 'Great Weapon Master', 'Healer', 'Heavy Armor Master', 'Inspiring Leader',
-    'Keen Mind', 'Lightly Armored', 'Linguist', 'Lucky', 'Mage Slayer', 'Mobile',
-    'Moderately Armored', 'Mounted Combatant', 'Observant', 'Polearm Master', 'Resilient',
-    'Ritual Caster', 'Sentinel', 'Sharpshooter', 'Shield Master', 'Skilled', 'Skulker',
-    'Spell Sniper', 'Tavern Brawler', 'Tough', 'War Caster', 'Weapon Master',
-    
-    // Special Actions
-    'Long Rest', 'Short Rest', 'Hit Dice Recovery', 'Death Saving Throw', 'Stabilize', 'First Aid',
-    'Identify Magic Item', 'Attune Magic Item', 'Use Magic Item', 'Drink Potion', 'Apply Oil',
-    'Use Scroll', 'Use Wand', 'Read Magic', 'Detect Magic', 'Identify', 'Dispel Magic',
-    'Break Object', 'Repair Object', 'Craft Item', 'Forge Document', 'Pick Lock', 'Disarm Trap',
-    'Set Trap', 'Track', 'Survive', 'Forage', 'Hunt', 'Gather Resources',
-    'Build Camp', 'Start Fire', 'Cook Meal', 'Clean Equipment', 'Maintain Armor', 'Sharpen Weapon',
-    'Study', 'Research', 'Consult Expert', 'Gather Information', 'Interrogate', 'Persuade',
-    'Intimidate', 'Deceive', 'Bargain', 'Perform', 'Play Instrument', 'Tell Story',
-    'Pray', 'Meditate', 'Commune', 'Divination', 'Scry', 'Contact Other Plane',
-    'Wild Shape', 'Beast Sense', 'Speak with Animals', 'Speak with Plants', 'Speak with Stones',
-    'Elemental Communication', 'Telepathy', 'Detect Thoughts', 'Suggestion', 'Charm Person',
-    'Command', 'Fear', 'Hold Person', 'Sleep', 'Magic Missile', 'Fireball',
-    'Lightning Bolt', 'Cone of Cold', 'Chain Lightning', 'Teleport', 'Plane Shift',
-    'Gate', 'Wish', 'Time Stop', 'True Polymorph', 'Antimagic Field', 'Force Cage',
-    
-    // Movement Actions
-    'Climb', 'Swim', 'Fly', 'Burrow', 'Jump', 'Run', 'Sprint', 'Dash (Bonus)', 'Disengage (Bonus)',
-    'Hide (Bonus)', 'Ready (Bonus)', 'Stand Up', 'Crawl', 'Squeeze', 'Escape Grapple',
-    'Break Grapple', 'Maintain Grapple', 'Move Prone', 'Stand from Prone', 'Help (Bonus)',
-    'Use Object (Bonus)', 'Interact with Object', 'Open Door', 'Close Door', 'Unlock Door',
-    'Lock Door', 'Search Area', 'Investigate', 'Perception Check', 'Investigation Check',
-    'Insight Check', 'Medicine Check', 'Nature Check', 'Religion Check', 'Arcana Check',
-    'History Check', 'Performance Check', 'Persuasion Check', 'Deception Check', 'Intimidation Check',
-    
-    // Combat Maneuvers
-    'Trip Attack', 'Disarming Attack', 'Menacing Attack', 'Pushing Attack', 'Sweeping Attack',
-    'Rally', 'Feinting Attack', 'Lunging Attack', 'Precision Attack', 'Commanding Presence',
-    'Grappling Strike', 'Disarming Strike', 'Tripping Attack', 'Sundering Strike', 'Menacing Strike',
-    'Bait and Switch', 'Distracting Strike', 'Parry', 'Riposte', 'Lunge', 'Sweep',
-    'Tumble', 'Dodge and Weave', 'Block', 'Parry and Riposte', 'Counter Attack', 'Flurry of Blows',
-    'Patient Defense', 'Step of the Wind', 'Stunning Strike', 'Quivering Palm', 'Deflect Missiles',
-    'Slow Fall', 'Catch Projectile', 'Arrow Catching', 'Snatch Arrows', 'Deflect Missiles (Monk)',
-    'Ki Points', 'Martial Arts', 'Unarmored Movement', 'Stillness of Mind', 'Purity of Body',
-    
-    // Special Abilities
-    'Darkvision', 'Superior Darkvision', 'Devil\'s Sight', 'Truesight', 'Blindsight', 'Tremorsense',
-    'Invisibility', 'Greater Invisibility', 'Etherealness', 'Gaseous Form', 'Stone Shape', 'Passwall',
-    'Telekinesis', 'Telepathic Bond', 'Rary\'s Telepathic Bond', 'Sending', 'Message', 'Whisper',
-    'Comprehend Languages', 'Tongues', 'Speak with Dead', 'Speak with Animals', 'Speak with Plants',
-    'Animal Friendship', 'Animal Handling', 'Calming Animals', 'Soothe Animals', 'Command Animals',
-    'Beast Bond', 'Fey Ancestry', 'Fascination', 'Mirthful Runes', 'Natural Explorer',
-    'Favored Enemy', 'Explorer\'s Lore', 'Wanderer', 'Dreadful Strikes', 'Paralyzing Strikes',
-    'Venomous Strikes', 'Symbiotic Entity', 'Wild Companion', 'Primal Strike', 'Guardian Spirit',
-    'Nature\'s Veil', 'Feral Senses', 'Walker in Dreams', 'Eyes of the Forest', 'Eyes of the Mountain',
-    'Eyes of the Sea', 'Eyes of the Storm', 'Eyes of the Desert', 'Eyes of the Underdark'
   ];
 
   const characterClass = character?.class || stats.class || 'Artificer';
@@ -448,6 +378,17 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const toggleProficiency = (skill) =>
     setProficiencies({ ...proficiencies, [skill]: !proficiencies[skill] });
+
+  React.useEffect(() => {
+    setMobileNavOpen(false);
+  }, [activeTab]);
+
+  React.useEffect(() => {
+    if (!mobileNavOpen) return undefined;
+    const handleEscape = event => { if (event.key === 'Escape') setMobileNavOpen(false); };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [mobileNavOpen]);
 
   const openHpModal = (action) => {
     setHpAction(action);
@@ -605,11 +546,19 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
   const renderMainTab = () => {
     const characterClass = character?.class || stats.class || 'Artificer';
-    const strMod = getModifier(parseInt(stats.strength) || 10);
+    const quickActions = ['Attack', 'Dodge', 'Help', ...(classConfig.spellcaster ? ['Cast a Spell'] : []), ...(characterClass === 'Barbarian' ? ['Rage'] : [])];
     const dexMod = derivedStats.initiative;
     
     return (
-      <div className="character-overview min-h-screen p-4">
+      <div className="character-overview modern-dashboard p-4">
+        <div className="modern-dashboard-heading">
+          <div>
+            <div className="modern-section-kicker">ADVENTURER PROFILE</div>
+            <h2>Character Overview</h2>
+            <p>Your abilities, resources, and current adventuring status.</p>
+          </div>
+          <div className="modern-class-chip"><span className="modern-class-chip-dot" />{characterClass} <span>·</span> Level {stats.level}</div>
+        </div>
         {/* Three Column Grid Layout */}
         <div className="sheet-grid grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
           
@@ -832,37 +781,21 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
               {/* Rage Tracking (Barbarian Only) */}
               {characterClass === 'Barbarian' && (
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <div className="text-sm font-semibold text-[#654321] mb-2">Rage</div>
-                    <div className="flex items-center space-x-2">
-                      <div className="flex-1">
-                        <input 
-                          type="number" 
-                          placeholder="Current"
-                          className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                          defaultValue="0"
-                        />
-                      </div>
-                      <span className="text-[#8B4513]">/</span>
-                      <div className="flex-1">
-                        <input 
-                          type="number" 
-                          placeholder="Total"
-                          className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                          defaultValue={Math.floor(stats.level / 2) + 2}
-                        />
-                      </div>
+                <div className="modern-rage-tracker">
+                  <div className="modern-rage-heading">
+                    <div><span className="modern-rage-kicker">BARBARIAN RESOURCE</span><strong>Rage</strong></div>
+                    <span className="modern-rage-damage">+{Number(rageDamage) || 0} damage</span>
+                  </div>
+                  <div className="modern-rage-uses">
+                    <div><strong>{Math.max(0, (Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2) - (Number(ragesUsed) || 0))}</strong><span>remaining</span></div>
+                    <div className="modern-rage-pips">
+                      {Array.from({ length: Math.max(1, Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2) }, (_, index) => <span key={index} className={index < (Number(ragesUsed) || 0) ? 'is-spent' : ''} />)}
                     </div>
                   </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[#654321] mb-2">Rage Damage</div>
-                    <input 
-                      type="number" 
-                      placeholder="+2"
-                      className="w-full px-2 py-1 border border-[#d4c8a8] rounded text-sm text-center"
-                      defaultValue="2"
-                    />
+                  <div className="modern-rage-controls">
+                    <button type="button" onClick={() => setRagesUsed(value => Math.min(Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2, (Number(value) || 0) + 1))} disabled={(Number(ragesUsed) || 0) >= (Number(stats.ragesPerDay) || Math.floor(stats.level / 2) + 2)}>Use Rage</button>
+                    <button type="button" onClick={() => setRagesUsed(0)}>Reset Uses</button>
+                    <label>Rage damage <input type="number" min="0" max="20" value={rageDamage} onChange={event => setRageDamage(Math.max(0, Number(event.target.value) || 0))} /></label>
                   </div>
                 </div>
               )}
@@ -926,9 +859,9 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               <CulinarianQuickActions characterId={characterId} level={stats.level} onNavigate={setActiveTab} />
             ) : (
               <div className="sheet-panel p-5">
-                <h3 className="sheet-title with-gear">Quick Actions</h3>
+                <h3 className="sheet-title with-gear"><Settings2 size={16} aria-hidden="true" />Quick Actions</h3>
                 <div className="space-y-2 mb-4">
-                  {['Attack','Dodge','Help','Cast a Spell'].map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
+                  {quickActions.map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
                   {customQuickActions.map(action=><div key={action} className="side-action-row"><span className="flex-1">{action}</span><button onClick={()=>setCustomQuickActions(prev=>prev.filter(x=>x!==action))} className="remove-link">Remove</button></div>)}
                 </div>
                 <div className="flex gap-2"><input type="text" placeholder="Add custom quick action..." className="sheet-input flex-1 min-w-0" value={quickActionInput} onChange={e=>setQuickActionInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&quickActionInput.trim()&&!customQuickActions.includes(quickActionInput.trim())){setCustomQuickActions(p=>[...p,quickActionInput.trim()]);setQuickActionInput('');}}}/><button className="sheet-add-button" onClick={()=>{const action=quickActionInput.trim();if(action&&!customQuickActions.includes(action))setCustomQuickActions(p=>[...p,action]);setQuickActionInput('');}}>Add</button></div>
@@ -938,7 +871,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
  
             {/* Conditions Block */}
             <div className="sheet-panel p-5">
-              <h3 className="sheet-title with-plus">Conditions</h3>
+              <h3 className="sheet-title with-plus"><Plus size={17} aria-hidden="true" />Conditions</h3>
               
               {/* Add Condition Input */}
               <div className="mb-3">
@@ -1109,9 +1042,19 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   </>
                 );
               } else {
-                return (
-                  <div className="col-span-4 text-sm text-[#8B4513] text-center py-4">
-                    No class features available
+                const customFeatures = Array.isArray(character?.features) ? character.features : [];
+                return customFeatures.length ? customFeatures.slice(0, 4).map((feature, index) => (
+                  <div key={feature.id || feature.name || index} className="modern-feature-card">
+                    <span className="sheet-icon feature-icon"><SheetIcon name="generic" /></span>
+                    <div className="flex-1 min-w-0">
+                      <div className="modern-feature-name">{feature.name || feature.title || 'Character Feature'}</div>
+                      <div className="modern-feature-description">{feature.description || feature.desc || 'Character feature'}</div>
+                    </div>
+                  </div>
+                )) : (
+                  <div className="modern-feature-empty col-span-4">
+                    <span className="modern-feature-empty-icon" aria-hidden="true"><Sparkles size={22} strokeWidth={1.8} /></span>
+                    <div><strong>Make this character your own</strong><p>Add class features, traits, and special abilities to keep them close at hand.</p></div>
                   </div>
                 );
               }
@@ -1129,11 +1072,11 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderNotesTab = () => (
-    <EnhancedNotes characterDataPrefix={characterDataPrefix} />
+    <div className="modern-notes-page"><EnhancedNotes characterDataPrefix={characterDataPrefix} /></div>
   );
 
   const renderBackgroundTab = () => (
-    <div className="tab-page space-y-6">
+    <div className="modern-background-page tab-page space-y-6">
       <CharacterBackgroundEditor characterId={characterId} character={character} />
     </div>
   );
@@ -1142,7 +1085,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     const characterClass = character?.class || stats.class || 'Artificer';
     if (characterClass === 'Culinarian') {
       return (
-        <div className="space-y-5">
+        <div className="modern-combat-page space-y-5">
           <Card>
             <Card.Header>Combat Statistics</Card.Header>
             <Card.Content>
@@ -1157,8 +1100,8 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
       );
     }
     return (
-      <div className="space-y-6">
-        <Card><Card.Header>Combat Stats</Card.Header><Card.Content><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Armor Class</div><div className="parchment-text text-2xl font-bold">{characterClass==='Barbarian'?10+getModifier(Number(stats.dexterity)||10)+getModifier(Number(stats.constitution)||10):Number(stats.armorClass)||10}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Initiative</div><div className="parchment-text text-2xl font-bold">{getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0)}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Speed</div><div className="parchment-text text-2xl font-bold">{Number(stats.speed)||30}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Prof Bonus</div><div className="parchment-text text-2xl font-bold">+{Number(stats.proficiencyBonus)||2}</div></div></div></Card.Content></Card>
+      <div className="modern-combat-page space-y-6">
+        <Card><Card.Header>Combat Stats</Card.Header><Card.Content><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Armor Class</div><div className="parchment-text text-2xl font-bold">{derivedStats.armorClass}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Initiative</div><div className="parchment-text text-2xl font-bold">{getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0)}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Speed</div><div className="parchment-text text-2xl font-bold">{Number(stats.speed)||30}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Prof Bonus</div><div className="parchment-text text-2xl font-bold">+{Number(stats.proficiencyBonus)||2}</div></div></div></Card.Content></Card>
         <Card><Card.Header>Hit Dice</Card.Header><Card.Content><HitDice level={stats.level} hitDiceSize={stats.hitDiceSize||8} hitDiceSpent={stats.hitDiceSpent||0} conMod={getModifier(Number(stats.constitution)||10)} onApplyHealing={amount=>setStats(prev=>({...prev,HP:Math.min(prev.MaxHP,(Number(prev.HP)||0)+Math.max(0,Number(amount)||0))}))} onChange={({hitDiceSize,hitDiceSpent})=>setStats(prev=>({...prev,hitDiceSize:hitDiceSize??prev.hitDiceSize,hitDiceSpent:hitDiceSpent??prev.hitDiceSpent}))}/></Card.Content></Card>
         <Card><Card.Header>Combat Actions</Card.Header><Card.Content><div className="space-y-3"><ActionCard title="Attack" description="Make one melee or ranged attack." type="action"/><ActionCard title="Dodge" description="Until your next turn, attacks against you have disadvantage and you have advantage on Dexterity saving throws." type="action"/></div></Card.Content></Card>
       </div>
@@ -1166,7 +1109,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderActionsTab = () => (
-    <div className="tab-page space-y-6">
+    <div className="modern-actions-page tab-page space-y-6">
       <EnhancedActions character={character} stats={stats} />
       <QuickActions 
         stats={stats}
@@ -1195,7 +1138,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     
     if (characterClass === 'Culinarian') {
       return (
-        <div className="tab-page space-y-6">
+        <div className="modern-spells-page tab-page space-y-6">
           <CulinarianSpellbook characterId={characterId} level={stats.level} intelligence={stats.intelligence} />
           <SpellSlotTracker spellSlots={stats.spellSlots} onUpdateSpellSlots={(newSpellSlots) => setStats(prev => ({ ...prev, spellSlots: newSpellSlots }))} level={stats.level} intelligence={stats.intelligence} proficiencyBonus={stats.proficiencyBonus} progression="full" />
           <Card><Card.Header>Culinarian Spellcasting Statistics</Card.Header><Card.Content>
@@ -1210,7 +1153,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     }
 
     return (
-      <div className="tab-page space-y-6">
+      <div className="modern-spells-page tab-page space-y-6">
         <SpellPreparation 
           level={stats.level}
           onUpdatePreparedSpells={setPreparedSpells}
@@ -1281,7 +1224,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     };
 
     return (
-      <div className="space-y-6">
+      <div className="modern-inventory-page space-y-6">
         <CurrencyManager 
           currency={stats.currency || DEFAULT_STATS.currency}
           onUpdate={handleCurrencyUpdate}
@@ -1321,7 +1264,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderSkillsTab = () => (
-    <div className="space-y-6">
+    <div className="modern-skills-page space-y-6">
       <Card>
         <Card.Header>Skills & Proficiencies</Card.Header>
         <Card.Content>
@@ -1333,18 +1276,15 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               const totalMod = abilityMod + profBonus;
               
               return (
-                <div
+                <button
+                  type="button"
                   key={skill}
-                  className="flex items-center justify-between p-3 parchment-card rounded hover:shadow-lg cursor-pointer transition-all duration-200"
+                  className={`modern-skill-row flex items-center justify-between p-3 parchment-card rounded cursor-pointer transition-all duration-200 ${proficiencies[skill] ? 'is-proficient' : ''}`}
                   onClick={() => toggleProficiency(skill)}
+                  aria-pressed={Boolean(proficiencies[skill])}
                 >
                   <div className="flex items-center space-x-3">
-                    <input
-                      type="checkbox"
-                      checked={proficiencies[skill]}
-                      readOnly
-                      className="w-4 h-4 accent-artificerBronze"
-                    />
+                    <span className={`modern-skill-check ${proficiencies[skill] ? 'is-checked' : ''}`} aria-hidden="true">{proficiencies[skill] ? '✓' : ''}</span>
                     <span className="parchment-text">{skill}</span>
                   </div>
                   <div className="text-right">
@@ -1353,7 +1293,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                       {totalMod >= 0 ? '+' : ''}{totalMod}
                     </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -1366,7 +1306,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     const characterClass = character?.class || stats.class || 'Artificer';
     
     return (
-      <div className="space-y-6">
+      <div className="modern-features-page space-y-6">
         {/* Class-specific Features */}
         {characterClass === 'Barbarian' ? (
           <Card>
@@ -1470,125 +1410,142 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   return (
-    <div className="character-sheet-shell min-h-screen" style={{
-      backgroundImage: 'url(/framed-background.png)',
-      backgroundSize: '100% 100%',
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'center'
-    }}>
-      {/* Ornate border container */}
-      <div className="character-sheet-frame min-h-screen relative">
-
-      {/* Full-width page layout */}
-      <div className="w-full min-h-screen bg-transparent">
-        
-        {/* Compact Header Bar */}
-        <div className="sheet-header w-full px-8 py-5">
-          <div className="flex items-center justify-between w-full gap-6">
-            
-            {/* Left: Back Button */}
-            <button
-              onClick={onBackToDashboard}
-              className="sheet-back-link"
-            >
-              ← Back to Dashboard
-            </button>
-
-            {/* Center: Character Info */}
-            <div className="sheet-identity flex items-center space-x-6 flex-1 justify-center">
-              {/* Character Portrait */}
-              <div className="sheet-portrait w-32 h-32 rounded-full overflow-hidden">
-                <img 
-                  src={character?.portrait || '/default-character-portrait.png'} 
-                  alt={character?.name || 'Character'} 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              
-              {/* Character Name and Details */}
-              <div className="sheet-nameplate">
-                <input 
-                  type="text" 
-                  value={stats.characterName}
-                  onChange={(e) => {
-                    const newStats = { ...stats, characterName: e.target.value };
-                    setStats(newStats);
-                    updateCharacterData({ stats: newStats });
-                  }}
-                  className="sheet-name-input"
-                  placeholder="Character Name"
-                  style={{ fontFamily: 'Cinzel, serif' }}
-                />
-                <div className="sheet-subtitle mt-1">
-                  {character?.class}{character?.subclass ? ` (${character.subclass})` : ''} • Level {stats.level} • {character?.race || 'Race not specified'}
-                </div>
-                <div className="sheet-epithet">
-                  {getLevelTitle(stats.level, character?.class)}
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Rest Buttons */}
-            <div className="sheet-header-actions flex items-center space-x-3">
-              {/* Dark Mode Toggle */}
-              <button
-                onClick={() => setDarkMode(!darkMode)}
-                className="p-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-md hover:scale-110 transition-transform"
-                style={{
-                  border: darkMode ? '2px solid rgba(196, 168, 130, 0.3)' : '2px solid rgba(139, 69, 19, 0.2)',
-                }}
-                title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              >
-                {darkMode ? '☀️' : '🌙'}
-              </button>
-              
-              <div className="level-control flex items-center space-x-2 mr-3">
-                <LevelUpManager
-                  characterId={characterId}
-                  characterClass={character?.class || stats.class || 'Artificer'}
-                  subclass={character?.subclass || ''}
-                  stats={stats}
-                  onApply={(newStats, newLevel) => {
-                    setStats(newStats);
-                    updateCharacterData({ stats: newStats, level: newLevel });
-                  }}
-                />
-              </div>
-              <button className="rest-button short-rest" onClick={() => openRestPreview('short')}>
-                Short Rest
-              </button>
-              <button className="rest-button long-rest" onClick={() => openRestPreview('long')}>
-                Long Rest
-              </button>
-            </div>
-          </div>
+    <div className="modern-sheet character-sheet-shell" data-character-class={(character?.class || stats.class || "adventurer").toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+      <button type="button" className="modern-mobile-nav-toggle" onClick={() => setMobileNavOpen(value => !value)} aria-expanded={mobileNavOpen} aria-controls="character-section-navigation"><Menu size={18}/><span>Sections</span></button>
+      {mobileNavOpen && <button type="button" className="modern-mobile-nav-backdrop" aria-label="Close section navigation" onClick={() => setMobileNavOpen(false)} />}
+      <aside className={`modern-sidebar ${mobileNavOpen ? 'is-mobile-open' : ''}`} id="character-section-navigation">
+        <div className="modern-brand">
+          <div className="modern-brand-mark"><img src="/modern-d20-mark.svg" alt="" /></div>
+          <div><strong>D&amp;D</strong><span>COMPANION</span></div>
         </div>
 
-        {/* Full-width Tab Bar */}
-        <div className="sheet-tabs w-full px-10">
-          <div className="flex space-x-10 overflow-x-auto">
-            {tabs.map((tab) => (
+        <div className="modern-mobile-nav-heading"><span>Character sections</span><button type="button" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation"><X size={18}/></button></div>
+        <nav className="modern-nav" aria-label="Character sections">
+          {tabs.map((tab) => {
+            const tabIcons = {
+              main: Activity, background: ScrollText, combat: Swords, actions: Zap,
+              spells: BookOpen, infusions: WandSparkles, culinarian: Sparkles,
+              skills: Brain, inventory: Shield, features: Flame, notes: MessageCircle
+            };
+            const TabIcon = tabIcons[tab.id] || ScrollText;
+            return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`sheet-tab px-3 py-4 text-sm font-medium transition-all whitespace-nowrap border-b-2 ${
-                  activeTab === tab.id
-                    ? 'text-[#654321] border-[#8B4513]'
-                    : 'text-[#8B4513] border-transparent hover:text-[#654321]'
-                }`}
-                style={{ fontFamily: 'Cinzel, serif', textTransform: 'small-caps' }}
+                onClick={() => { setActiveTab(tab.id); setMobileNavOpen(false); }}
+                className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
+                aria-current={activeTab === tab.id ? 'page' : undefined}
               >
-                {tab.label}
+                <span className="modern-nav-glyph" aria-hidden="true"><TabIcon size={16} strokeWidth={1.8} /></span>
+                <span>{tab.label}</span>
+                {activeTab === tab.id && <span className="modern-nav-active-mark" aria-hidden="true" />}
               </button>
-            ))}
+            );
+          })}
+        </nav>
+
+        <div className="modern-sidebar-footer">
+          <span className="modern-sidebar-label">Current character</span>
+          <button onClick={onBackToDashboard} className="modern-switch-character">
+            <ArrowLeftRight size={15} aria-hidden="true" /> Switch Character
+          </button>
+          <div className="modern-mini-character">
+            <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" />
+            <div><strong>{character?.name || stats.characterName || 'Unnamed Character'}</strong><span>Level {stats.level} {character?.class || stats.class}</span></div>
           </div>
         </div>
-        
-        {/* Three-column content area */}
-      <div className="sheet-content p-6">
+      </aside>
+
+      <main className="modern-main">
+        <header className="modern-top">
+          <div className="modern-hero">
+            <div className="modern-portrait-wrap">
+              <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt={character?.name || 'Character portrait'} />
+            </div>
+            <div className="modern-identity">
+              <input
+                type="text"
+                value={stats.characterName}
+                onChange={(e) => {
+                  const newStats = { ...stats, characterName: e.target.value };
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats });
+                }}
+                className="modern-name-input"
+                placeholder="Character Name"
+                aria-label="Character name"
+              />
+              <div className="modern-character-meta">
+                Level {stats.level} {character?.class || stats.class}
+                {character?.subclass ? ` · ${character.subclass}` : ''}
+                {character?.race ? ` · ${character.race}` : ''}
+              </div>
+              <div className="modern-epithet">{getLevelTitle(stats.level, character?.class || stats.class)}</div>
+            </div>
+            <div className="modern-header-actions">
+              <button
+                onClick={() => setDarkMode(!darkMode)}
+                className="modern-icon-button"
+                title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              >{darkMode ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}</button>
+              <LevelUpManager
+                characterId={characterId}
+                characterClass={character?.class || stats.class || 'Artificer'}
+                subclass={character?.subclass || ''}
+                stats={stats}
+                onApply={(newStats, newLevel) => {
+                  setStats(newStats);
+                  updateCharacterData({ stats: newStats, level: newLevel });
+                }}
+              />
+              <button className="modern-rest-button short-rest" onClick={() => openRestPreview('short')}>Short Rest</button>
+              <button className="modern-rest-button long-rest" onClick={() => openRestPreview('long')}>Long Rest</button>
+            </div>
+          </div>
+
+          <div className="modern-vitals" aria-label="Character combat statistics">
+            <div className="modern-vital hp-vital">
+              <span className="modern-vital-icon"><Heart size={21} aria-hidden="true" /></span>
+              <div><small>HIT POINTS</small><strong>{Number(stats.HP) || 0} / {Number(stats.MaxHP) || 0} HP</strong>{(Number(stats.tempHP) || 0) > 0 && <em>+{stats.tempHP} temporary HP</em>}<div className="modern-hp-track"><span style={{ width: `${Math.max(0, Math.min(100, (Number(stats.HP) || 0) / Math.max(1, Number(stats.MaxHP) || 1) * 100))}%` }} /></div></div>
+            </div>
+            <div className="modern-vital"><span className="modern-vital-icon"><Shield size={21} aria-hidden="true" /></span><div><small>ARMOR CLASS</small><strong>{derivedStats.armorClass} AC</strong><em>Defense</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon"><Zap size={21} aria-hidden="true" /></span><div><small>INITIATIVE</small><strong>{derivedStats.initiative >= 0 ? '+' : ''}{derivedStats.initiative}</strong><em>Initiative bonus</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon"><Footprints size={21} aria-hidden="true" /></span><div><small>SPEED</small><strong>{stats.speed || 30} FT.</strong><em>Movement</em></div></div>
+            <button type="button" className={`modern-vital inspiration-vital ${hasInspiration ? "is-available" : ""}`} onClick={() => setHasInspiration(value => !value)} aria-pressed={hasInspiration} title="Toggle inspiration"><span className="modern-vital-icon"><Sparkles size={21} aria-hidden="true" /></span><div><small>INSPIRATION</small><strong>{hasInspiration ? "Available" : "Not marked"}</strong><em>{hasInspiration ? "Click to mark used" : "Click when awarded"}</em></div></button>
+          </div>
+        </header>
+
+        <div className="modern-content">
+          {activeTab !== 'main' && (
+            <div className="modern-page-heading">
+              <div>
+                <div className="modern-section-kicker">CHARACTER RECORD / {String(activeTab).toUpperCase()}</div>
+                <h1>{({
+                  background: 'Background & Story', combat: 'Combat',
+                  actions: 'Actions & Abilities', spells: 'Spellbook',
+                  infusions: 'Infusions', culinarian: 'Culinary Features',
+                  skills: 'Skills & Proficiencies', inventory: 'Inventory & Equipment',
+                  features: 'Features & Traits', notes: 'Campaign Notes'
+                })[activeTab] || 'Character Details'}</h1>
+                <p>{({
+                  background: 'The history, motivations, and personal details behind your adventurer.',
+                  combat: 'Track defenses, recovery, and the resources you need in a fight.',
+                  actions: 'Your available actions and the tools you use on your turn.',
+                  spells: 'Prepare, review, and manage your magical abilities.',
+                  infusions: 'Manage the magical enhancements you have created.',
+                  culinarian: 'Your recipes, constructs, and culinary class abilities.',
+                  skills: 'Review your skill modifiers and manage your proficiencies.',
+                  inventory: 'Everything your character carries, equips, and spends.',
+                  features: 'Class abilities, traits, proficiencies, and special capabilities.',
+                  notes: 'Keep campaign details and session notes alongside your character.'
+                })[activeTab] || 'Character information and resources.'}</p>
+              </div>
+              <div className="modern-page-level"><span>LEVEL</span><strong>{stats.level}</strong></div>
+            </div>
+          )}
           {renderTabContent()}
         </div>
-      </div>
+      </main>
 
       {/* Rest Preview Modal */}
       {restPreview && (
@@ -1681,7 +1638,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 };

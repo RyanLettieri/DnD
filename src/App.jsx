@@ -153,7 +153,7 @@ export default function App() {
   const [characters, setCharacters] = usePersistentState('characters', {});
   const [activeCharacterId, setActiveCharacterId] = usePersistentState('activeCharacterId', null);
   const [currentView, setCurrentView] = useState('dashboard'); // 'dashboard' or 'character'
-  const [darkMode, setDarkMode] = usePersistentState('darkMode', false);
+  const [darkMode, setDarkMode] = usePersistentState('darkMode', true);
 
   // Apply dark mode class to document
   useEffect(() => {
@@ -379,7 +379,10 @@ export default function App() {
         lastModified: new Date().toISOString(),
         stats,
         proficiencies: characterData.class === existingCharacter.class
-          ? existingCharacter.proficiencies
+          ? {
+              ...(existingCharacter.proficiencies || {}),
+              ...Object.fromEntries((classConfig.skillChoices || []).map(skill => [skill, (characterData.classSkills || []).includes(skill)]))
+            }
           : buildProficiencies(characterData.class, characterData.classSkills || []),
         savingThrows: characterData.class === existingCharacter.class
           ? existingCharacter.savingThrows

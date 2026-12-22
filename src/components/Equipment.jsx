@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Card from './Card';
+import { Minus, Pencil, Plus, X } from 'lucide-react';
 import { EQUIPMENT_TYPES } from '../data/equipment';
 
 const Equipment = ({ equipment, onUpdateEquipment }) => {
@@ -13,17 +14,38 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
     quantity: 1
   });
 
+  // Older character creation data stores equipment as an array while the
+  // editor uses a keyed record. Normalize once so both formats remain usable.
+  const normalizedEquipment = useMemo(() => (Array.isArray(equipment)
+    ? equipment.reduce((items, item, index) => {
+      const itemName = item?.name || `Item ${index + 1}`;
+      items[itemName] = {
+        type: item?.type || EQUIPMENT_TYPES.GEAR,
+        description: item?.description || '',
+        weight: Number(item?.weight) || 0,
+        quantity: Math.max(1, Number(item?.quantity) || 1)
+      };
+      return items;
+    }, {})
+    : (equipment || {})), [equipment]);
+
+  useEffect(() => {
+    if (Array.isArray(equipment)) {
+      onUpdateEquipment(normalizedEquipment);
+    }
+  }, [equipment, normalizedEquipment, onUpdateEquipment]);
+
   // Calculate total weight of all equipment
   const calculateTotalWeight = () => {
-    return Object.values(equipment).reduce((total, item) => {
-      return total + (item.weight * item.quantity);
+    return Object.values(normalizedEquipment).reduce((total, item) => {
+      return total + ((Number(item.weight) || 0) * (Number(item.quantity) || 0));
     }, 0);
   };
 
   const handleAddItem = () => {
     if (newItem.name) {
       onUpdateEquipment({
-        ...equipment,
+        ...normalizedEquipment,
         [newItem.name]: {
           type: newItem.type,
           description: newItem.description,
@@ -42,15 +64,15 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
   };
 
   const handleUpdateQuantity = (itemName, delta) => {
-    const newQuantity = Math.max(0, (equipment[itemName]?.quantity || 0) + delta);
+    const newQuantity = Math.max(0, (normalizedEquipment[itemName]?.quantity || 0) + delta);
     if (newQuantity === 0) {
-      const { [itemName]: _, ...rest } = equipment;
+      const { [itemName]: _, ...rest } = normalizedEquipment;
       onUpdateEquipment(rest);
     } else {
       onUpdateEquipment({
-        ...equipment,
+        ...normalizedEquipment,
         [itemName]: {
-          ...equipment[itemName],
+          ...normalizedEquipment[itemName],
           quantity: newQuantity
         }
       });
@@ -58,7 +80,7 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
   };
 
   const handleStartEdit = (itemName) => {
-    const item = equipment[itemName];
+    const item = normalizedEquipment[itemName];
     setEditingItem({
       originalName: itemName,
       name: itemName,
@@ -72,7 +94,7 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
   const handleSaveEdit = () => {
     if (editingItem && editingItem.name) {
       const { originalName, ...itemData } = editingItem;
-      const { [originalName]: _, ...rest } = equipment;
+      const { [originalName]: _, ...rest } = normalizedEquipment;
 
       onUpdateEquipment({
         ...rest,
@@ -92,12 +114,12 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
   };
 
   const handleDeleteItem = (itemName) => {
-    const { [itemName]: _, ...rest } = equipment;
+    const { [itemName]: _, ...rest } = normalizedEquipment;
     onUpdateEquipment(rest);
   };
 
   const totalWeight = calculateTotalWeight();
-  const equipmentEntries = Object.entries(equipment || {}).filter(([itemName, details]) =>
+  const equipmentEntries = Object.entries(normalizedEquipment).filter(([itemName, details]) =>
     `${itemName} ${details?.description || ''} ${details?.type || ''}`.toLowerCase().includes(equipmentSearch.toLowerCase())
   );
 
@@ -106,7 +128,7 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
       <Card.Header>Equipment</Card.Header>
       <Card.Content>
         {/* Total Weight Display */}
-        <div className="parchment-card border border-artificerBronze/20 p-4 rounded mb-4">
+        <div className="inventory-weight-panel parchment-card border border-artificerBronze/20 p-4 rounded mb-4">
           <div className="flex justify-between items-center">
             <span className="parchment-text font-bold text-lg">Total Weight</span>
             <span className="parchment-text font-bold text-2xl">{totalWeight.toFixed(1)} lbs</span>
@@ -195,36 +217,40 @@ const Equipment = ({ equipment, onUpdateEquipment }) => {
                 <button
                   onClick={() => handleUpdateQuantity(itemName, -1)}
                   className="bg-sealWax/80 hover:bg-sealWax text-white rounded p-2 button-glow"
+                  aria-label={`Decrease ${itemName} quantity`}
                 >
-                  -
+                  <Minus size={15} aria-hidden="true" />
                 </button>
                 <span className="parchment-text font-bold">{details.quantity}</span>
                 <button
                   onClick={() => handleUpdateQuantity(itemName, 1)}
                   className="bg-artificerBronze/80 hover:bg-artificerBronze text-white rounded p-2 button-glow"
+                  aria-label={`Increase ${itemName} quantity`}
                 >
-                  +
+                  <Plus size={15} aria-hidden="true" />
                 </button>
                 <button
                   onClick={() => handleStartEdit(itemName)}
                   className="bg-blue-500/80 hover:bg-blue-500 text-white rounded p-2 button-glow"
                   title="Edit item"
+                  aria-label={`Edit ${itemName}`}
                 >
-                  ✎
+                  <Pencil size={15} aria-hidden="true" />
                 </button>
                 <button
                   onClick={() => handleDeleteItem(itemName)}
                   className="bg-red-500/80 hover:bg-red-500 text-white rounded p-2 button-glow"
                   title="Delete item"
+                  aria-label={`Delete ${itemName}`}
                 >
-                  ✕
+                  <X size={15} aria-hidden="true" />
                 </button>
               </div>
             </div>
           ))}
           {equipmentEntries.length === 0 && (
             <div className="empty-state">
-              {Object.keys(equipment || {}).length === 0
+              {Object.keys(normalizedEquipment).length === 0
                 ? 'No equipment yet. Add weapons, armor, tools, or adventuring gear above.'
                 : 'No equipment matches your search.'}
             </div>

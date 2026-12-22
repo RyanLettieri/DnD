@@ -43,9 +43,14 @@ export const getDerivedStats = (stats = {}, character = {}) => {
     [ability]: getAbilityModifier(abilities[ability])
   }), {});
 
-  const armorClass = characterClass === 'Barbarian'
-    ? 10 + modifiers.dexterity + modifiers.constitution
-    : Number(stats.armorClass) || (race === 'Tortle' ? 17 : 10 + modifiers.dexterity);
+  // Stored AC includes natural armor, equipment, and player-entered values.
+  // Use it when available instead of replacing it with Barbarian's fallback.
+  const storedArmorClass = Number(stats.armorClass);
+  const armorClass = storedArmorClass > 0
+    ? storedArmorClass
+    : characterClass === 'Barbarian'
+      ? 10 + modifiers.dexterity + modifiers.constitution
+      : (race === 'Tortle' ? 17 : 10 + modifiers.dexterity);
 
   const spellcastingAbility = DND_CLASSES[characterClass]?.spellcastingAbility || getSpellcastingAbility(characterClass);
   const spellcastingModifier = modifiers[spellcastingAbility];

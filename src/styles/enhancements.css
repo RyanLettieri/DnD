@@ -567,29 +567,10 @@ body {
   background: linear-gradient(270deg, rgba(144,92,43,.25), transparent);
 }
 
-.with-gear::after {
-  content: "⚙";
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
+.with-gear > svg,
+.with-plus > svg {
   flex: none;
-  border-radius: 50%;
-  background: #f3dfbc;
   color: var(--sheet-copper);
-}
-
-.with-plus::after {
-  content: "+";
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  background: #f3dfbc;
-  color: var(--sheet-copper);
-  font-size: 22px;
 }
 
 .ability-score-list,

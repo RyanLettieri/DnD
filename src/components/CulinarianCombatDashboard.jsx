@@ -95,7 +95,6 @@ export function CulinarianCombatDashboard({characterId,level=6,proficiencyBonus=
  const [slot,setSlot]=useState('1');
  const golems=brigade.golems||[];
  const commands=brigade.commands||[];
- const intMod=Math.floor((Number(intelligence)-10)/2);
  const commandLimit=level>=10?2:1;
  const markCommand=(g)=>{
   if(turnUse.bonusAction||commands.includes(g.id)||commands.length>=commandLimit||g.withinRange===false)return;
