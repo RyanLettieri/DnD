@@ -1658,7 +1658,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 };
