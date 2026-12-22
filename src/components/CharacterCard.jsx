@@ -9,10 +9,8 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
     <div 
       className="modern-character-card parchment-card p-5 rounded-xl cursor-pointer transition-all duration-200"
       onClick={() => onSelect(character.id)}
-      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(character.id); } }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open ${character.name}, level ${character.level} ${character.class}`}
+      role="group"
+      aria-label={`${character.name}, level ${character.level} ${character.class}`}
     >
       {/* Character Portrait */}
       <div className="modern-card-portrait flex justify-center mb-4">
@@ -71,6 +69,13 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
 
       {/* Action Buttons */}
       <div className="mt-4 flex gap-2 justify-center">
+        <button
+          onClick={(e) => { e.stopPropagation(); onSelect(character.id); }}
+          className="action-button primary text-sm px-3 py-1"
+          aria-label={`Open ${character.name}`}
+        >
+          Open
+        </button>
         <button
           onClick={(e) => {
             e.stopPropagation();
