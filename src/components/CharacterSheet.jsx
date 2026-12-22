@@ -1497,16 +1497,26 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         </div>
 
         <nav className="modern-nav" aria-label="Character sections">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
-            >
-              <span className="modern-nav-glyph" aria-hidden="true">{tab.label.slice(0, 1)}</span>
-              <span>{tab.label}</span>
-            </button>
-          ))}
+          {tabs.map((tab) => {
+            const tabIcons = {
+              main: Activity, background: ScrollText, combat: Swords, actions: Zap,
+              spells: BookOpen, infusions: WandSparkles, culinarian: Sparkles,
+              skills: Brain, inventory: Shield, features: Flame, notes: MessageCircle
+            };
+            const TabIcon = tabIcons[tab.id] || ScrollText;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`modern-nav-item ${activeTab === tab.id ? 'is-active' : ''}`}
+                aria-current={activeTab === tab.id ? 'page' : undefined}
+              >
+                <span className="modern-nav-glyph" aria-hidden="true"><TabIcon size={16} strokeWidth={1.8} /></span>
+                <span>{tab.label}</span>
+                {activeTab === tab.id && <span className="modern-nav-active-mark" aria-hidden="true" />}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="modern-sidebar-footer">
@@ -1581,6 +1591,33 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
         </header>
 
         <div className="modern-content">
+          {activeTab !== 'main' && (
+            <div className="modern-page-heading">
+              <div>
+                <div className="modern-section-kicker">CHARACTER RECORD / {String(activeTab).toUpperCase()}</div>
+                <h1>{({
+                  background: 'Background & Story', combat: 'Combat',
+                  actions: 'Actions & Abilities', spells: 'Spellbook',
+                  infusions: 'Infusions', culinarian: 'Culinary Features',
+                  skills: 'Skills & Proficiencies', inventory: 'Inventory & Equipment',
+                  features: 'Features & Traits', notes: 'Campaign Notes'
+                })[activeTab] || 'Character Details'}</h1>
+                <p>{({
+                  background: 'The history, motivations, and personal details behind your adventurer.',
+                  combat: 'Track defenses, recovery, and the resources you need in a fight.',
+                  actions: 'Your available actions and the tools you use on your turn.',
+                  spells: 'Prepare, review, and manage your magical abilities.',
+                  infusions: 'Manage the magical enhancements you have created.',
+                  culinarian: 'Your recipes, constructs, and culinary class abilities.',
+                  skills: 'Review your skill modifiers and manage your proficiencies.',
+                  inventory: 'Everything your character carries, equips, and spends.',
+                  features: 'Class abilities, traits, proficiencies, and special capabilities.',
+                  notes: 'Keep campaign details and session notes alongside your character.'
+                })[activeTab] || 'Character information and resources.'}</p>
+              </div>
+              <div className="modern-page-level"><span>LEVEL</span><strong>{stats.level}</strong></div>
+            </div>
+          )}
           {renderTabContent()}
         </div>
       </main>
