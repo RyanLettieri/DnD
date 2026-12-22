@@ -66,7 +66,7 @@ export default function LevelUpManager({characterId,characterClass='Artificer',s
   setOpen(false);
  };
  return <>
-  <div className="flex items-center gap-2"><span className="text-sm font-semibold text-[#654321]">Level {currentLevel}</span><button className="action-button" disabled={currentLevel>=20} onClick={openModal}>Level Up</button></div>
+  <div className="modern-level-actions"><span className="modern-level-indicator"><small>LEVEL</small><strong>{currentLevel}</strong></span><button className="action-button modern-level-up" disabled={currentLevel>=20} onClick={openModal}>Level Up</button></div>
   {open&&<div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-label="Level up character"><div className="bg-[#f4eee1] text-[#392719] rounded-xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5">
    <div className="flex items-start justify-between gap-3"><div><h2 className="text-xl font-bold">Level {currentLevel} → {nextLevel}</h2><p className="text-sm opacity-70">{characterClass}{subclass?' · '+subclass:''}</p></div><button className="text-xl px-2" onClick={()=>setOpen(false)} aria-label="Close">×</button></div>
    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 my-4">{[['Hit Die','d'+hitDie],['Proficiency Bonus','+'+getProficiencyBonus(nextLevel)],['Hit Points','+'+Math.max(1,(Number(hpGain)||1)+conMod)]].map(([a,b])=><div className="parchment-card p-3 rounded" key={a}><div className="text-xs opacity-70">{a}</div><b>{b}</b></div>)}</div>

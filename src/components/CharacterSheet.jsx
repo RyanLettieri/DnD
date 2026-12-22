@@ -55,6 +55,7 @@ import EnhancedActions from './EnhancedActions';
 import EnhancedNotes from './EnhancedNotes';
 import DeathSavingThrows from './DeathSavingThrows';
 import ClassEmblem from './ClassEmblem';
+import SectionEmblem from './SectionEmblem';
 import { SPELL_DETAILS } from '../data/spells';
 import { DEFAULT_EQUIPMENT } from '../data/equipment';
 import { DND_CLASSES } from '../data/characterOptions';
@@ -1537,7 +1538,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   notes: 'Keep campaign details and session notes alongside your character.'
                 })[activeTab] || 'Character information and resources.'}</p>
               </div>
-              <div className="modern-page-heading-art" aria-hidden="true"><ClassEmblem characterClass={character?.class || stats.class} /></div>
+              <div className="modern-page-heading-art" aria-hidden="true"><SectionEmblem section={activeTab} /></div>
               <div className="modern-page-level"><span>LEVEL</span><strong>{stats.level}</strong></div>
             </div>
           )}
