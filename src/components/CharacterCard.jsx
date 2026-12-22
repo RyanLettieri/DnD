@@ -3,13 +3,17 @@ import { UserRound } from 'lucide-react';
 
 const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   const formatDate = (timestamp) => {
-    return new Date(timestamp).toLocaleDateString();
+    return timestamp ? new Date(timestamp).toLocaleDateString() : 'Not played yet';
   };
 
   return (
     <div 
       className="modern-character-card parchment-card p-5 rounded-xl cursor-pointer transition-all duration-200"
       onClick={() => onSelect(character.id)}
+      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(character.id); } }}
+      role="button"
+      tabIndex={0}
+      aria-label={`Open ${character.name}, level ${character.level} ${character.class}`}
     >
       {/* Character Portrait */}
       <div className="modern-card-portrait flex justify-center mb-4">
@@ -56,6 +60,8 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
           <div className="parchment-text font-bold">{character.stats?.speed || 30}</div>
         </div>
       </div>
+
+      <div className="modern-card-health" aria-label={`Hit points ${character.stats?.HP || 0} of ${character.stats?.MaxHP || 0}`}><span style={{ width: `${Math.max(0, Math.min(100, (Number(character.stats?.HP) || 0) / Math.max(1, Number(character.stats?.MaxHP) || 1) * 100))}%` }} /></div>
 
       {/* Last Modified */}
       <div className="modern-card-updated mt-4 text-center">
