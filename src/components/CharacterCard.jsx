@@ -8,11 +8,11 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
 
   return (
     <div 
-      className="parchment-card p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-105"
+      className="modern-character-card parchment-card p-5 rounded-xl cursor-pointer transition-all duration-200"
       onClick={() => onSelect(character.id)}
     >
       {/* Character Portrait */}
-      <div className="flex justify-center mb-4">
+      <div className="modern-card-portrait flex justify-center mb-4">
         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-artificerBronze/50 bg-gray-700/50 flex items-center justify-center">
           {character.portrait ? (
             <img 
@@ -27,7 +27,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       </div>
 
       {/* Character Info */}
-      <div className="text-center space-y-2">
+      <div className="modern-card-identity text-center space-y-2">
         <h3 className="parchment-text text-xl font-bold">{character.name}</h3>
         <div className="parchment-text-light text-sm space-y-1">
           <div>Level {character.level} {character.class}</div>
@@ -42,7 +42,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       )}
 
       {/* Stats Preview */}
-      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+      <div className="modern-card-stats mt-4 grid grid-cols-3 gap-2 text-center">
         <div className="parchment-card p-2 rounded">
           <div className="parchment-text-light text-xs">HP</div>
           <div className="parchment-text font-bold">{character.stats?.HP || 0}/{character.stats?.MaxHP || 0}</div>
@@ -58,7 +58,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       </div>
 
       {/* Last Modified */}
-      <div className="mt-4 text-center">
+      <div className="modern-card-updated mt-4 text-center">
         <div className="parchment-text-light text-xs">
           Last played: {formatDate(character.lastModified)}
         </div>
