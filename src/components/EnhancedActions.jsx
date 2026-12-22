@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Card from './Card';
 import { Swords, Sparkles, Shield, Zap, RotateCw } from 'lucide-react';
+import { DND_CLASSES } from '../data/characterOptions';
 
 const ACTIONS = {
   "Standard Actions": {
@@ -70,7 +71,8 @@ const ACTIONS = {
       description: "Use your bonus action to command one construct in your brigade, following its command options.",
       type: "bonus_action",
       icon: "⚙️",
-      classSpecific: "Culinarian"
+      classSpecific: "Culinarian",
+      minimumLevel: 6
     },
     "Rage": {
       description: "On your turn, you can enter a rage as a bonus action. While raging, you gain resistance to bludgeoning, piercing, and slashing damage, and you have advantage on Strength checks and Strength saving throws.",
@@ -176,6 +178,8 @@ const EnhancedActions = ({ character, stats }) => {
           <div className="space-y-3">
             {Object.entries(ACTIONS[selectedCategory])
               .filter(([actionName, action]) => {
+                if (action.minimumLevel && Number(stats?.level || 1) < action.minimumLevel) return false;
+                if (actionName.startsWith("Cast a Spell") && !DND_CLASSES[characterClass]?.spellcaster) return false;
                 // If action has classSpecific, only show if it matches the current class
                 if (action.classSpecific) {
                   return action.classSpecific.includes(characterClass);
