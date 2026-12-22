@@ -1149,7 +1149,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     const characterClass = character?.class || stats.class || 'Artificer';
     if (characterClass === 'Culinarian') {
       return (
-        <div className="space-y-5">
+        <div className="modern-combat-page space-y-5">
           <Card>
             <Card.Header>Combat Statistics</Card.Header>
             <Card.Content>
@@ -1164,7 +1164,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
       );
     }
     return (
-      <div className="space-y-6">
+      <div className="modern-combat-page space-y-6">
         <Card><Card.Header>Combat Stats</Card.Header><Card.Content><div className="grid grid-cols-2 md:grid-cols-4 gap-4"><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Armor Class</div><div className="parchment-text text-2xl font-bold">{characterClass==='Barbarian'?10+getModifier(Number(stats.dexterity)||10)+getModifier(Number(stats.constitution)||10):Number(stats.armorClass)||10}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Initiative</div><div className="parchment-text text-2xl font-bold">{getModifier(Number(stats.dexterity)||10)+(Number(stats.initiative)||0)}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Speed</div><div className="parchment-text text-2xl font-bold">{Number(stats.speed)||30}</div></div><div className="parchment-card p-4 rounded-lg text-center"><div className="parchment-text-light text-sm font-semibold">Prof Bonus</div><div className="parchment-text text-2xl font-bold">+{Number(stats.proficiencyBonus)||2}</div></div></div></Card.Content></Card>
         <Card><Card.Header>Hit Dice</Card.Header><Card.Content><HitDice level={stats.level} hitDiceSize={stats.hitDiceSize||8} hitDiceSpent={stats.hitDiceSpent||0} conMod={getModifier(Number(stats.constitution)||10)} onApplyHealing={amount=>setStats(prev=>({...prev,HP:Math.min(prev.MaxHP,(Number(prev.HP)||0)+Math.max(0,Number(amount)||0))}))} onChange={({hitDiceSize,hitDiceSpent})=>setStats(prev=>({...prev,hitDiceSize:hitDiceSize??prev.hitDiceSize,hitDiceSpent:hitDiceSpent??prev.hitDiceSpent}))}/></Card.Content></Card>
         <Card><Card.Header>Combat Actions</Card.Header><Card.Content><div className="space-y-3"><ActionCard title="Attack" description="Make one melee or ranged attack." type="action"/><ActionCard title="Dodge" description="Until your next turn, attacks against you have disadvantage and you have advantage on Dexterity saving throws." type="action"/></div></Card.Content></Card>
