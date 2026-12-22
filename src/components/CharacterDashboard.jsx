@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Theater } from 'lucide-react';
+import { Theater, Search, Plus, Users, Sun, Moon } from 'lucide-react';
 import CharacterCard from './CharacterCard';
 import CreateCharacterModal from './CreateCharacterModal';
 import Card from './Card';
@@ -7,6 +7,14 @@ import Card from './Card';
 const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, onEditCharacter, onDeleteCharacter, darkMode, setDarkMode }) => {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingCharacter, setEditingCharacter] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [classFilter, setClassFilter] = useState('all');
+  const availableClasses = [...new Set(characters.map(character => character.class).filter(Boolean))].sort();
+  const filteredCharacters = characters.filter(character => {
+    const query = searchQuery.trim().toLowerCase();
+    const matchesQuery = !query || [character.name, character.class, character.subclass, character.race].some(value => String(value || '').toLowerCase().includes(query));
+    return matchesQuery && (classFilter === 'all' || character.class === classFilter);
+  });
 
   const handleCreateCharacter = (characterData) => {
     onCreateCharacter(characterData);
@@ -35,43 +43,44 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
         {/* Dark Mode Toggle */}
         <button
           onClick={() => setDarkMode(!darkMode)}
-          className="absolute top-0 right-0 p-3 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm shadow-lg hover:scale-110 transition-transform"
+          className="modern-theme-toggle absolute top-0 right-0 p-3 rounded-full backdrop-blur-sm shadow-lg hover:scale-110 transition-transform"
+          aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           style={{
             border: darkMode ? '2px solid rgba(196, 168, 130, 0.3)' : '2px solid rgba(139, 69, 19, 0.2)',
           }}
         >
-          {darkMode ? '☀️' : '🌙'}
+          {darkMode ? <Sun size={17} /> : <Moon size={17} />}
         </button>
         
         <h1 className="modern-select-title text-4xl font-bold mb-2" style={{
-          fontFamily: 'Cinzel, serif',
-          color: darkMode ? '#e8e0d0' : '#3C2415',
-          textShadow: darkMode ? '2px 2px 4px rgba(0, 0, 0, 0.5)' : '2px 2px 4px rgba(0, 0, 0, 0.3)',
-          letterSpacing: '0.1em',
+          fontFamily: 'Georgia, serif',
         }}>
-          CHARACTER DASHBOARD
+          YOUR ADVENTURERS
         </h1>
         <p className="modern-select-subtitle" style={{
-          color: darkMode ? '#c4a882' : '#6b3212',
+          
         }}>
           Select a character to continue, or create a new adventurer
         </p>
       </div>
 
-      {/* Create New Character Button */}
-      <div className="modern-create-row text-center mb-8">
-        <button
-          onClick={() => setShowCreateModal(true)}
-          className="modern-create-button px-6 py-3 rounded-lg font-semibold text-lg transition-all"
-        >
-          + Create New Character
-        </button>
+      <div className="modern-library-toolbar">
+        <div className="modern-library-count"><Users size={17}/><strong>{characters.length}</strong><span>{characters.length === 1 ? 'character' : 'characters'} in your collection</span></div>
+        <div className="modern-library-controls">
+          <label className="modern-character-search"><Search size={16}/><input value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search characters..." aria-label="Search characters" /></label>
+          <select className="modern-class-filter" value={classFilter} onChange={event => setClassFilter(event.target.value)} aria-label="Filter by class">
+            <option value="all">All classes</option>
+            {availableClasses.map(className => <option key={className} value={className}>{className}</option>)}
+          </select>
+          <button onClick={() => setShowCreateModal(true)} className="modern-create-button"><Plus size={16}/> Create Character</button>
+        </div>
       </div>
 
       {/* Character Grid */}
-      {characters.length > 0 ? (
+      {characters.length > 0 ? filteredCharacters.length > 0 ? (
         <div className="modern-character-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
-          {characters.map(character => (
+          {filteredCharacters.map(character => (
             <CharacterCard
               key={character.id}
               character={character}
@@ -81,6 +90,8 @@ const CharacterDashboard = ({ characters, onSelectCharacter, onCreateCharacter, 
             />
           ))}
         </div>
+      ) : (
+        <div className="modern-no-results"><Search size={25}/><strong>No matching characters</strong><span>Try a different name or class filter.</span><button onClick={() => { setSearchQuery(''); setClassFilter('all'); }}>Clear filters</button></div>
       ) : (
         /* Empty State */
         <Card className="max-w-2xl mx-auto">
