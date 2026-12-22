@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MapPin } from 'lucide-react';
 import Card from './Card';
 import usePersistentState from '../hooks/usePersistentState';
 
@@ -195,19 +196,7 @@ const EnhancedNotes = ({ characterDataPrefix }) => {
     }
   };
 
-  const getLocationTypeIcon = (type) => {
-    switch (type) {
-      case 'city': return '🏙️';
-      case 'dungeon': return '🏰';
-      case 'wilderness': return '🌲';
-      case 'shop': return '🏪';
-      case 'tavern': return '🍺';
-      case 'temple': return '⛪';
-      case 'castle': return '🏰';
-      case 'cave': return '🕳️';
-      default: return '📍';
-    }
-  };
+  const getLocationTypeIcon = () => MapPin;
 
   return (
     <div className="space-y-6">
@@ -752,7 +741,7 @@ const EnhancedNotes = ({ characterDataPrefix }) => {
                         <>
                           <div className="flex items-start justify-between mb-2">
                             <div className="flex items-center space-x-2">
-                              <span className="text-xl">{getLocationTypeIcon(location.type)}</span>
+                              <span className="text-xl" aria-hidden="true">{React.createElement(getLocationTypeIcon(location.type), { size: 19, strokeWidth: 1.9 })}</span>
                               <div>
                                 <h3 className="parchment-text font-semibold">{location.name}</h3>
                                 <div className="parchment-text-light text-sm capitalize">{location.type}</div>

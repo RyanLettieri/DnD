@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Coins } from 'lucide-react';
 import Card from './Card';
 
 const CurrencyManager = ({ currency, onUpdate }) => {
@@ -27,49 +28,39 @@ const CurrencyManager = ({ currency, onUpdate }) => {
     }
   };
 
-  const getCoinIcon = (type) => {
-    const icons = {
-      copper: '🟫',
-      silver: '⚪',
-      gold: '🟡',
-      platinum: '⚫'
-    };
-    return icons[type] || '';
-  };
-
   const renderCurrencyType = (type) => (
-    <div key={type} className="bg-amber-100/90 border-2 border-amber-800 rounded-lg p-4 shadow-md">
+    <div key={type} className={`currency-card currency-${type} p-4 rounded-lg`}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-3">
-          <span className="text-2xl">{getCoinIcon(type)}</span>
-          <span className="text-amber-900 font-bold capitalize text-lg">{type}</span>
+          <span className="currency-icon" aria-hidden="true"><Coins size={19} strokeWidth={1.9} /></span>
+          <span className="currency-name font-bold capitalize text-lg">{type}</span>
         </div>
-        <span className="text-3xl font-bold text-amber-900">{currency[type] || 0}</span>
+        <span className="currency-total text-3xl font-bold">{currency[type] || 0}</span>
       </div>
 
       {/* Quick adjust buttons */}
       <div className="grid grid-cols-2 gap-2 mb-4">
         <button
           onClick={() => handleChange(type, 1)}
-          className="bg-green-600 hover:bg-green-700 text-white rounded p-2 font-semibold shadow-sm"
+          className="currency-adjust is-positive rounded p-2 font-semibold shadow-sm"
         >
           +1
         </button>
         <button
           onClick={() => handleChange(type, -1)}
-          className="bg-red-600 hover:bg-red-700 text-white rounded p-2 font-semibold shadow-sm"
+          className="currency-adjust is-negative rounded p-2 font-semibold shadow-sm"
         >
           -1
         </button>
         <button
           onClick={() => handleChange(type, 5)}
-          className="bg-green-600 hover:bg-green-700 text-white rounded p-2 font-semibold shadow-sm"
+          className="currency-adjust is-positive rounded p-2 font-semibold shadow-sm"
         >
           +5
         </button>
         <button
           onClick={() => handleChange(type, -5)}
-          className="bg-red-600 hover:bg-red-700 text-white rounded p-2 font-semibold shadow-sm"
+          className="currency-adjust is-negative rounded p-2 font-semibold shadow-sm"
         >
           -5
         </button>
@@ -84,21 +75,21 @@ const CurrencyManager = ({ currency, onUpdate }) => {
             ...prev, 
             [type]: e.target.value 
           }))}
-          className="w-full bg-white border-2 border-amber-700 rounded p-2 text-amber-900 font-semibold focus:outline-none focus:border-amber-600"
+          className="sheet-input w-full font-semibold"
           placeholder="Enter amount..."
           min="0"
         />
         <div className="flex space-x-2">
           <button
             onClick={() => handleCustomDecrease(type)}
-            className="flex-1 bg-red-600 hover:bg-red-700 text-white rounded p-2 font-semibold shadow-sm disabled:opacity-50"
+            className="currency-adjust is-negative flex-1 rounded p-2 font-semibold shadow-sm disabled:opacity-50"
             disabled={!customAmounts[type]}
           >
             Remove
           </button>
           <button
             onClick={() => handleCustomChange(type)}
-            className="flex-1 bg-green-600 hover:bg-green-700 text-white rounded p-2 font-semibold shadow-sm disabled:opacity-50"
+            className="currency-adjust is-positive flex-1 rounded p-2 font-semibold shadow-sm disabled:opacity-50"
             disabled={!customAmounts[type]}
           >
             Add

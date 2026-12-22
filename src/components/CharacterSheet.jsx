@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Activity,
+  ArrowLeftRight,
   Brain,
   BookOpen,
   Cross,
@@ -9,11 +10,16 @@ import {
   Flame,
   Footprints,
   Gauge,
+  Heart,
   MessageCircle,
   MoveDiagonal,
+  Moon,
+  Plus,
+  Settings2,
   Shield,
   ShieldPlus,
   Sparkles,
+  Sun,
   Swords,
   WandSparkles,
   Wrench,
@@ -27,7 +33,6 @@ import HitDice from './HitDice';
 import Card from './Card';
 import ActionCard from './ActionCard';
 import SpellCard from './SpellCard';
-import ElditchCannonCard from './ElditchCannonCard';
 import CurrencyManager from './CurrencyManager';
 import SavingThrows from './SavingThrows';
 import ConditionsTracker from './ConditionsTracker';
@@ -342,10 +347,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   // States for customizable quick actions and attacks
   const [customQuickActions, setCustomQuickActions] = usePersistentState(`${characterDataPrefix}_customQuickActions`, []);
   
-  // States for quick actions autocomplete
   const [quickActionInput, setQuickActionInput] = useState('');
-  const [quickActionSuggestions, setQuickActionSuggestions] = useState([]);
-  const [showQuickActionSuggestions, setShowQuickActionSuggestions] = useState(false);
   
   // Common D&D 5e conditions for autocomplete
   const COMMON_CONDITIONS = [
@@ -353,85 +355,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     'Invisible', 'Paralyzed', 'Petrified', 'Poisoned', 'Prone', 'Restrained',
     'Stunned', 'Unconscious', 'Exhaustion', 'Concentrating', 'Dominated',
     'Confused', 'Nauseated', 'Diseased', 'Cursed', 'Invisible'
-  ];
-
-  // All available actions for quick actions autocomplete
-  const ALL_AVAILABLE_ACTIONS = [
-    // Standard Actions
-    'Attack', 'Cast a Spell', 'Dash', 'Disengage', 'Dodge', 'Help', 'Hide', 'Ready', 'Search', 'Use an Object',
-    'Grapple', 'Shove', 'Improvise Weapon', 'Unarmed Strike', 'Two-Weapon Attack', 'Opportunity Attack',
-    
-    // Bonus Actions
-    'Second Wind', 'Action Surge', 'Rage', 'Unarmored Defense', 'Reckless Attack', 'Danger Sense', 'Feral Instinct',
-    'Fast Movement', 'Brutal Critical', 'Relentless Rage', 'Persistent Rage', 'Indomitable Might', 'Primal Champion',
-    'Infuse Item', 'Flash of Genius', 'Shield', 'Artificer Infusion', 'Magical Tinkering', 'Spell-Storing Item',
-    'Eldritch Cannon', 'Firebolt Cantrip', 'Shell Defense', 'Turtle Defense', 'Natural Armor',
-    'Second Wind (Fighter)', 'Battle Master Maneuver', 'Superiority Dice', 'Action Surge (Fighter)',
-    'Fighting Style', 'Second Wind (Warlock)', 'Eldritch Blast', 'Hexblade\'s Curse', 'Armor of Shadows',
-    'Bardic Inspiration', 'Song of Rest', 'Font of Inspiration', 'Expertise', 'Jack of All Trades',
-    'Subclass Feature', 'Metamagic', 'Sorcery Points', 'Font of Magic', 'Arcane Recovery',
-    'Divine Smite', 'Lay on Hands', 'Divine Sense', 'Fighting Style (Paladin)', 'Aura of Protection',
-    'Aura of Courage', 'Improved Divine Smite', 'Cleansing Touch', 'Channel Divinity', 'Sacred Oath',
-    
-    // Reactions
-    'Opportunity Attack', 'Shield Spell', 'Counterspell', 'Feather Fall', 'Absorb Elements', 'Protection',
-    'Riposte', 'Parry', 'Uncanny Dodge', 'Evasion', 'Defensive Duelist', 'Shield Master',
-    'Sentinel', 'War Caster', 'Mage Slayer', 'Grappler', 'Tavern Brawler', 'Mobile',
-    'Charger', 'Tavern Brawler', 'Tough', 'Resilient', 'Athlete', 'Heavily Armored',
-    'Moderately Armored', 'Lightly Armored', 'Weapon Master', 'Keen Mind', 'Linguist',
-    'Actor', 'Alert', 'Athlete', 'Charger', 'Crossbow Expert', 'Dual Wielder',
-    'Grappler', 'Great Weapon Master', 'Healer', 'Heavy Armor Master', 'Inspiring Leader',
-    'Keen Mind', 'Lightly Armored', 'Linguist', 'Lucky', 'Mage Slayer', 'Mobile',
-    'Moderately Armored', 'Mounted Combatant', 'Observant', 'Polearm Master', 'Resilient',
-    'Ritual Caster', 'Sentinel', 'Sharpshooter', 'Shield Master', 'Skilled', 'Skulker',
-    'Spell Sniper', 'Tavern Brawler', 'Tough', 'War Caster', 'Weapon Master',
-    
-    // Special Actions
-    'Long Rest', 'Short Rest', 'Hit Dice Recovery', 'Death Saving Throw', 'Stabilize', 'First Aid',
-    'Identify Magic Item', 'Attune Magic Item', 'Use Magic Item', 'Drink Potion', 'Apply Oil',
-    'Use Scroll', 'Use Wand', 'Read Magic', 'Detect Magic', 'Identify', 'Dispel Magic',
-    'Break Object', 'Repair Object', 'Craft Item', 'Forge Document', 'Pick Lock', 'Disarm Trap',
-    'Set Trap', 'Track', 'Survive', 'Forage', 'Hunt', 'Gather Resources',
-    'Build Camp', 'Start Fire', 'Cook Meal', 'Clean Equipment', 'Maintain Armor', 'Sharpen Weapon',
-    'Study', 'Research', 'Consult Expert', 'Gather Information', 'Interrogate', 'Persuade',
-    'Intimidate', 'Deceive', 'Bargain', 'Perform', 'Play Instrument', 'Tell Story',
-    'Pray', 'Meditate', 'Commune', 'Divination', 'Scry', 'Contact Other Plane',
-    'Wild Shape', 'Beast Sense', 'Speak with Animals', 'Speak with Plants', 'Speak with Stones',
-    'Elemental Communication', 'Telepathy', 'Detect Thoughts', 'Suggestion', 'Charm Person',
-    'Command', 'Fear', 'Hold Person', 'Sleep', 'Magic Missile', 'Fireball',
-    'Lightning Bolt', 'Cone of Cold', 'Chain Lightning', 'Teleport', 'Plane Shift',
-    'Gate', 'Wish', 'Time Stop', 'True Polymorph', 'Antimagic Field', 'Force Cage',
-    
-    // Movement Actions
-    'Climb', 'Swim', 'Fly', 'Burrow', 'Jump', 'Run', 'Sprint', 'Dash (Bonus)', 'Disengage (Bonus)',
-    'Hide (Bonus)', 'Ready (Bonus)', 'Stand Up', 'Crawl', 'Squeeze', 'Escape Grapple',
-    'Break Grapple', 'Maintain Grapple', 'Move Prone', 'Stand from Prone', 'Help (Bonus)',
-    'Use Object (Bonus)', 'Interact with Object', 'Open Door', 'Close Door', 'Unlock Door',
-    'Lock Door', 'Search Area', 'Investigate', 'Perception Check', 'Investigation Check',
-    'Insight Check', 'Medicine Check', 'Nature Check', 'Religion Check', 'Arcana Check',
-    'History Check', 'Performance Check', 'Persuasion Check', 'Deception Check', 'Intimidation Check',
-    
-    // Combat Maneuvers
-    'Trip Attack', 'Disarming Attack', 'Menacing Attack', 'Pushing Attack', 'Sweeping Attack',
-    'Rally', 'Feinting Attack', 'Lunging Attack', 'Precision Attack', 'Commanding Presence',
-    'Grappling Strike', 'Disarming Strike', 'Tripping Attack', 'Sundering Strike', 'Menacing Strike',
-    'Bait and Switch', 'Distracting Strike', 'Parry', 'Riposte', 'Lunge', 'Sweep',
-    'Tumble', 'Dodge and Weave', 'Block', 'Parry and Riposte', 'Counter Attack', 'Flurry of Blows',
-    'Patient Defense', 'Step of the Wind', 'Stunning Strike', 'Quivering Palm', 'Deflect Missiles',
-    'Slow Fall', 'Catch Projectile', 'Arrow Catching', 'Snatch Arrows', 'Deflect Missiles (Monk)',
-    'Ki Points', 'Martial Arts', 'Unarmored Movement', 'Stillness of Mind', 'Purity of Body',
-    
-    // Special Abilities
-    'Darkvision', 'Superior Darkvision', 'Devil\'s Sight', 'Truesight', 'Blindsight', 'Tremorsense',
-    'Invisibility', 'Greater Invisibility', 'Etherealness', 'Gaseous Form', 'Stone Shape', 'Passwall',
-    'Telekinesis', 'Telepathic Bond', 'Rary\'s Telepathic Bond', 'Sending', 'Message', 'Whisper',
-    'Comprehend Languages', 'Tongues', 'Speak with Dead', 'Speak with Animals', 'Speak with Plants',
-    'Animal Friendship', 'Animal Handling', 'Calming Animals', 'Soothe Animals', 'Command Animals',
-    'Beast Bond', 'Fey Ancestry', 'Fascination', 'Mirthful Runes', 'Natural Explorer',
-    'Favored Enemy', 'Explorer\'s Lore', 'Wanderer', 'Dreadful Strikes', 'Paralyzing Strikes',
-    'Venomous Strikes', 'Symbiotic Entity', 'Wild Companion', 'Primal Strike', 'Guardian Spirit',
-    'Nature\'s Veil', 'Feral Senses', 'Walker in Dreams', 'Eyes of the Forest', 'Eyes of the Mountain',
-    'Eyes of the Sea', 'Eyes of the Storm', 'Eyes of the Desert', 'Eyes of the Underdark'
   ];
 
   const characterClass = character?.class || stats.class || 'Artificer';
@@ -610,7 +533,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   const renderMainTab = () => {
     const characterClass = character?.class || stats.class || 'Artificer';
     const quickActions = ['Attack', 'Dodge', 'Help', ...(classConfig.spellcaster ? ['Cast a Spell'] : []), ...(characterClass === 'Barbarian' ? ['Rage'] : [])];
-    const strMod = getModifier(parseInt(stats.strength) || 10);
     const dexMod = derivedStats.initiative;
     
     return (
@@ -923,7 +845,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               <CulinarianQuickActions characterId={characterId} level={stats.level} onNavigate={setActiveTab} />
             ) : (
               <div className="sheet-panel p-5">
-                <h3 className="sheet-title with-gear">Quick Actions</h3>
+                <h3 className="sheet-title with-gear"><Settings2 size={16} aria-hidden="true" />Quick Actions</h3>
                 <div className="space-y-2 mb-4">
                   {quickActions.map(action=><button key={action} onClick={()=>setActiveTab('actions')} className="sheet-ghost-button w-full text-left">{action}</button>)}
                   {customQuickActions.map(action=><div key={action} className="side-action-row"><span className="flex-1">{action}</span><button onClick={()=>setCustomQuickActions(prev=>prev.filter(x=>x!==action))} className="remove-link">Remove</button></div>)}
@@ -935,7 +857,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
  
             {/* Conditions Block */}
             <div className="sheet-panel p-5">
-              <h3 className="sheet-title with-plus">Conditions</h3>
+              <h3 className="sheet-title with-plus"><Plus size={17} aria-hidden="true" />Conditions</h3>
               
               {/* Add Condition Input */}
               <div className="mb-3">
@@ -1117,7 +1039,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   </div>
                 )) : (
                   <div className="modern-feature-empty col-span-4">
-                    <span className="modern-feature-empty-icon">✦</span>
+                    <span className="modern-feature-empty-icon" aria-hidden="true"><Sparkles size={22} strokeWidth={1.8} /></span>
                     <div><strong>Make this character your own</strong><p>Add class features, traits, and special abilities to keep them close at hand.</p></div>
                   </div>
                 );
@@ -1506,7 +1428,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
         <div className="modern-sidebar-footer">
           <button onClick={onBackToDashboard} className="modern-switch-character">
-            <span aria-hidden="true">⇄</span> Switch Character
+            <ArrowLeftRight size={15} aria-hidden="true" /> Switch Character
           </button>
           <div className="modern-mini-character">
             <img src={character?.portrait || '/default-adventurer-portrait.svg'} alt="" />
@@ -1547,7 +1469,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                 className="modern-icon-button"
                 title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                 aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              >{darkMode ? '☼' : '☾'}</button>
+              >{darkMode ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}</button>
               <LevelUpManager
                 characterId={characterId}
                 characterClass={character?.class || stats.class || 'Artificer'}
@@ -1565,13 +1487,13 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
 
           <div className="modern-vitals" aria-label="Character combat statistics">
             <div className="modern-vital hp-vital">
-              <span className="modern-vital-icon">♥</span>
+              <span className="modern-vital-icon"><Heart size={21} aria-hidden="true" /></span>
               <div><small>HIT POINTS</small><strong>{Number(stats.HP) || 0} / {Number(stats.MaxHP) || 0} HP</strong>{(Number(stats.tempHP) || 0) > 0 && <em>+{stats.tempHP} temporary HP</em>}<div className="modern-hp-track"><span style={{ width: `${Math.max(0, Math.min(100, (Number(stats.HP) || 0) / Math.max(1, Number(stats.MaxHP) || 1) * 100))}%` }} /></div></div>
             </div>
-            <div className="modern-vital"><span className="modern-vital-icon">⬡</span><div><small>ARMOR CLASS</small><strong>{derivedStats.armorClass} AC</strong><em>Defense</em></div></div>
-            <div className="modern-vital"><span className="modern-vital-icon">◇</span><div><small>INITIATIVE</small><strong>{derivedStats.initiative >= 0 ? '+' : ''}{derivedStats.initiative}</strong><em>Initiative bonus</em></div></div>
-            <div className="modern-vital"><span className="modern-vital-icon">➤</span><div><small>SPEED</small><strong>{stats.speed || 30} FT.</strong><em>Movement</em></div></div>
-            <button type="button" className={`modern-vital inspiration-vital ${hasInspiration ? "is-available" : ""}`} onClick={() => setHasInspiration(value => !value)} aria-pressed={hasInspiration} title="Toggle inspiration"><span className="modern-vital-icon">✦</span><div><small>INSPIRATION</small><strong>{hasInspiration ? "Available" : "Not marked"}</strong><em>{hasInspiration ? "Click to mark used" : "Click when awarded"}</em></div></button>
+            <div className="modern-vital"><span className="modern-vital-icon"><Shield size={21} aria-hidden="true" /></span><div><small>ARMOR CLASS</small><strong>{derivedStats.armorClass} AC</strong><em>Defense</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon"><Zap size={21} aria-hidden="true" /></span><div><small>INITIATIVE</small><strong>{derivedStats.initiative >= 0 ? '+' : ''}{derivedStats.initiative}</strong><em>Initiative bonus</em></div></div>
+            <div className="modern-vital"><span className="modern-vital-icon"><Footprints size={21} aria-hidden="true" /></span><div><small>SPEED</small><strong>{stats.speed || 30} FT.</strong><em>Movement</em></div></div>
+            <button type="button" className={`modern-vital inspiration-vital ${hasInspiration ? "is-available" : ""}`} onClick={() => setHasInspiration(value => !value)} aria-pressed={hasInspiration} title="Toggle inspiration"><span className="modern-vital-icon"><Sparkles size={21} aria-hidden="true" /></span><div><small>INSPIRATION</small><strong>{hasInspiration ? "Available" : "Not marked"}</strong><em>{hasInspiration ? "Click to mark used" : "Click when awarded"}</em></div></button>
           </div>
         </header>
 

@@ -648,3 +648,170 @@
 .modern-actions-page .modern-action-row .text-xs.rounded { display:inline-flex;align-items:center;gap:4px;color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
 .modern-actions-page .modern-action-row .text-xs.rounded svg { color:var(--modern-gold); }
 .modern-actions-page .modern-action-row [class*='bg-artificer'] { color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
+
+/* Final pass: keep every workspace on the same quiet, information-first grid. */
+.modern-sheet,
+.modern-character-select {
+  color-scheme: dark;
+}
+.modern-character-select.theme-light,
+.modern-sheet:not(.dark) {
+  color-scheme: light;
+}
+.modern-sheet button,
+.modern-sheet input,
+.modern-sheet select,
+.modern-sheet textarea,
+.modern-character-select button,
+.modern-character-select input,
+.modern-character-select select,
+.modern-character-select textarea {
+  font-family: inherit;
+}
+.modern-sheet button,
+.modern-character-select button {
+  min-height: 34px;
+}
+.modern-sheet button:disabled,
+.modern-character-select button:disabled {
+  cursor: not-allowed;
+  filter: saturate(.55);
+}
+.modern-sheet .sheet-title > svg {
+  color: var(--modern-gold);
+  flex: none;
+}
+.modern-sheet .sheet-title.with-gear::after,
+.modern-sheet .sheet-title.with-plus::after {
+  content: "";
+}
+.modern-sheet .modern-page-heading {
+  align-items: center;
+}
+.modern-sheet .modern-page-heading > div:first-child {
+  min-width: 0;
+}
+.modern-sheet .modern-page-heading h1 {
+  overflow-wrap: anywhere;
+}
+.modern-sheet .modern-content .sheet-panel,
+.modern-sheet .modern-content .parchment-card {
+  box-shadow: var(--modern-shadow);
+}
+.modern-sheet .modern-content .parchment-card {
+  color: var(--modern-text);
+  background: var(--modern-panel-soft);
+  border-color: var(--modern-border);
+}
+.modern-sheet .modern-content .action-button,
+.modern-sheet .modern-content .sheet-add-button {
+  min-height: 36px;
+  border-radius: 7px;
+  border-color: var(--modern-border);
+}
+.modern-sheet .modern-content .action-button:not(.danger),
+.modern-sheet .modern-content .sheet-add-button {
+  color: #171b22;
+  background: linear-gradient(135deg,#e4bd76,#c99545);
+}
+.modern-sheet .modern-content .action-button.secondary,
+.modern-sheet .modern-content .action-button.utility {
+  color: var(--modern-text);
+  background: var(--modern-panel-soft);
+}
+.modern-sheet .modern-content .action-button.danger {
+  color: #ffdede;
+  background: rgba(165,65,65,.24);
+  border-color: rgba(218,111,111,.4);
+}
+.modern-sheet .modern-content .modern-action-row,
+.modern-sheet .modern-content .modern-skill-row,
+.modern-sheet .modern-content .sheet-row-card {
+  min-height: 46px;
+}
+.modern-sheet .modern-content .modern-action-row p,
+.modern-sheet .modern-content .sheet-row-body {
+  max-width: 72ch;
+}
+.modern-sheet .modern-content input::placeholder,
+.modern-sheet .modern-content textarea::placeholder {
+  color: var(--modern-muted);
+  opacity: .8;
+}
+.modern-sheet .modern-content .overflow-x-auto {
+  scrollbar-color: var(--modern-border) transparent;
+}
+.modern-sheet .currency-card {
+  color: var(--modern-text);
+  background: var(--modern-panel-soft);
+  border: 1px solid var(--modern-border);
+  box-shadow: none;
+}
+.modern-sheet .currency-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--modern-gold);
+  background: color-mix(in srgb,var(--modern-gold) 12%,transparent);
+  border: 1px solid color-mix(in srgb,var(--modern-gold) 30%,transparent);
+  border-radius: 8px;
+}
+.modern-sheet .currency-name,
+.modern-sheet .currency-total {
+  color: var(--modern-text);
+}
+.modern-sheet .currency-total {
+  font-family: Georgia,serif;
+}
+.modern-sheet .currency-adjust {
+  min-height: 32px;
+  color: var(--modern-text);
+  background: var(--modern-panel);
+  border: 1px solid var(--modern-border);
+}
+.modern-sheet .currency-adjust:hover {
+  border-color: var(--modern-gold);
+  background: var(--modern-panel-soft);
+}
+.modern-sheet .currency-adjust.is-positive { color: #55c890; }
+.modern-sheet .currency-adjust.is-negative { color: #e48686; }
+.modern-sheet .inventory-weight-panel {
+  background: linear-gradient(135deg,var(--modern-panel),var(--modern-panel-soft));
+}
+.modern-sheet .inventory-weight-panel > div > span:last-child {
+  color: var(--modern-gold);
+  font-family: Georgia,serif;
+}
+
+@media (min-width: 1200px) {
+  .modern-content {
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+  .modern-top {
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .modern-sheet button,
+  .modern-character-select button {
+    min-height: 38px;
+  }
+  .modern-sheet .modern-page-heading {
+    align-items: flex-start;
+  }
+  .modern-sheet .modern-page-level {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .modern-sheet .modern-content .modern-action-row,
+  .modern-sheet .modern-content .sheet-row-card {
+    min-height: 0;
+  }
+  .modern-sheet .modern-content .grid {
+    min-width: 0;
+  }
+}

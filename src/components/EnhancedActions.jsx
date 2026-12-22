@@ -8,76 +8,62 @@ const ACTIONS = {
     "Attack": {
       description: "Make one melee or ranged attack with a weapon or unarmed strike.",
       type: "action",
-      icon: "⚔️"
     },
     "Cast a Spell": {
       description: "Cast a spell with a casting time of 1 action.",
       type: "action",
-      icon: "✨"
     },
     "Dash": {
       description: "Gain extra movement equal to your speed for this turn.",
       type: "action",
-      icon: "🏃"
     },
     "Disengage": {
       description: "Your movement doesn't provoke opportunity attacks for the rest of the turn.",
       type: "action",
-      icon: "🔄"
     },
     "Dodge": {
       description: "Until the start of your next turn, any attack roll made against you has disadvantage if you can see the attacker, and you make Dexterity saving throws with advantage.",
       type: "action",
-      icon: "🛡️"
     },
     "Help": {
       description: "You can aid a friendly creature in attacking a creature within 5 feet of you. You feint, distract the target, or in some other way team up to make your ally's attack more effective.",
       type: "action",
-      icon: "🤝"
     },
     "Hide": {
       description: "Make a Dexterity (Stealth) check in an attempt to hide.",
       type: "action",
-      icon: "👻"
     },
     "Ready": {
       description: "Choose an action and a trigger. When the trigger occurs, you can take the action as a reaction.",
       type: "action",
-      icon: "⏰"
     },
     "Search": {
       description: "Devote your attention to finding something. You might make a Wisdom (Perception) check or an Intelligence (Investigation) check.",
       type: "action",
-      icon: "🔍"
     },
     "Use an Object": {
       description: "You normally interact with a second object during your turn for free. Use this action when you need to interact with more objects.",
       type: "action",
-      icon: "📦"
     }
   },
   "Bonus Actions": {
     "Off-Hand Attack": {
       description: "When you take the Attack action and attack with a light melee weapon that you're holding in one hand, you can use a bonus action to attack with a different light melee weapon that you're holding in the other hand.",
       type: "bonus_action",
-      icon: "🗡️"
     },
     "Cast a Spell (Bonus)": {
       description: "Cast a spell with a casting time of 1 bonus action.",
       type: "bonus_action",
-      icon: "✨"
     },
     "Command Construct": {
       description: "Use your bonus action to command one construct in your brigade, following its command options.",
       type: "bonus_action",
-      icon: "⚙️",
       classSpecific: "Culinarian",
       minimumLevel: 6
     },
     "Rage": {
       description: "On your turn, you can enter a rage as a bonus action. While raging, you gain resistance to bludgeoning, piercing, and slashing damage, and you have advantage on Strength checks and Strength saving throws.",
       type: "bonus_action",
-      icon: "💢",
       classSpecific: "Barbarian"
     }
   },
@@ -85,17 +71,14 @@ const ACTIONS = {
     "Opportunity Attack": {
       description: "When a hostile creature that you can see moves out of your reach, you can use your reaction to make one melee attack against the provoking creature.",
       type: "reaction",
-      icon: "⚡"
     },
     "Cast a Spell (Reaction)": {
       description: "Cast a spell with a casting time of 1 reaction.",
       type: "reaction",
-      icon: "✨"
     },
     "Shield": {
       description: "An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.",
       type: "reaction",
-      icon: "🛡️",
       spellSpecific: "Shield"
     }
   },
@@ -103,19 +86,16 @@ const ACTIONS = {
     "Shell Defense": {
       description: "Withdraw into your shell: +4 AC, advantage on STR and CON saves, disadvantage on DEX saves, speed 0.",
       type: "action",
-      icon: "🐢",
       racialSpecific: "Tortle"
     },
     "Eldritch Cannon": {
       description: "Activate your eldritch cannon as a bonus action. Choose from Flamethrower, Force Ballista, or Protector modes.",
       type: "bonus_action",
-      icon: "🔫",
       classSpecific: "Artificer (Artillerist)"
     },
     "Arcane Firearm": {
       description: "When you cast an artificer spell through your arcane firearm, roll a d8 and add the number rolled to one of the spell's damage rolls.",
       type: "passive",
-      icon: "🔮",
       classSpecific: "Artificer (Artillerist)"
     }
   }

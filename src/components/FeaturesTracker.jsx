@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ClipboardList, RotateCw, Shield, Zap } from 'lucide-react';
 import Card from './Card';
 
 const FeaturesTracker = () => {
@@ -80,15 +81,15 @@ const FeaturesTracker = () => {
   const getFeatureIcon = (type) => {
     switch (type) {
       case 'action':
-        return '⚡';
+        return Zap;
       case 'bonus_action':
-        return '⚡⚡';
+        return Zap;
       case 'reaction':
-        return '🔄';
+        return RotateCw;
       case 'passive':
-        return '🛡️';
+        return Shield;
       default:
-        return '📋';
+        return ClipboardList;
     }
   };
 
@@ -130,7 +131,7 @@ const FeaturesTracker = () => {
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-2">
-                      <span className="text-lg">{getFeatureIcon(feature.type)}</span>
+                      {React.createElement(getFeatureIcon(feature.type), { size: 18, strokeWidth: 1.9, 'aria-hidden': true })}
                       <h3 className={`font-semibold ${feature.used ? 'text-sealWax' : 'parchment-text'}`}>
                         {featureName}
                       </h3>
