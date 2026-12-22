@@ -1,5 +1,4 @@
 import React from 'react';
-import { UserRound } from 'lucide-react';
 
 const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
   const formatDate = (timestamp) => {
@@ -25,7 +24,7 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
               className="w-full h-full object-cover"
             />
           ) : (
-            <UserRound className="text-[#8B4513]" size={38} strokeWidth={1.8} />
+            <img src="/default-adventurer-portrait.svg" alt="" className="w-full h-full object-cover" />
           )}
         </div>
       </div>
@@ -34,7 +33,8 @@ const CharacterCard = ({ character, onSelect, onEdit, onDelete }) => {
       <div className="modern-card-identity text-center space-y-2">
         <h3 className="parchment-text text-xl font-bold">{character.name}</h3>
         <div className="parchment-text-light text-sm space-y-1">
-          <div>Level {character.level} {character.class}</div>
+          <div className="modern-card-class">{character.class || "Adventurer"}{character.subclass ? ` · ${character.subclass}` : ""}</div>
+          <div>Level {character.level} · {character.race || "Lineage unknown"}</div>
           <div>Race: {character.race || 'Not specified'}</div>
         </div>
       </div>
