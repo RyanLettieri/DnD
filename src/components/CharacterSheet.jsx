@@ -1136,11 +1136,11 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderNotesTab = () => (
-    <EnhancedNotes characterDataPrefix={characterDataPrefix} />
+    <div className="modern-notes-page"><EnhancedNotes characterDataPrefix={characterDataPrefix} /></div>
   );
 
   const renderBackgroundTab = () => (
-    <div className="tab-page space-y-6">
+    <div className="modern-background-page tab-page space-y-6">
       <CharacterBackgroundEditor characterId={characterId} character={character} />
     </div>
   );
@@ -1173,7 +1173,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderActionsTab = () => (
-    <div className="tab-page space-y-6">
+    <div className="modern-actions-page tab-page space-y-6">
       <EnhancedActions character={character} stats={stats} />
       <QuickActions 
         stats={stats}
@@ -1202,7 +1202,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     
     if (characterClass === 'Culinarian') {
       return (
-        <div className="tab-page space-y-6">
+        <div className="modern-spells-page tab-page space-y-6">
           <CulinarianSpellbook characterId={characterId} level={stats.level} intelligence={stats.intelligence} />
           <SpellSlotTracker spellSlots={stats.spellSlots} onUpdateSpellSlots={(newSpellSlots) => setStats(prev => ({ ...prev, spellSlots: newSpellSlots }))} level={stats.level} intelligence={stats.intelligence} proficiencyBonus={stats.proficiencyBonus} progression="full" />
           <Card><Card.Header>Culinarian Spellcasting Statistics</Card.Header><Card.Content>
@@ -1217,7 +1217,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     }
 
     return (
-      <div className="tab-page space-y-6">
+      <div className="modern-spells-page tab-page space-y-6">
         <SpellPreparation 
           level={stats.level}
           onUpdatePreparedSpells={setPreparedSpells}
@@ -1288,7 +1288,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     };
 
     return (
-      <div className="space-y-6">
+      <div className="modern-inventory-page space-y-6">
         <CurrencyManager 
           currency={stats.currency || DEFAULT_STATS.currency}
           onUpdate={handleCurrencyUpdate}
@@ -1328,7 +1328,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
   };
 
   const renderSkillsTab = () => (
-    <div className="space-y-6">
+    <div className="modern-skills-page space-y-6">
       <Card>
         <Card.Header>Skills & Proficiencies</Card.Header>
         <Card.Content>
@@ -1340,10 +1340,12 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
               const totalMod = abilityMod + profBonus;
               
               return (
-                <div
+                <button
+                  type="button"
                   key={skill}
-                  className="flex items-center justify-between p-3 parchment-card rounded hover:shadow-lg cursor-pointer transition-all duration-200"
+                  className={`modern-skill-row flex items-center justify-between p-3 parchment-card rounded cursor-pointer transition-all duration-200 ${proficiencies[skill] ? 'is-proficient' : ''}`}
                   onClick={() => toggleProficiency(skill)}
+                  aria-pressed={Boolean(proficiencies[skill])}
                 >
                   <div className="flex items-center space-x-3">
                     <input
@@ -1360,7 +1362,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                       {totalMod >= 0 ? '+' : ''}{totalMod}
                     </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -1373,7 +1375,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     const characterClass = character?.class || stats.class || 'Artificer';
     
     return (
-      <div className="space-y-6">
+      <div className="modern-features-page space-y-6">
         {/* Class-specific Features */}
         {characterClass === 'Barbarian' ? (
           <Card>
