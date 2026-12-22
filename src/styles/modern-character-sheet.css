@@ -1026,6 +1026,8 @@
 .modern-mini-character-art img { position:absolute; inset:2px; z-index:1; width:36px; height:36px; }
 .modern-content .modern-page-heading { position:relative; padding-bottom:15px; border-bottom:1px solid var(--modern-border); }
 .modern-content .modern-page-heading::after { content:""; position:absolute; left:0; bottom:-13px; width:210px; height:28px; background:url('../../public/codex-ornament.svg') left center/420px 28px no-repeat; opacity:.55; }
+.modern-page-heading-art { flex:none; width:54px; height:54px; margin-left:auto; color:var(--modern-class-accent,var(--modern-gold)); opacity:.72; filter:drop-shadow(0 0 10px color-mix(in srgb,var(--modern-class-accent,var(--modern-gold)) 24%,transparent)); }
+.modern-page-heading .modern-page-level { margin-left:0; }
 .culinarian-codex-page { --culinary-accent:#d98f62; }
 .culinarian-codex-banner { display:flex; align-items:center; gap:16px; min-height:132px; padding:20px 22px; overflow:hidden; position:relative; border:1px solid color-mix(in srgb,var(--culinary-accent) 38%,var(--modern-border)); border-radius:13px; background:linear-gradient(110deg,rgba(38,31,29,.98),rgba(30,48,54,.94)),url('../../public/parchment-background.png'); background-size:auto,420px; box-shadow:var(--modern-shadow); }
 .culinarian-codex-banner::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background:url('../../public/codex-ornament.svg') center/100% auto no-repeat; }
@@ -1047,6 +1049,7 @@
  .modern-archive-masthead { font-size:8px; letter-spacing:.16em; }
  .modern-ornament-divider { height:27px; }
  .modern-hero-sigil { right:-28px; top:-48px; width:190px; height:190px; opacity:.14; }
+ .modern-page-heading-art { display:none; }
  .culinarian-codex-banner { align-items:flex-start; min-height:0; padding:16px; }
  .culinarian-codex-emblem { width:58px; height:58px; }
  .culinarian-codex-level { align-self:center; }
