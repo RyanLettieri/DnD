@@ -1044,6 +1044,11 @@
 .culinarian-grimoire-title { display:flex; align-items:center; gap:9px; }
 .culinarian-grimoire-mark { display:grid; place-items:center; width:27px; height:27px; color:var(--culinary-accent,#d98f62); }
 .culinarian-book .culinarian-recipe-card,.culinarian-book .culinarian-known-row { border-color:color-mix(in srgb,var(--culinary-accent,#d98f62) 24%,var(--modern-border)); }
+.modern-roll-feedback { display:flex; align-items:center; gap:10px; margin-bottom:16px; padding:11px 13px; color:var(--modern-text); background:linear-gradient(90deg,color-mix(in srgb,var(--modern-gold) 14%,var(--modern-panel-soft)),var(--modern-panel-soft)); border:1px solid color-mix(in srgb,var(--modern-gold) 38%,var(--modern-border)); border-radius:9px; }
+.modern-roll-feedback span { color:var(--modern-gold); font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.modern-roll-feedback strong { flex:1; font-size:12px; font-weight:600; }
+.modern-roll-feedback button { width:26px; height:26px; color:var(--modern-muted); background:transparent; border:0; border-radius:6px; font-size:18px; line-height:1; }
+.modern-roll-feedback button:hover { color:var(--modern-text); background:var(--modern-border); }
 @media(max-width:760px){
  .modern-select-header { padding-top:12px; }
  .modern-archive-masthead { font-size:8px; letter-spacing:.16em; }

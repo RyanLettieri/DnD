@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Card from './Card';
 
 const QuickActions = ({ stats, proficiencies, savingThrowProficiencies, getModifier }) => {
+  const [lastRollPrompt, setLastRollPrompt] = useState('');
   const SKILL_ABILITIES = {
     "Acrobatics": "dexterity",
     "Arcana": "intelligence",
@@ -83,13 +84,14 @@ const QuickActions = ({ stats, proficiencies, savingThrowProficiencies, getModif
       message = `Roll a d20 + ${action.modifier >= 0 ? '+' : ''}${action.modifier} for ${action.name} check`;
     }
     
-    alert(message);
+    setLastRollPrompt(message);
   };
 
   return (
     <Card className="tab-actions-panel">
       <Card.Header>Quick Actions</Card.Header>
       <Card.Content>
+        {lastRollPrompt && <div className="modern-roll-feedback" role="status"><span>Roll prompt</span><strong>{lastRollPrompt}</strong><button type="button" onClick={() => setLastRollPrompt('')} aria-label="Dismiss roll prompt">×</button></div>}
         <div className="space-y-4">
           {quickActions.map((section, index) => (
             <div key={index}>
