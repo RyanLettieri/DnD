@@ -113,7 +113,9 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', handleKeyDown); document.body.style.overflow = previousOverflow; };
-  }, [initialCharacter, isOpen, onClose]);
+  // onClose is intentionally captured when the dialog opens; parent render cycles must not reset the wizard.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialCharacter, isOpen]);
 
   const selectedClass = DND_CLASSES[characterData.class] || { hitDiceSize: 8, primaryAbilities: [], savingThrows: [], spellcaster: false, description: 'Unrecognized class.' };
   const selectedRace = DND_RACE_DETAILS[characterData.race] || DND_RACE_DETAILS['Custom Lineage'];
@@ -137,6 +139,11 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
     if (!characterData.name.trim()) {
       alert('Please enter a character name.');
       setStep(0);
+      return;
+    }
+    if (selectedClass.skillChoices?.length && (characterData.classSkills || []).length !== (selectedClass.skillChoiceCount || 2)) {
+      alert(`Choose exactly ${selectedClass.skillChoiceCount || 2} class skills before saving.`);
+      setStep(1);
       return;
     }
 
