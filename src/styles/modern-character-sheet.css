@@ -648,3 +648,152 @@
 .modern-actions-page .modern-action-row .text-xs.rounded { display:inline-flex;align-items:center;gap:4px;color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
 .modern-actions-page .modern-action-row .text-xs.rounded svg { color:var(--modern-gold); }
 .modern-actions-page .modern-action-row [class*='bg-artificer'] { color:var(--modern-muted);background:var(--modern-panel);border:1px solid var(--modern-border); }
+
+
+/* Final interaction, responsive, and component consistency pass */
+.modern-mobile-nav-toggle,.modern-mobile-nav-heading,.modern-mobile-nav-backdrop{display:none}
+.modern-sheet{min-width:0}
+.modern-main{min-width:0}
+.modern-content{min-width:0}
+.modern-nav-item{min-height:42px}
+.modern-nav-item:focus-visible,.modern-switch-character:focus-visible,
+.modern-icon-button:focus-visible,.modern-rest-button:focus-visible,
+.modern-theme-toggle:focus-visible,.modern-create-button:focus-visible,
+.modern-character-card button:focus-visible,.creator-steps button:focus-visible,
+.creator-footer button:focus-visible{outline:2px solid var(--modern-gold,#c6a66b);outline-offset:3px}
+.modern-library-controls{min-width:0}
+.modern-class-filter-wrap{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid var(--modern-border);border-radius:9px;color:var(--modern-muted);background:var(--modern-panel)}
+.modern-class-filter-wrap select{min-width:110px;border:0!important;padding:0!important;background:transparent!important;color:var(--modern-text)!important;outline:none}
+.modern-clear-filters{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 10px;border:1px solid var(--modern-border);border-radius:8px;color:var(--modern-muted);background:var(--modern-panel)}
+.modern-clear-filters:hover{color:var(--modern-text);border-color:var(--modern-gold)}
+.modern-library-count small{color:var(--modern-muted);font-size:11px}
+.modern-character-grid{align-items:stretch}
+.modern-character-card{display:flex;flex-direction:column;min-width:0;height:100%;border-radius:14px!important;overflow:hidden}
+.modern-character-card .modern-card-identity{min-width:0}
+.modern-character-card .modern-card-identity h3{overflow-wrap:anywhere}
+.modern-character-card .modern-card-stats{margin-top:auto}
+.modern-character-card .modern-card-health{height:5px;margin-top:14px;overflow:hidden;border-radius:99px;background:var(--modern-border)}
+.modern-character-card .modern-card-health span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9b7650,#d7b879)}
+.modern-character-card button{min-height:36px}
+.modern-no-results{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:480px;margin:48px auto;padding:38px 24px;text-align:center;border:1px solid var(--modern-border);border-radius:14px;background:var(--modern-panel)}
+.modern-no-results svg{color:var(--modern-gold)}
+.modern-no-results strong{color:var(--modern-text);font-family:Georgia,serif;font-size:20px}
+.modern-no-results span{color:var(--modern-muted);font-size:13px}
+.modern-no-results button{margin-top:8px;padding:8px 14px;border:1px solid var(--modern-border);border-radius:7px;color:var(--modern-text)}
+.modern-vitals{align-items:stretch}
+.modern-vital{min-width:0}
+.modern-vital strong{font-variant-numeric:tabular-nums}
+.modern-identity{min-width:0}
+.modern-name-input{max-width:100%;min-width:0}
+.modern-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.modern-page-level{flex:none;display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--modern-border);border-radius:8px;background:var(--modern-panel)}
+.modern-page-level span{font-size:9px;letter-spacing:.16em;color:var(--modern-muted)}
+.modern-page-level strong{font-size:20px;color:var(--modern-gold);font-variant-numeric:tabular-nums}
+.modern-content button:disabled{cursor:not-allowed;opacity:.45;transform:none}
+.modern-content input,.modern-content select,.modern-content textarea{min-width:0}
+.modern-content input:focus-visible,.modern-content select:focus-visible,.modern-content textarea:focus-visible{outline:2px solid var(--modern-gold);outline-offset:2px}
+.modern-content img{max-width:100%}
+.character-creator{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);border:1px solid var(--modern-border);border-radius:16px;background:var(--modern-panel);box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.character-creator .creator-header{flex:none}
+.character-creator .creator-steps{flex:none}
+.character-creator .creator-body{display:flex;flex:1;min-height:0;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.character-creator .creator-footer{position:sticky;bottom:0;z-index:2;margin-top:auto;background:var(--modern-panel);border-top:1px solid var(--modern-border)}
+.character-creator .creator-close{display:inline-flex;align-items:center;gap:7px}
+.character-creator .creator-steps button{transition:background .16s ease,border-color .16s ease,color .16s ease}
+.character-creator .creator-steps button.is-complete span{color:#172131;background:var(--modern-gold)}
+.character-creator .creator-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.character-creator .creator-back{display:inline-flex;align-items:center;gap:7px}
+.character-creator .creator-field input,.character-creator .creator-field select,.character-creator .creator-field textarea,
+.character-creator .creator-ability-card input{width:100%;min-width:0;max-width:100%;color:var(--modern-text);background:var(--modern-panel-soft);border:1px solid var(--modern-border);border-radius:8px}
+.character-creator .creator-field input:focus,.character-creator .creator-field select:focus,.character-creator .creator-field textarea:focus,
+.character-creator .creator-ability-card input:focus{outline:2px solid var(--modern-gold);outline-offset:1px;border-color:var(--modern-gold)}
+.character-creator .creator-field textarea{min-height:94px;resize:vertical}
+.character-creator .creator-option-summary{min-width:0}
+.character-creator .creator-option-summary p{line-height:1.55}
+.character-creator .creator-choice-summaries{align-items:stretch}
+.character-creator .creator-ability-card{min-width:0}
+.character-creator .creator-ability-card input{font-variant-numeric:tabular-nums}
+.character-creator .creator-choice-step input[type=checkbox]{accent-color:var(--modern-gold);width:16px;height:16px;flex:none}
+.character-creator .creator-footer button{min-height:42px}
+.modern-actions-page,.modern-spells-page,.modern-inventory-page,.modern-skills-page,.modern-features-page,.modern-background-page,.modern-notes-page{width:100%}
+.modern-actions-page .grid,.modern-spells-page .grid,.modern-inventory-page .grid,.modern-features-page .grid{min-width:0}
+.modern-actions-page .modern-action-row{min-width:0}
+.modern-actions-page .modern-action-row h3,.modern-actions-page .modern-action-row p{overflow-wrap:anywhere}
+.modern-combat-page .grid,.modern-skills-page .grid{min-width:0}
+.modern-sheet .sheet-panel,.modern-sheet .parchment-card{min-width:0}
+.modern-sheet button,.modern-sheet input,.modern-sheet select,.modern-sheet textarea{font:inherit}
+.modern-sheet button{touch-action:manipulation}
+@media(max-width:900px){
+ .modern-mobile-nav-toggle{position:sticky;top:0;z-index:35;display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:10px 12px 0;padding:0 13px;border:1px solid var(--modern-border);border-radius:9px;color:var(--modern-text);background:var(--modern-panel);box-shadow:0 5px 18px rgba(0,0,0,.12)}
+ .modern-mobile-nav-backdrop{position:fixed;inset:0;z-index:49;display:block;width:100%;height:100%;border:0;background:rgba(5,9,16,.62)}
+ .modern-sidebar{position:fixed!important;z-index:50!important;top:0;bottom:0;left:0;width:min(310px,86vw)!important;max-width:86vw;transform:translateX(-105%);transition:transform .22s ease;box-shadow:18px 0 48px rgba(0,0,0,.28);overflow-y:auto}
+ .modern-sidebar.is-mobile-open{transform:translateX(0)}
+ .modern-mobile-nav-heading{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 10px;color:var(--modern-muted);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+ .modern-mobile-nav-heading button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--modern-border);border-radius:8px;color:var(--modern-text);background:var(--modern-panel)}
+ .modern-nav{padding-top:8px}
+ .modern-main{width:100%;min-width:0}
+}
+@media(max-width:760px){
+ .modern-sheet{padding-bottom:env(safe-area-inset-bottom)}
+ .modern-top{padding:16px 13px}
+ .modern-hero{align-items:flex-start;flex-wrap:wrap;gap:12px}
+ .modern-portrait-wrap{width:62px;height:62px;flex:none}
+ .modern-identity{flex:1}
+ .modern-name-input{font-size:clamp(20px,6vw,28px)!important}
+ .modern-header-actions{display:flex;flex-wrap:wrap;gap:7px;width:100%;margin-left:0}
+ .modern-header-actions>*{min-height:36px}
+ .modern-vitals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .modern-vital{padding:10px;gap:8px}
+ .modern-vital strong{font-size:14px}
+ .modern-vital small{font-size:8px;letter-spacing:.1em}
+ .modern-vital em{font-size:10px}
+ .modern-content{padding:14px 12px}
+ .modern-page-heading{align-items:flex-start;margin-bottom:14px}
+ .modern-page-heading h1{font-size:clamp(24px,7vw,32px)}
+ .modern-page-heading p{font-size:12px}
+ .modern-page-level{padding:6px 9px}
+ .modern-dashboard{padding:0!important}
+ .modern-dashboard-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .modern-dashboard-heading h2{font-size:25px}
+ .modern-dashboard .sheet-grid{gap:12px}
+ .modern-dashboard .sheet-panel{padding:14px}
+ .modern-dashboard .hp-layout{gap:14px;align-items:center;flex-direction:column;margin-bottom:18px}
+ .modern-dashboard .hp-orb{width:148px;height:148px}
+ .modern-dashboard .hp-controls{width:100%;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .modern-dashboard .hp-controls button{justify-content:center;min-height:44px;padding:8px 5px;font-size:11px}
+ .modern-dashboard .combat-stat-panel{gap:7px}
+ .modern-dashboard .combat-stat{padding:9px 5px}
+ .modern-dashboard .combat-stat-label{font-size:9px}
+ .modern-dashboard .combat-stat-value{font-size:20px}
+ .modern-library-toolbar{gap:12px}
+ .modern-library-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}
+ .modern-character-search{grid-column:1/-1;min-width:0}
+ .modern-class-filter-wrap{min-width:0}
+ .modern-class-filter-wrap select{width:100%;min-width:0}
+ .modern-create-button{justify-content:center;min-width:0;padding:0 9px;font-size:12px}
+ .modern-clear-filters{min-height:40px}
+ .modern-character-grid{gap:12px}
+ .character-creator{max-height:calc(100dvh - 16px);border-radius:12px}
+ .character-creator .creator-header{padding:15px}
+ .character-creator .creator-header h2{font-size:22px}
+ .character-creator .creator-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:9px}
+ .character-creator .creator-steps button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:7px 2px;font-size:9px;line-height:1.15;text-align:center}
+ .character-creator .creator-steps button span{width:24px;height:24px;display:grid;place-items:center}
+ .character-creator .creator-body{padding:13px}
+ .character-creator .creator-grid,.character-creator .creator-choice-selectors{grid-template-columns:minmax(0,1fr)}
+ .character-creator .creator-field.is-wide{grid-column:auto}
+ .character-creator .creator-choice-summaries{grid-template-columns:minmax(0,1fr)}
+ .character-creator .creator-ability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .character-creator .creator-footer{gap:8px;padding:12px}
+ .character-creator .creator-footer button{flex:1;justify-content:center}
+}
+@media(max-width:390px){
+ .modern-vitals{grid-template-columns:minmax(0,1fr)}
+ .modern-library-controls{grid-template-columns:minmax(0,1fr)}
+ .modern-character-search{grid-column:auto}
+ .modern-dashboard .hp-controls{grid-template-columns:1fr}
+ .character-creator .creator-ability-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ .modern-sheet *, .modern-character-select *, .character-creator *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
