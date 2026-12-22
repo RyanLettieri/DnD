@@ -610,7 +610,15 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
     const dexMod = derivedStats.initiative;
     
     return (
-      <div className="character-overview min-h-screen p-4">
+      <div className="character-overview modern-dashboard p-4">
+        <div className="modern-dashboard-heading">
+          <div>
+            <div className="modern-section-kicker">ADVENTURER PROFILE</div>
+            <h2>Character Overview</h2>
+            <p>Your abilities, resources, and current adventuring status.</p>
+          </div>
+          <div className="modern-class-chip"><span className="modern-class-chip-dot" />{characterClass} <span>·</span> Level {stats.level}</div>
+        </div>
         {/* Three Column Grid Layout */}
         <div className="sheet-grid grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
           
@@ -1110,9 +1118,19 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   </>
                 );
               } else {
-                return (
-                  <div className="col-span-4 text-sm text-[#8B4513] text-center py-4">
-                    No class features available
+                const customFeatures = Array.isArray(character?.features) ? character.features : [];
+                return customFeatures.length ? customFeatures.slice(0, 4).map((feature, index) => (
+                  <div key={feature.id || feature.name || index} className="modern-feature-card">
+                    <span className="sheet-icon feature-icon"><SheetIcon name="generic" /></span>
+                    <div className="flex-1 min-w-0">
+                      <div className="modern-feature-name">{feature.name || feature.title || 'Character Feature'}</div>
+                      <div className="modern-feature-description">{feature.description || feature.desc || 'Character feature'}</div>
+                    </div>
+                  </div>
+                )) : (
+                  <div className="modern-feature-empty col-span-4">
+                    <span className="modern-feature-empty-icon">✦</span>
+                    <div><strong>Make this character your own</strong><p>Add class features, traits, and special abilities to keep them close at hand.</p></div>
                   </div>
                 );
               }
