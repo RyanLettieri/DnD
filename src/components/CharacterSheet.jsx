@@ -1348,12 +1348,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   aria-pressed={Boolean(proficiencies[skill])}
                 >
                   <div className="flex items-center space-x-3">
-                    <input
-                      type="checkbox"
-                      checked={proficiencies[skill]}
-                      readOnly
-                      className="w-4 h-4 accent-artificerBronze"
-                    />
+                    <span className={`modern-skill-check ${proficiencies[skill] ? 'is-checked' : ''}`} aria-hidden="true">{proficiencies[skill] ? '✓' : ''}</span>
                     <span className="parchment-text">{skill}</span>
                   </div>
                   <div className="text-right">
