@@ -987,6 +987,34 @@
 
 /* Codex art direction: authored emblems, manuscript ornaments, and class-led color. */
 .class-emblem { display:block; width:100%; height:100%; overflow:visible; color:currentColor; }
+.class-emblem-outer { fill:none; stroke:currentColor; stroke-width:12; opacity:.52; }
+.class-emblem-outer-dash { fill:none; stroke:currentColor; stroke-width:5; stroke-dasharray:2 18; opacity:.8; }
+.class-emblem-cardinal { fill:none; stroke:currentColor; stroke-width:10; stroke-linecap:round; opacity:.72; }
+.class-emblem[data-class="artificer"] { color:#76b3c7; }
+.class-emblem[data-class="barbarian"] { color:#d47a5d; }
+.class-emblem[data-class="bard"] { color:#d6a0d4; }
+.class-emblem[data-class="cleric"] { color:#e4c477; }
+.class-emblem[data-class="druid"] { color:#8ac28b; }
+.class-emblem[data-class="fighter"] { color:#9ca9b8; }
+.class-emblem[data-class="monk"] { color:#d6a66d; }
+.class-emblem[data-class="paladin"] { color:#e7d28f; }
+.class-emblem[data-class="ranger"] { color:#91bd79; }
+.class-emblem[data-class="rogue"] { color:#a8b6c8; }
+.class-emblem[data-class="sorcerer"] { color:#d68a8b; }
+.class-emblem[data-class="warlock"] { color:#a58fce; }
+.class-emblem[data-class="wizard"] { color:#8aace1; }
+.class-emblem[data-class="culinarian"] { color:#e29b6d; }
+.tactical-medallion { display:block; flex:none; overflow:visible; }
+.modern-dashboard .ability-score-medallion { grid-column:1; grid-row:1; align-self:center; width:31px; height:31px; }
+.modern-dashboard .action-medallion { width:31px; height:31px; flex:0 0 31px; }
+.modern-dashboard .hp-orb-medallion { position:absolute; z-index:1; top:50%; left:50%; width:82px; height:82px; transform:translate(-50%,-50%); opacity:.24; pointer-events:none; }
+.modern-dashboard .hp-orb > .absolute { z-index:2; }
+.creator-class-palette { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:7px; margin-top:8px; }
+.creator-class-choice { display:flex; min-width:0; align-items:center; gap:8px; min-height:50px; padding:6px 8px; color:var(--creator-muted); background:var(--creator-soft); border:1px solid var(--creator-border); border-radius:8px; text-align:left; transition:border-color .16s ease,background .16s ease,transform .16s ease; }
+.creator-class-choice:hover { color:var(--creator-text); border-color:var(--modern-gold,var(--picker-gold)); transform:translateY(-1px); }
+.creator-class-choice.is-selected { color:var(--creator-text); background:color-mix(in srgb,var(--creator-soft) 80%,var(--modern-gold,var(--picker-gold)) 20%); border-color:var(--modern-gold,var(--picker-gold)); box-shadow:0 0 0 2px color-mix(in srgb,var(--modern-gold,var(--picker-gold)) 16%,transparent); }
+.creator-class-choice > span:last-child { overflow:hidden; font-size:10px; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+.creator-class-emblem { width:30px; height:30px; flex:none; color:var(--modern-gold,var(--picker-gold)); }
 .modern-character-select { position:relative; isolation:isolate; overflow:hidden; background-image:radial-gradient(circle at 12% 8%,rgba(211,153,70,.2),transparent 25%),radial-gradient(circle at 88% 18%,rgba(80,118,183,.22),transparent 30%),radial-gradient(circle at 48% 112%,rgba(103,57,125,.28),transparent 44%),linear-gradient(135deg,#070b12 0%,#101a2a 48%,#171322 100%); background-size:auto; background-repeat:no-repeat; }
 .modern-character-select::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.18; background-image:linear-gradient(90deg,transparent 49.8%,rgba(216,170,88,.24) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(216,170,88,.16) 50%,transparent 50.2%); background-size:92px 92px; mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 74%); }
 .modern-select-inner { position:relative; z-index:1; }

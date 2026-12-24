@@ -13,6 +13,7 @@ import {
   getClassOptions
 } from '../data/characterOptions';
 import PortraitGallery from './PortraitGallery';
+import ClassEmblem from './ClassEmblem';
 
 const emptyCharacterForm = {
   name: '',
@@ -297,6 +298,26 @@ const CreateCharacterModal = ({ isOpen, onClose, onCreate, onUpdate, initialChar
                     {getClassOptions().map(className => <option key={className} value={className}>{className}</option>)}
                   </select>
                 </label>
+
+                <div className="creator-field is-wide">
+                  <span>Choose a class</span>
+                  <div className="creator-class-palette" role="listbox" aria-label="Choose a class">
+                    {getClassOptions().map(className => (
+                      <button
+                        key={className}
+                        type="button"
+                        role="option"
+                        aria-selected={characterData.class === className}
+                        data-class={className.toLowerCase()}
+                        className={`creator-class-choice ${characterData.class === className ? 'is-selected' : ''}`}
+                        onClick={() => updateField('class', className)}
+                      >
+                        <span className="creator-class-emblem"><ClassEmblem characterClass={className} /></span>
+                        <span>{className}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 {selectedClass.subclasses?.length > 0 && (
                   <label className="creator-field">

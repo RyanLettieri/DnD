@@ -57,6 +57,7 @@ import DeathSavingThrows from './DeathSavingThrows';
 import ClassEmblem from './ClassEmblem';
 import SectionEmblem from './SectionEmblem';
 import PortraitImage from './PortraitImage';
+import TacticalMedallion from './TacticalMedallion';
 import { SPELL_DETAILS } from '../data/spells';
 import { DEFAULT_EQUIPMENT } from '../data/equipment';
 import { DND_CLASSES } from '../data/characterOptions';
@@ -605,7 +606,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   
                   return (
                     <div key={ability} className="ability-score-row">
-                      <div className="sheet-icon ability-score-icon"><SheetIcon name={abilityIcons[ability]} /></div>
+                      <TacticalMedallion name={abilityIcons[ability]} className="ability-score-medallion" />
                       <div className="ability-score-name">{abilityName}</div>
                       <div className="ability-score-value">{value}</div>
                       <div className="ability-score-mod">
@@ -679,6 +680,10 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   <div className="hp-orb relative w-44 h-44">
                     {/* HP Ring SVG */}
                     <svg className="w-full h-full" viewBox="0 0 176 176">
+                      <circle cx="88" cy="88" r="79" stroke="#d8aa58" strokeWidth="1.5" fill="none" strokeDasharray="2 9" opacity=".78" />
+                      <circle cx="88" cy="88" r="76" stroke="#d8aa58" strokeWidth="2" fill="none" strokeDasharray="28 9 4 9" opacity=".5" />
+                      <path d="M88 5v9M88 162v9M5 88h9M162 88h9" stroke="#f0ce82" strokeWidth="2" strokeLinecap="round" opacity=".8" />
+                      <circle cx="88" cy="88" r="59" fill="#14242a" fillOpacity=".72" />
                       {/* Background ring */}
                       <circle
                         cx="88"
@@ -714,6 +719,7 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                     </svg>
                     
                     {/* HP Text Overlay */}
+                    <TacticalMedallion name="maxhp" className="hp-orb-medallion" />
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                       <div className="hp-current-value">
                         {Number(stats.HP) || 0}
@@ -739,21 +745,21 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                     onClick={() => openHpModal("damage")}
                     className="sheet-action-button damage-action"
                   >
-                    <span className="sheet-icon action-icon"><SheetIcon name="damage" /></span>
+                    <TacticalMedallion name="damage" className="action-medallion" />
                     <span>Damage</span>
                   </button>
                   <button
                     onClick={() => openHpModal("heal")}
                     className="sheet-action-button heal-action"
                   >
-                    <span className="sheet-icon action-icon"><SheetIcon name="heal" /></span>
+                    <TacticalMedallion name="heal" className="action-medallion" />
                     <span>Heal</span>
                   </button>
                   <button
                     onClick={() => setMaxHpModalOpen(true)}
                     className="sheet-action-button maxhp-action"
                   >
-                    <span className="sheet-icon action-icon"><SheetIcon name="maxhp" /></span>
+                    <TacticalMedallion name="maxhp" className="action-medallion" />
                     <span>Max HP</span>
                   </button>
                 </div>

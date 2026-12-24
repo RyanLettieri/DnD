@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="medalEdge" x1="18" y1="16" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6d993"/>
+      <stop offset=".45" stop-color="#c99045"/>
+      <stop offset="1" stop-color="#6b4328"/>
+    </linearGradient>
+    <linearGradient id="medalFace" x1="22" y1="18" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35485a"/>
+      <stop offset=".55" stop-color="#1b2938"/>
+      <stop offset="1" stop-color="#0d141e"/>
+    </linearGradient>
+    <linearGradient id="medalInk" x1="31" y1="23" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0ba"/>
+      <stop offset="1" stop-color="#c89146"/>
+    </linearGradient>
+    <linearGradient id="healGlow" x1="25" y1="22" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6efbc"/>
+      <stop offset="1" stop-color="#35a86d"/>
+    </linearGradient>
+    <linearGradient id="damageGlow" x1="25" y1="22" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbf91"/>
+      <stop offset="1" stop-color="#c75d4d"/>
+    </linearGradient>
+    <linearGradient id="hpGlow" x1="25" y1="22" x2="104" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe6a4"/>
+      <stop offset="1" stop-color="#d49544"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="frame" viewBox="0 0 128 128">
+    <circle cx="64" cy="64" r="55" fill="url(#medalFace)" stroke="url(#medalEdge)" stroke-width="2.5"/>
+    <circle cx="64" cy="64" r="47" stroke="#f4d38d" stroke-opacity=".38" stroke-width="1"/>
+    <circle cx="64" cy="64" r="42" stroke="#d49a4e" stroke-opacity=".34" stroke-width="1" stroke-dasharray="2 5"/>
+    <path d="M64 4v10M64 114v10M4 64h10M114 64h10" stroke="url(#medalEdge)" stroke-width="2" stroke-linecap="round"/>
+    <path d="m64 7 3 5-3 5-3-5zM64 111l3 5-3 5-3-5zM7 64l5-3 5 3-5 3zM111 64l5-3 5 3-5 3z" fill="#f1ce83"/>
+  </symbol>
+
+  <symbol id="strength" viewBox="0 0 128 128"><use href="#frame"/><path d="M37 48v32M29 55v18M45 55v18M83 48v32M75 55v18M91 55v18M45 64h38" stroke="url(#medalInk)" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="64" r="4" fill="#f8dea0"/></symbol>
+  <symbol id="dexterity" viewBox="0 0 128 128"><use href="#frame"/><path d="M64 29v70M29 64h70M42 42l44 44M86 42 42 86" stroke="url(#medalInk)" stroke-width="3" stroke-linecap="round"/><path d="m64 24 5 10-5 10-5-10zM104 64l-10 5-10-5 10-5zM64 104l-5-10 5-10 5 10zM24 64l10-5 10 5-10 5z" fill="url(#medalInk)"/><circle cx="64" cy="64" r="8" fill="url(#medalFace)" stroke="url(#medalInk)" stroke-width="3"/></symbol>
+  <symbol id="constitution" viewBox="0 0 128 128"><use href="#frame"/><path d="M64 31 91 42v21c0 18-11 27-27 34-16-7-27-16-27-34V42z" fill="#1b2938" stroke="url(#medalInk)" stroke-width="4"/><path d="M64 43v39M48 61h32" stroke="url(#medalInk)" stroke-width="4" stroke-linecap="round"/><path d="M51 89c8 4 18 4 26 0" stroke="#9cd5b0" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="intelligence" viewBox="0 0 128 128"><use href="#frame"/><path d="M34 45c11-9 20-8 30-2v42c-10-6-19-7-30 0zM94 45c-11-9-20-8-30-2v42c10-6 19-7 30 0z" fill="#223548" stroke="url(#medalInk)" stroke-width="3" stroke-linejoin="round"/><path d="M42 52h14M42 61h14M42 70h10M72 52h14M72 61h14M76 70h10" stroke="#d7e7f0" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><circle cx="64" cy="39" r="4" fill="#f6d993"/></symbol>
+  <symbol id="wisdom" viewBox="0 0 128 128"><use href="#frame"/><path d="M26 64c13-17 26-24 38-24s25 7 38 24c-13 17-26 24-38 24s-25-7-38-24z" fill="#213444" stroke="url(#medalInk)" stroke-width="3"/><circle cx="64" cy="64" r="12" fill="#0f1823" stroke="url(#medalInk)" stroke-width="3"/><circle cx="64" cy="64" r="4" fill="#f5d78e"/><path d="M64 40v-8M64 96v-8" stroke="#9dc5c5" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="charisma" viewBox="0 0 128 128"><use href="#frame"/><path d="m64 29 8 23 24 1-19 15 7 24-20-14-20 14 7-24-19-15 24-1z" fill="#293546" stroke="url(#medalInk)" stroke-width="3" stroke-linejoin="round"/><circle cx="64" cy="64" r="7" fill="#f5d78e"/></symbol>
+
+  <symbol id="damage" viewBox="0 0 128 128"><use href="#frame"/><path d="M37 31 97 91M91 31 31 91" stroke="url(#damageGlow)" stroke-width="5" stroke-linecap="round"/><path d="m31 29 11 4-7 7-7-4zM97 29l-11 4 7 7 7-4zM31 99l11-4-7-7-7 4zM97 99l-11-4 7-7 7 4z" fill="url(#damageGlow)"/><circle cx="64" cy="64" r="9" fill="#1a2532" stroke="#f2b884" stroke-width="3"/></symbol>
+  <symbol id="heal" viewBox="0 0 128 128"><use href="#frame"/><path d="M52 29h24v23h23v24H76v23H52V76H29V52h23z" fill="#234a3b" stroke="url(#healGlow)" stroke-width="4" stroke-linejoin="round"/><path d="M64 38v52M38 64h52" stroke="#d4f7c9" stroke-opacity=".75" stroke-width="2"/></symbol>
+  <symbol id="maxhp" viewBox="0 0 128 128"><use href="#frame"/><path d="M64 31 91 42v21c0 18-11 27-27 34-16-7-27-16-27-34V42z" fill="#3e3020" stroke="url(#hpGlow)" stroke-width="4"/><path d="M64 44v37M49 62h30" stroke="#ffe5a0" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="64" r="27" stroke="#e5b867" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 5"/></symbol>
+  <symbol id="armor" viewBox="0 0 128 128"><use href="#frame"/><path d="M64 28 94 41v22c0 19-12 29-30 37-18-8-30-18-30-37V41z" fill="#27374a" stroke="url(#medalInk)" stroke-width="4"/><path d="m64 43 13 8-5 17-8 10-8-10-5-17z" fill="none" stroke="#e9d08f" stroke-width="3"/></symbol>
+  <symbol id="initiative" viewBox="0 0 128 128"><use href="#frame"/><path d="m72 27-27 38h18l-7 36 29-45H67z" fill="#273a4a" stroke="url(#medalInk)" stroke-width="4" stroke-linejoin="round"/><path d="M40 94h48" stroke="#c9e1ea" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="speed" viewBox="0 0 128 128"><use href="#frame"/><path d="M29 44c18 0 31 8 39 20-8 12-21 20-39 20 8-8 12-14 12-20s-4-12-12-20zM99 44c-18 0-31 8-39 20 8 12 21 20 39 20-8-8-12-14-12-20s4-12 12-20z" fill="#2c3e49" stroke="url(#medalInk)" stroke-width="3" stroke-linejoin="round"/><path d="M64 42v44M47 64h34" stroke="#bce3d4" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
