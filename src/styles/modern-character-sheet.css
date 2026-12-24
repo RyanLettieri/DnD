@@ -1007,8 +1007,17 @@
 .tactical-medallion { display:block; flex:none; overflow:visible; }
 .modern-dashboard .ability-score-medallion { grid-column:1; grid-row:1; align-self:center; width:31px; height:31px; }
 .modern-dashboard .action-medallion { width:31px; height:31px; flex:0 0 31px; }
-.modern-dashboard .hp-orb-medallion { position:absolute; z-index:1; top:50%; left:50%; width:82px; height:82px; transform:translate(-50%,-50%); opacity:.24; pointer-events:none; }
+.modern-dashboard .hp-orb { position:relative; overflow:visible; border-radius:50%; background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.92) 0 37%,rgba(229,235,233,.74) 67%,rgba(197,210,208,.32) 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 12px 26px rgba(21,45,51,.12); }
+.modern-dashboard .hp-orb-frame { stroke:var(--hp-orb-frame,#b78a46); stroke-width:1.5; stroke-dasharray:2 8; opacity:.9; }
+.modern-dashboard .hp-orb-ornament { stroke:var(--hp-orb-ornament,#d4a75d); stroke-width:2; stroke-dasharray:26 10 4 10; opacity:.58; }
+.modern-dashboard .hp-orb-core { fill:var(--hp-orb-core,#f4f6f2); }
+.modern-dashboard .hp-orb-track { stroke:var(--hp-orb-track,#c7d0cb); }
 .modern-dashboard .hp-orb > .absolute { z-index:2; }
+.dark .modern-sheet .modern-dashboard .hp-orb { background:radial-gradient(circle at 50% 40%,rgba(39,61,69,.98) 0 37%,rgba(19,36,43,.96) 68%,rgba(11,21,29,.9) 100%); box-shadow:inset 0 0 0 1px rgba(231,205,142,.13),0 16px 30px rgba(0,0,0,.3); }
+.dark .modern-sheet .modern-dashboard .hp-orb-frame { stroke:#d8aa58; }
+.dark .modern-sheet .modern-dashboard .hp-orb-ornament { stroke:#f0ce82; }
+.dark .modern-sheet .modern-dashboard .hp-orb-core { fill:#14242a; }
+.dark .modern-sheet .modern-dashboard .hp-orb-track { stroke:#34484d; }
 .creator-class-palette { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:7px; margin-top:8px; }
 .creator-class-choice { display:flex; min-width:0; align-items:center; gap:8px; min-height:50px; padding:6px 8px; color:var(--creator-muted); background:var(--creator-soft); border:1px solid var(--creator-border); border-radius:8px; text-align:left; transition:border-color .16s ease,background .16s ease,transform .16s ease; }
 .creator-class-choice:hover { color:var(--creator-text); border-color:var(--modern-gold,var(--picker-gold)); transform:translateY(-1px); }

@@ -680,25 +680,24 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                   <div className="hp-orb relative w-44 h-44">
                     {/* HP Ring SVG */}
                     <svg className="w-full h-full" viewBox="0 0 176 176">
-                      <circle cx="88" cy="88" r="79" stroke="#d8aa58" strokeWidth="1.5" fill="none" strokeDasharray="2 9" opacity=".78" />
-                      <circle cx="88" cy="88" r="76" stroke="#d8aa58" strokeWidth="2" fill="none" strokeDasharray="28 9 4 9" opacity=".5" />
-                      <path d="M88 5v9M88 162v9M5 88h9M162 88h9" stroke="#f0ce82" strokeWidth="2" strokeLinecap="round" opacity=".8" />
-                      <circle cx="88" cy="88" r="59" fill="#14242a" fillOpacity=".72" />
+                      <circle className="hp-orb-frame" cx="88" cy="88" r="80" fill="none" />
+                      <circle className="hp-orb-ornament" cx="88" cy="88" r="76" fill="none" />
+                      <circle className="hp-orb-core" cx="88" cy="88" r="59" />
                       {/* Background ring */}
                       <circle
+                        className="hp-orb-track"
                         cx="88"
                         cy="88"
                         r="70"
-                        stroke="#d4c8a8"
                         strokeWidth="14"
                         fill="none"
                       />
                       {/* HP fill ring */}
                       <defs>
                         <linearGradient id="hpGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor="#22c55e" />
-                          <stop offset="50%" stopColor="#16a34a" />
-                          <stop offset="100%" stopColor="#15803d" />
+                          <stop offset="0%" stopColor={darkMode ? '#67e6a0' : '#3d9a68'} />
+                          <stop offset="50%" stopColor={darkMode ? '#20bf72' : '#237e52'} />
+                          <stop offset="100%" stopColor={darkMode ? '#12834d' : '#185f40'} />
                         </linearGradient>
                       </defs>
                       <circle
@@ -719,7 +718,6 @@ const CharacterSheet = ({ characterId, character, onBackToDashboard, darkMode, s
                     </svg>
                     
                     {/* HP Text Overlay */}
-                    <TacticalMedallion name="maxhp" className="hp-orb-medallion" />
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
                       <div className="hp-current-value">
                         {Number(stats.HP) || 0}
